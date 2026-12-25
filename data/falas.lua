@@ -48,7 +48,7 @@ local falas = {
       {t=47.0, d=1.3, nome="João",  quem="joao",  audio="dialogo/linhas/linha_22", txt="Excluir nada, Walker."},
       {t=48.3, d=2.6, nome="João",  quem="joao",  audio="dialogo/linhas/linha_23", txt="Tu não aguenta dois minutos de resenha e se isola."},
       {t=50.9, d=5.0, nome="João",  quem="joao",  audio="dialogo/linhas/linha_24", txt="Aí, no meu tempo de quartel, ih, neguin com essa tua marra caía no primeiro atacante."},
-      {t=55.9, d=2.4, nome="Kin",   quem="kin",   audio="dialogo/linhas/linha_25", txt="Eu vou te derrubar!"},
+      {t=55.9, d=2.4, nome="Kin",   quem="kin",   audio="dialogo/linhas/linha_25", txt="Eu vou te derrubar!", grito=true},
       {d=2.0, nome="Danii", quem="danii", txt="Ei, ei, sem briga no meu carro!", gravar=true, opc=true},
       {t=58.3, d=1.5, nome="Jade",  quem="jade",  audio="dialogo/linhas/linha_26", txt="João, para de provocar o Kin."},
       {t=59.8, d=2.1, nome="Jade",  quem="jade",  audio="dialogo/linhas/linha_27", txt="Kin, para de cair na provocação."},
