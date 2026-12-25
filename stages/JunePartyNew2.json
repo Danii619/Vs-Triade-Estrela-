@@ -1,0 +1,33 @@
+{
+	"objects": [
+		{
+			"type": "gf"
+		},
+		{
+			"type": "dad"
+		},
+		{
+			"type": "boyfriend"
+		}
+	],
+	"defaultZoom": 1.2,
+	"opponent": [
+		30,
+		100
+	],
+	"directory": "JunePartyNew2",
+	"_editorMeta": {
+		"boyfriend": "NewDanii",
+		"dad": "NewKin",
+		"gf": "partners"
+	},
+	"girlfriend": [
+		65,
+		-175
+	],
+	"isPixelStage": false,
+	"boyfriend": [
+		600,
+		90
+	]
+}

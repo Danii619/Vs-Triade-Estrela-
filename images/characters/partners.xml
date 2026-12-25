@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="partners.png">
+	<!-- Created using the Spritesheet and XML generator -->
+	<!-- https://uncertainprod.github.io/FNF-Spritesheet-XML-generator-Web -->
+	<SubTexture name="idle10000" x="0" y="1254" width="770" height="631" frameX="-146" frameY="-420" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle20000" x="0" y="1254" width="770" height="631" frameX="-146" frameY="-420" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle30000" x="822" y="631" width="795" height="618" frameX="-124" frameY="-433" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle40000" x="1624" y="0" width="781" height="628" frameX="-137" frameY="-423" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle50000" x="0" y="1254" width="770" height="631" frameX="-146" frameY="-420" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle60000" x="0" y="1254" width="770" height="631" frameX="-146" frameY="-420" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle70000" x="0" y="1254" width="770" height="631" frameX="-146" frameY="-420" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="star-power10000" x="0" y="0" width="822" height="624" frameX="-136" frameY="-427" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="star-power20000" x="0" y="624" width="808" height="630" frameX="-143" frameY="-421" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="star-power30000" x="822" y="0" width="802" height="631" frameX="-146" frameY="-420" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="star-power40000" x="822" y="0" width="802" height="631" frameX="-146" frameY="-420" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="star-power50000" x="822" y="0" width="802" height="631" frameX="-146" frameY="-420" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="star-power60000" x="822" y="0" width="802" height="631" frameX="-146" frameY="-420" frameWidth="1080" frameHeight="1920"/>
+</TextureAtlas>

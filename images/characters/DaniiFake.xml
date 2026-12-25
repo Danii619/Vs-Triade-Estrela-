@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="DaniiFake.png">
+	<!-- Created using the Spritesheet and XML generator -->
+	<!-- https://uncertainprod.github.io/FNF-Spritesheet-XML-generator-Web -->
+	<SubTexture name="idle10000" x="709" y="0" width="667" height="1444" frameX="-295" frameY="-337" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle20000" x="709" y="0" width="667" height="1444" frameX="-295" frameY="-337" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle30000" x="0" y="0" width="709" height="1444" frameX="-267" frameY="-340" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle40000" x="0" y="1444" width="689" height="1446" frameX="-279" frameY="-335" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle50000" x="709" y="0" width="667" height="1444" frameX="-295" frameY="-337" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle60000" x="709" y="0" width="667" height="1444" frameX="-295" frameY="-337" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle70000" x="709" y="0" width="667" height="1444" frameX="-295" frameY="-337" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle80000" x="709" y="0" width="667" height="1444" frameX="-295" frameY="-337" frameWidth="1080" frameHeight="1920"/>
+</TextureAtlas>

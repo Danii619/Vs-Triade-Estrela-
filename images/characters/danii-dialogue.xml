@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="danii-dialogue.png">
+	<!-- Created using the Spritesheet and XML generator -->
+	<!-- https://uncertainprod.github.io/FNF-Spritesheet-XML-generator-Web -->
+	<SubTexture name="idle10000" x="0" y="0" width="588" height="895" frameX="-265" frameY="-517" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle100000" x="0" y="0" width="588" height="895" frameX="-265" frameY="-517" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle110000" x="0" y="0" width="588" height="895" frameX="-265" frameY="-517" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle120000" x="0" y="0" width="588" height="895" frameX="-265" frameY="-517" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle20000" x="0" y="0" width="588" height="895" frameX="-265" frameY="-517" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle30000" x="0" y="895" width="596" height="869" frameX="-257" frameY="-543" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle40000" x="1175" y="0" width="599" height="875" frameX="-262" frameY="-537" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle50000" x="1774" y="0" width="592" height="883" frameX="-264" frameY="-529" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle60000" x="0" y="0" width="588" height="895" frameX="-265" frameY="-517" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle70000" x="2366" y="0" width="578" height="895" frameX="-275" frameY="-517" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle80000" x="588" y="0" width="587" height="895" frameX="-266" frameY="-517" frameWidth="1080" frameHeight="1920"/>
+</TextureAtlas>

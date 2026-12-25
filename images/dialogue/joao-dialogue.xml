@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="dialogue-joao.png">
+	<!-- Created using the Spritesheet and XML generator -->
+	<!-- https://uncertainprod.github.io/FNF-Spritesheet-XML-generator-Web -->
+	<SubTexture name="idle010000" x="0" y="0" width="749" height="1006" frameX="-114" frameY="-445" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle020000" x="0" y="0" width="749" height="1006" frameX="-114" frameY="-445" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle030000" x="0" y="2007" width="763" height="934" frameX="-107" frameY="-517" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle040000" x="2247" y="0" width="753" height="954" frameX="-112" frameY="-497" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle050000" x="749" y="1006" width="749" height="992" frameX="-114" frameY="-459" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle060000" x="0" y="1006" width="749" height="1001" frameX="-114" frameY="-450" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle070000" x="1498" y="0" width="749" height="1004" frameX="-114" frameY="-447" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle080000" x="749" y="0" width="749" height="1006" frameX="-114" frameY="-445" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle090000" x="0" y="0" width="749" height="1006" frameX="-114" frameY="-445" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle100000" x="0" y="0" width="749" height="1006" frameX="-114" frameY="-445" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle110000" x="0" y="0" width="749" height="1006" frameX="-114" frameY="-445" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle120000" x="0" y="0" width="749" height="1006" frameX="-114" frameY="-445" frameWidth="1080" frameHeight="1920"/>
+</TextureAtlas>

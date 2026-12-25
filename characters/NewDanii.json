@@ -1,0 +1,63 @@
+{
+	"animations": [
+		{
+			"offsets": [410, 956],
+			"loop": true,
+			"fps": 12,
+			"anim": "idle",
+			"indices": [],
+			"name": "idle"
+		},
+		{
+			"offsets": [410, 956],
+			"loop": false,
+			"fps": 12,
+			"anim": "singDOWN",
+			"indices": [],
+			"name": "baixo"
+		},
+		{
+			"offsets": [410, 956],
+			"loop": false,
+			"fps": 12,
+			"anim": "singUP",
+			"indices": [],
+			"name": "cima"
+		},
+		{
+			"offsets": [410, 956],
+			"loop": false,
+			"fps": 12,
+			"anim": "singLEFT",
+			"indices": [],
+			"name": "esquerda"
+		},
+		{
+			"offsets": [410, 956],
+			"loop": false,
+			"fps": 12,
+			"anim": "singRIGHT",
+			"indices": [],
+			"name": "direita"
+		},
+		{
+			"offsets": [410, 956],
+			"indices": [],
+			"fps": 10,
+			"anim": "rain-intro",
+			"loop": false,
+			"name": "rain-intro"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/NewDanii",
+	"position": [0, 270],
+	"healthicon": "danii",
+	"flip_x": true,
+	"healthbar_colors": [76, 0, 163],
+	"camera_position": [120, -350],
+	"sing_duration": 4,
+	"scale": 0.4,
+	"_editor_isPlayer": true
+}

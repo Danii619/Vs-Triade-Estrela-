@@ -1,0 +1,63 @@
+{
+	"songs": [
+		[
+			"gohigh",
+			"NewKin",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"junkyard",
+			"NewKin",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"2hot-danii",
+			"NewKin",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"daniibattle",
+			"NewKin",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"starmess",
+			"NewKin",
+			[
+				146,
+				113,
+				253
+			]
+		]
+	],
+	"hiddenUntilUnlocked": false,
+	"hideFreeplay": false,
+	"weekBackground": "oi",
+	"difficulties": "hard",
+	"weekCharacters": [
+		"",
+		"",
+		""
+	],
+	"storyName": "funkin' with triade estrela",
+	"weekName": "Fest Day",
+	"hideStoryMode": false,
+	"weekBefore": "tutorial",
+	"startUnlocked": true
+}

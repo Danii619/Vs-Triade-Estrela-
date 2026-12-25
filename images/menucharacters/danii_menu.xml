@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="danii_menu.png">
+	<!-- Created using the Spritesheet and XML generator -->
+	<!-- https://uncertainprod.github.io/FNF-Spritesheet-XML-generator-Web -->
+	<SubTexture name="idle010000" x="296" y="675" width="295" height="349" frameX="-444" frameY="-187" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="idle020000" x="296" y="675" width="295" height="349" frameX="-444" frameY="-187" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="idle030000" x="0" y="0" width="316" height="335" frameX="-440" frameY="-201" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="idle040000" x="0" y="335" width="307" height="340" frameX="-442" frameY="-196" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="idle050000" x="316" y="0" width="302" height="345" frameX="-443" frameY="-191" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="idle060000" x="618" y="0" width="299" height="348" frameX="-443" frameY="-188" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="idle070000" x="917" y="0" width="297" height="349" frameX="-444" frameY="-187" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="idle080000" x="0" y="675" width="296" height="349" frameX="-444" frameY="-187" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="idle090000" x="296" y="675" width="295" height="349" frameX="-444" frameY="-187" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="idle100000" x="296" y="675" width="295" height="349" frameX="-444" frameY="-187" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="idle110000" x="296" y="675" width="295" height="349" frameX="-444" frameY="-187" frameWidth="1280" frameHeight="720"/>
+	<SubTexture name="idle120000" x="296" y="675" width="295" height="349" frameX="-444" frameY="-187" frameWidth="1280" frameHeight="720"/>
+</TextureAtlas>

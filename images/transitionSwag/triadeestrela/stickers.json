@@ -1,0 +1,38 @@
+{
+  "name": "triadeestrela",
+  "artist": "Danii",
+  "stickers": {
+    "danii": ["danii"],
+    "kin": ["kin"],
+    "joao": ["joao"],
+    "jade": ["jade"],
+    "ba": ["ba"],
+    "lamp": ["lamp"],
+    "sleep": ["sleep"],
+    "cove": ["cove"],
+    "bigode": ["bigode"],
+    "scene": ["scene"],
+    "criador": ["criador"],
+    "herm": ["herm"],
+    "ghoul": ["ghoul"],
+    "ju": ["ju"]
+  },
+  "stickerPacks": {
+    "alt": [
+      "danii",
+      "kin",
+      "joao",
+      "jade",
+      "ba",
+      "lamp",
+      "sleep",
+      "cove",
+      "bigode",
+      "scene",
+      "criador",
+      "herm",
+      "ghoul",
+      "ju"
+    ]
+  }
+}

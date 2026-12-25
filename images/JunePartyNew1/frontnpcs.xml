@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="frontnpcs.png">
+	<!-- Created using the Spritesheet and XML generator -->
+	<!-- https://uncertainprod.github.io/FNF-Spritesheet-XML-generator-Web -->
+	<SubTexture name="idle10000" x="719" y="0" width="701" height="511" frameX="-119" frameY="-482" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle20000" x="719" y="0" width="701" height="511" frameX="-119" frameY="-482" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle30000" x="0" y="0" width="719" height="508" frameX="-101" frameY="-485" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle40000" x="0" y="508" width="712" height="510" frameX="-108" frameY="-483" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle50000" x="719" y="0" width="701" height="511" frameX="-119" frameY="-482" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle60000" x="719" y="0" width="701" height="511" frameX="-119" frameY="-482" frameWidth="1080" frameHeight="1920"/>
+</TextureAtlas>

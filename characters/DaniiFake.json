@@ -1,0 +1,23 @@
+{
+	"animations": [
+		{
+			"offsets": [410, 956],
+			"indices": [],
+			"fps": 10,
+			"anim": "idle",
+			"loop": true,
+			"name": "idle"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/DaniiFake",
+	"position": [0, 270],
+	"healthicon": "danii",
+	"flip_x": true,
+	"healthbar_colors": [76, 0, 163],
+	"camera_position": [120, -500],
+	"sing_duration": 4,
+	"scale": 0.6,
+	"_editor_isPlayer": true
+}

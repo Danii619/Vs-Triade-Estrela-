@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="dialogue-sleeplees.png">
+	<!-- Created using the Spritesheet and XML generator -->
+	<!-- https://uncertainprod.github.io/FNF-Spritesheet-XML-generator-Web -->
+	<SubTexture name="idle010000" x="1144" y="0" width="548" height="860" frameX="-251" frameY="-511" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle020000" x="0" y="0" width="592" height="855" frameX="-232" frameY="-516" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle030000" x="0" y="855" width="571" height="856" frameX="-241" frameY="-515" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle040000" x="592" y="0" width="552" height="857" frameX="-249" frameY="-514" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle050000" x="0" y="1711" width="548" height="855" frameX="-251" frameY="-516" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle060000" x="1692" y="0" width="548" height="860" frameX="-251" frameY="-511" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle070000" x="2240" y="0" width="548" height="860" frameX="-251" frameY="-511" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle080000" x="1144" y="0" width="548" height="860" frameX="-251" frameY="-511" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle090000" x="1144" y="0" width="548" height="860" frameX="-251" frameY="-511" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle100000" x="1144" y="0" width="548" height="860" frameX="-251" frameY="-511" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle110000" x="1144" y="0" width="548" height="860" frameX="-251" frameY="-511" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle120000" x="1144" y="0" width="548" height="860" frameX="-251" frameY="-511" frameWidth="1080" frameHeight="1920"/>
+</TextureAtlas>

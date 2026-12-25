@@ -1,0 +1,39 @@
+{
+	"animations": [
+		{
+			"offsets": [280, 841],
+			"loop": false,
+			"fps": 8,
+			"anim": "firstDeath",
+			"indices": [],
+			"name": "firstDeath"
+		},
+		{
+			"loop": true,
+			"offsets": [280, 841],
+			"anim": "deathLoop",
+			"fps": 8,
+			"name": "loop",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [280, 841],
+			"anim": "deathConfirm",
+			"fps": 8,
+			"name": "deathConfirm",
+			"indices": []
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/newdaniidies",
+	"position": [0, 300],
+	"healthicon": "bf",
+	"flip_x": true,
+	"healthbar_colors": [49, 176, 209],
+	"camera_position": [0, 0],
+	"sing_duration": 4,
+	"scale": 0.46,
+	"_editor_isPlayer": true
+}

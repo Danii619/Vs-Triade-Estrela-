@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="Danii-Dies.png">
+	<!-- Created using the Spritesheet and XML generator -->
+	<!-- https://uncertainprod.github.io/FNF-Spritesheet-XML-generator-Web -->
+	<SubTexture name="deathConfirm10000" x="4014" y="0" width="982" height="1447" frameX="-50" frameY="-263" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="deathConfirm20000" x="3025" y="0" width="989" height="1530" frameX="-43" frameY="-180" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="deathConfirm30000" x="0" y="0" width="1026" height="1546" frameX="-6" frameY="-164" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="deathConfirm40000" x="1026" y="0" width="1006" height="1540" frameX="-26" frameY="-170" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="deathConfirm50000" x="2032" y="0" width="993" height="1530" frameX="-39" frameY="-180" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="deathConfirm60000" x="3025" y="0" width="989" height="1530" frameX="-43" frameY="-180" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="loop010000" x="4014" y="0" width="982" height="1447" frameX="-50" frameY="-263" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="loop020000" x="4014" y="0" width="982" height="1447" frameX="-50" frameY="-263" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="loop030000" x="0" y="1546" width="992" height="1447" frameX="-50" frameY="-263" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="loop040000" x="992" y="1546" width="986" height="1447" frameX="-50" frameY="-263" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="loop050000" x="2960" y="1546" width="982" height="1447" frameX="-50" frameY="-263" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="loop060000" x="1978" y="1546" width="982" height="1447" frameX="-50" frameY="-263" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="loop070000" x="4014" y="0" width="982" height="1447" frameX="-50" frameY="-263" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="loop080000" x="4014" y="0" width="982" height="1447" frameX="-50" frameY="-263" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="loop090000" x="4014" y="0" width="982" height="1447" frameX="-50" frameY="-263" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="loop100000" x="4014" y="0" width="982" height="1447" frameX="-50" frameY="-263" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="loop110000" x="4014" y="0" width="982" height="1447" frameX="-50" frameY="-263" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="loop120000" x="4014" y="0" width="982" height="1447" frameX="-50" frameY="-263" frameWidth="1080" frameHeight="1920"/>
+</TextureAtlas>

@@ -1,0 +1,100 @@
+TRÍADE ESTRELA - BETA v0.5
+
+
+---
+
+📥 COMO BAIXAR:
+
+1. Clique no botão "Download" no topo da página do GameBanana.
+
+
+2. Salve o .zip em qualquer pasta do seu PC.
+
+
+3. Extraia o arquivo usando WinRAR, 7-Zip ou outro programa.
+
+
+
+
+---
+
+📁 COMO INSTALAR:
+
+✅ O mod já vem com tudo pronto!
+Você pode jogar de dois jeitos:
+
+
+---
+
+🔸 Se você tem o Psych Engine (ou Pslice):
+
+1. Copie a pasta TríadeEstrela que veio no .zip
+
+
+2. Cole ela dentro da pasta mods/ do seu Psych Engine
+
+> Exemplo: PsychEngine/mods/TríadeEstrela
+
+
+
+
+3. Abra o jogo e selecione a Week da Tríade Estrela!
+
+
+
+
+---
+
+🔸 Se você não tem Psych Engine:
+
+1. Baixe o Psych Engine (v0.6.3 ou superior)
+👉 https://github.com/ShadowMario/FNF-PsychEngine/releases
+
+
+2. Instale normalmente
+
+
+3. Siga os passos acima pra colar o mod na pasta mods/
+
+
+
+
+---
+
+🕹️ COMO JOGAR:
+
+Acesse o menu "Story Mode"
+
+Selecione a week "FEST DAY"
+
+Prepare-se pra cantar com:
+
+HIGH
+
+Junkyard
+
+DADBATTLE 2025
+
+STARMESS (autoral!)
+
+
+
+
+---
+
+❗ AVISOS:
+
+Mod compatível com PC/Windows (Android não otimizado)
+
+Essa é a versão Beta — bugs podem aparecer!
+
+Diálogos completos e mais conteúdo virão na v1.0
+
+
+
+---
+
+✨ Obrigado por jogar o Mod da Tríade Estrela!
+Nos vemos no próximo chart.
+
+— Danii.

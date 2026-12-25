@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="fr.png">
+	<!-- Created using the Spritesheet and XML generator -->
+	<!-- https://uncertainprod.github.io/FNF-Spritesheet-XML-generator-Web -->
+	<SubTexture name="idle0000" x="801" y="0" width="783" height="1380" frameX="-153" frameY="-282" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle10000" x="801" y="0" width="783" height="1380" frameX="-153" frameY="-282" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle100000" x="3150" y="0" width="783" height="1380" frameX="-153" frameY="-282" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle110000" x="801" y="0" width="783" height="1380" frameX="-153" frameY="-282" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle20000" x="801" y="0" width="783" height="1380" frameX="-153" frameY="-282" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle30000" x="783" y="2733" width="803" height="1345" frameX="-137" frameY="-315" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle40000" x="0" y="0" width="801" height="1353" frameX="-137" frameY="-304" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle50000" x="3933" y="0" width="783" height="1380" frameX="-153" frameY="-282" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle60000" x="1584" y="0" width="783" height="1380" frameX="-153" frameY="-282" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle70000" x="2367" y="0" width="783" height="1380" frameX="-153" frameY="-282" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle80000" x="0" y="1353" width="783" height="1380" frameX="-153" frameY="-282" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle90000" x="0" y="2733" width="783" height="1380" frameX="-153" frameY="-282" frameWidth="1080" frameHeight="1920"/>
+</TextureAtlas>

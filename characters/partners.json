@@ -1,0 +1,31 @@
+{
+	"animations": [
+		{
+			"loop": true,
+			"offsets": [-54, 762],
+			"anim": "idle",
+			"fps": 10,
+			"name": "idle",
+			"indices": []
+		},
+		{
+			"offsets": [-54, 762],
+			"loop": true,
+			"fps": 10,
+			"anim": "star-power",
+			"indices": [],
+			"name": "star-power"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/partners",
+	"position": [-50, 380],
+	"healthicon": "bf",
+	"flip_x": false,
+	"healthbar_colors": [49, 176, 209],
+	"camera_position": [0, 0],
+	"sing_duration": 4,
+	"scale": 0.4,
+	"_editor_isPlayer": false
+}

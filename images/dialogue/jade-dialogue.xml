@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="jade-dialogue.png">
+	<!-- Created using the Spritesheet and XML generator -->
+	<!-- https://uncertainprod.github.io/FNF-Spritesheet-XML-generator-Web -->
+	<SubTexture name="idle010000" x="825" y="0" width="793" height="949" frameX="-171" frameY="-503" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle020000" x="825" y="0" width="793" height="949" frameX="-171" frameY="-503" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle030000" x="1596" y="1863" width="840" height="889" frameX="-144" frameY="-563" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle040000" x="0" y="0" width="825" height="914" frameX="-147" frameY="-538" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle050000" x="2411" y="0" width="804" height="934" frameX="-160" frameY="-518" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle060000" x="796" y="1863" width="800" height="935" frameX="-166" frameY="-517" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle070000" x="0" y="1863" width="796" height="943" frameX="-168" frameY="-509" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle080000" x="0" y="914" width="793" height="949" frameX="-171" frameY="-503" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle090000" x="1618" y="0" width="793" height="949" frameX="-171" frameY="-503" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle100000" x="825" y="0" width="793" height="949" frameX="-171" frameY="-503" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle110000" x="825" y="0" width="793" height="949" frameX="-171" frameY="-503" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="idle120000" x="825" y="0" width="793" height="949" frameX="-171" frameY="-503" frameWidth="1080" frameHeight="1920"/>
+</TextureAtlas>

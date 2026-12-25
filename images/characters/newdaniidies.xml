@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="newdaniidies.png">
+	<!-- Created using the Spritesheet and XML generator -->
+	<!-- https://uncertainprod.github.io/FNF-Spritesheet-XML-generator-Web -->
+	<SubTexture name="deathConfirm10000" x="2042" y="0" width="1021" height="1306" frameX="2" frameY="-254" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="deathConfirm20000" x="0" y="1306" width="1021" height="1306" frameX="2" frameY="-254" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="deathConfirm30000" x="2042" y="1306" width="1021" height="1306" frameX="2" frameY="-254" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="deathConfirm40000" x="1021" y="1306" width="1021" height="1306" frameX="2" frameY="-254" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="deathConfirm50000" x="0" y="0" width="1021" height="1306" frameX="2" frameY="-254" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="deathConfirm60000" x="1021" y="0" width="1021" height="1306" frameX="2" frameY="-254" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="firstDeath10000" x="3682" y="0" width="618" height="1425" frameX="-393" frameY="-356" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="firstDeath20000" x="3063" y="0" width="619" height="1433" frameX="-384" frameY="-348" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="firstDeath30000" x="4892" y="1341" width="567" height="1444" frameX="-404" frameY="-337" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="firstDeath40000" x="4300" y="1429" width="567" height="1444" frameX="-404" frameY="-337" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="firstDeath50000" x="0" y="3807" width="567" height="1444" frameX="-404" frameY="-337" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="firstDeath60000" x="4300" y="0" width="592" height="1429" frameX="-387" frameY="-352" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="firstDeath70000" x="4892" y="0" width="617" height="1341" frameX="-352" frameY="-440" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="firstDeath80000" x="567" y="3807" width="698" height="1159" frameX="-223" frameY="-628" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="firstDeath90000" x="2857" y="2612" width="745" height="1120" frameX="-188" frameY="-667" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="loop10000" x="2146" y="2612" width="711" height="1192" frameX="-167" frameY="-368" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="loop20000" x="2146" y="2612" width="711" height="1192" frameX="-167" frameY="-368" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="loop30000" x="0" y="2612" width="720" height="1195" frameX="-167" frameY="-365" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="loop40000" x="720" y="2612" width="715" height="1192" frameX="-167" frameY="-368" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="loop50000" x="1435" y="2612" width="711" height="1192" frameX="-167" frameY="-368" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="loop60000" x="2146" y="2612" width="711" height="1192" frameX="-167" frameY="-368" frameWidth="1080" frameHeight="1920"/>
+</TextureAtlas>
