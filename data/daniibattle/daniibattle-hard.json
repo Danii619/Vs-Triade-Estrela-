@@ -1543,7 +1543,7 @@
 	],
 	"events": [],
 	"player2": "NewKin",
-	"gameOverLoop": "TokioDies",
+	"gameOverLoop": "TokyoDies",
 	"offset": 0,
 	"gameOverChar": "Danii-Dies",
 	"song": "DaniiBattle",

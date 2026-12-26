@@ -21,3 +21,12 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 - Conversa em português informal e curta. Não gerar nada quando ele disser pra não gerar.
 - Não reduzir qualidade de áudio sem perguntar.
 - Telas: nada com cara de Mario (a fonte Mario fica só nas caixas de diálogo).
+
+## Game over (aprovado em 26/12/2026)
+- `scripts/gameover.lua` troca os sons do game over em todas as músicas do mod (vale por cima do `gameOverLoop` do chart).
+- `sounds/fnf_loss_sfx-danii.ogg`: morte, com o João gritando "DANIIYEL!" ao longe e o Kin "Danii?" perto (3,75 s).
+- `music/gameOver-danii.ogg`: loop de 40 s, 96 BPM, Dó menor, sem voz. `music/gameOverEnd-danii.ogg`: tentar de novo.
+- `newdaniidies` e `Danii-Dies` seguram o último quadro do `firstDeath` até 3,75 s, pra música não entrar em cima dos gritos. Se trocar a duração da morte, ajustar os `indices`.
+- Música sem `gameOverChar` usa `newdaniidies` em vez do BF.
+- Instrumentos: FluidR3 GM (Frank Wen, licença MIT).
+- Testado só em simulação, falta testar no jogo.
