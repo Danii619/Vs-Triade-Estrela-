@@ -4,20 +4,23 @@
 -- CONFIG
 local ARQUIVO_FALAS = 'data/falas.lua'
 local PASTA         = 'dialogo/'          -- images/dialogo/
-local FONTE         = 'DejaVuSans-Bold.ttf'
-local SOM_FALA      = 'clickText'         -- '' pra desligar
+local FONTE         = 'New Super Mario Font Galaxy.ttf'
+local SOM_FALA      = 'clickText'                  -- '' pra desligar
 local VELOCIDADE    = 0.03                -- usado quando a fala não tem "d"
 local PODE_PULAR    = true                -- ESC pula a sequência inteira
 
-local PASTA_PERSONAGENS = 'dialogo/personagens/'   -- images/dialogo/personagens/
-local SUFIXO_PERSONAGEM = '-dialogue'              -- danii-dialogue.png / .xml
-local PERSONAGENS       = {'danii', 'kin', 'joao', 'jade'}
-local ESCALA_PERSONAGEM = 1
+-- imagem de cada personagem (dentro de images/, sem .png). O Kin ainda não tem.
+local ARTES = {
+    danii = 'characters/danii-dialogue',
+    joao  = 'dialogue/joao-dialogue',
+    jade  = 'dialogue/jade-dialogue',
+}
+local PERSONAGENS       = {'danii', 'joao', 'jade'}
+local ESCALA_PERSONAGEM = 0.5
 local POSICOES = {
-    danii = {x = 60,  y = 40},
-    kin   = {x = 360, y = 40},
-    joao  = {x = 660, y = 40},
-    jade  = {x = 960, y = 40},
+    danii = {x = 60,  y = -200},
+    joao  = {x = 680, y = -200},
+    jade  = {x = 660, y = -200},
 }
 
 -- true = a seção anda sozinha pelo tempo (t/d); false = avança com Enter/Espaço
@@ -28,14 +31,25 @@ local FINAL_NO_FIM_DA_FESTA = false
 local SFX_INTERVALO         = 1.2
 local PAUSA_MINIMA_ESCONDER = 0.25
 
-local june = {img = PASTA .. 'caixa_june', corNome = '5A3C14', corTexto = '5A3C14', corSeta = 'DCAA46'}
+local june = {img = PASTA .. 'caixa2_june', corTexto = '5A3C14'}
 local CAIXAS = {
-    casa       = {img = PASTA .. 'caixa_casa',    corNome = 'FFFFFF', corTexto = '3A4A38', corSeta = '78A076'},
+    casa       = {img = PASTA .. 'caixa2_casa',    corTexto = '33422F'},
     june       = june,
     june_party = june,
-    carro      = {img = PASTA .. 'caixa_carro',   corNome = 'FFFFFF', corTexto = '2E4560', corSeta = '6496C8'},
-    varanda    = {img = PASTA .. 'caixa_varanda', corNome = 'FFFFFF', corTexto = '6E3C32', corSeta = 'E18C73'},
+    carro      = {img = PASTA .. 'caixa2_carro',   corTexto = '213650'},
+    varanda    = {img = PASTA .. 'caixa2_varanda', corTexto = '5E2E26'},
 }
+
+-- plaquinha do nome: cor de cada um (Danii na esquerda, o resto na direita)
+local PLACAS = {
+    danii = {img = PASTA .. 'placa_danii', corNome = '17210A', x = 150},
+    kin   = {img = PASTA .. 'placa_kin',   corNome = 'FFFFFF', x = 150},
+    joao  = {img = PASTA .. 'placa_joao',  corNome = 'FFFFFF', x = 150},
+    jade  = {img = PASTA .. 'placa_jade',  corNome = '10202C', x = 150},
+}
+
+-- posições da interface (tela 1280x720)
+local CAIXA_Y, PLACA_Y, NOME_Y, TEXTO_Y, BOTAO_X, BOTAO_Y = 440, 418, 437, 506, 1055, 618
 
 -- Quais seções tocam em qual música (nome da pasta da música, minúsculo).
 -- 'inicio' = antes da contagem | 'fim' = depois da música
@@ -66,8 +80,9 @@ local tempo, abriuEm, relogio = 0, 0, 0
 local sfxFila = {}
 local linhaAtual = nil
 local personagemAtivo, animAtiva = nil, nil
+local esperandoA, esperaDesde = false, 0
 
-local TAGS = {'dlgCaixa', 'dlgNome', 'dlgTexto', 'dlgSeta'}
+local TAGS = {'dlgCaixa', 'dlgPlaca', 'dlgNome', 'dlgTexto', 'dlgBtn'}
 
 -- UTIL
 local function quebrarUtf8(s)
@@ -97,11 +112,16 @@ local function carregarFalas()
     return res
 end
 
+local function normalizarNome(s)
+    return (string.lower(s):gsub('[^%w]', ''))
+end
+
 local function pegarSequencia(qual)
-    local nome = string.lower(songName):gsub(' ', '-')
-    local s = SEQUENCIAS[nome]
-    if s and s[qual] and #s[qual] > 0 then
-        return s[qual]
+    local alvo = normalizarNome(songName)
+    for chave, s in pairs(SEQUENCIAS) do
+        if normalizarNome(chave) == alvo and s[qual] and #s[qual] > 0 then
+            return s[qual]
+        end
     end
     return nil
 end
@@ -143,7 +163,7 @@ local function criarPersonagens()
     for _, nome in ipairs(PERSONAGENS) do
         local tag = 'dlgPers_' .. nome
         local pos = POSICOES[nome]
-        makeAnimatedLuaSprite(tag, PASTA_PERSONAGENS .. nome .. SUFIXO_PERSONAGEM, pos.x, pos.y)
+        makeAnimatedLuaSprite(tag, ARTES[nome], pos.x, pos.y)
         addAnimationByPrefix(tag, 'idle', 'idle', 24, true)
         addAnimationByPrefix(tag, 'talking', 'talking', 24, true)
         addAnimationByPrefix(tag, 'angry', 'angry', 24, true)
@@ -172,10 +192,13 @@ local function mostrarPersonagem(nome)
     if nome == personagemAtivo then return end
     esconderPersonagens()
     if not nome then return end
+    if not ARTES[nome] then return end
     local tag = 'dlgPers_' .. nome
     if not getProperty(tag .. '.exists') then return end
     setProperty(tag .. '.visible', true)
     setProperty(tag .. '.alpha', 1)
+    setProperty(tag .. '.y', POSICOES[nome].y + 40)
+    doTweenY('dlgPulaPers', tag, POSICOES[nome].y, 0.25, 'backOut')
     personagemAtivo = nome
 end
 
@@ -201,31 +224,40 @@ local function criarUI()
 
     criarPersonagens()
 
-    makeLuaSprite('dlgCaixa', CAIXAS.casa.img, BX, BY)
+    makeLuaSprite('dlgCaixa', CAIXAS.casa.img, BX - 20, CAIXA_Y)
     setObjectCamera('dlgCaixa', 'camOther')
     setProperty('dlgCaixa.alpha', 0)
     addLuaSprite('dlgCaixa', true)
 
-    makeLuaText('dlgNome', '', 264, BX + 56, BY + 14)
-    configurarTexto('dlgNome', 28, 'center')
+    makeLuaSprite('dlgPlaca', PLACAS.danii.img, PLACAS.danii.x, PLACA_Y)
+    setObjectCamera('dlgPlaca', 'camOther')
+    setProperty('dlgPlaca.alpha', 0)
+    addLuaSprite('dlgPlaca', true)
+
+    makeLuaText('dlgNome', '', 264, PLACAS.danii.x + 14, NOME_Y)
+    configurarTexto('dlgNome', 42, 'center')
     addLuaText('dlgNome')
 
-    makeLuaText('dlgTexto', '', 810, BX + 80, BY + 78)
-    configurarTexto('dlgTexto', 28, 'left')
+    makeLuaText('dlgTexto', '', 850, BX + 60, TEXTO_Y)
+    configurarTexto('dlgTexto', 32, 'left')
     addLuaText('dlgTexto')
 
-    makeLuaText('dlgSeta', '▼', 40, BX + 900, BY + 158)
-    configurarTexto('dlgSeta', 24, 'center')
-    setProperty('dlgSeta.visible', false)
-    addLuaText('dlgSeta')
+    makeLuaSprite('dlgBtn', PASTA .. 'btn_a', BOTAO_X, BOTAO_Y)
+    setObjectCamera('dlgBtn', 'camOther')
+    addLuaSprite('dlgBtn', true)
+end
+
+local function apertouA()
+    return keyJustPressed('accept') or mouseClicked('left')
 end
 
 local function setVisivel(v)
     setProperty('dlgCaixa.visible', v)
+    setProperty('dlgPlaca.visible', v)
     setProperty('dlgNome.visible', v)
     setProperty('dlgTexto.visible', v)
     if not v then
-        setProperty('dlgSeta.visible', false)
+        setProperty('dlgBtn.visible', false)
         esconderPersonagens()
     end
     escondido = not v
@@ -238,9 +270,22 @@ local function mostrarLinha(i)
     setVisivel(true)
     loadGraphic('dlgCaixa', cfg.img)
     setTextString('dlgNome', l.nome or '')
-    setTextColor('dlgNome', cfg.corNome)
     setTextColor('dlgTexto', cfg.corTexto)
-    setTextColor('dlgSeta', cfg.corSeta)
+
+    local placa = PLACAS[l.quem] or PLACAS.danii
+    loadGraphic('dlgPlaca', placa.img)
+    setProperty('dlgPlaca.x', placa.x)
+    setProperty('dlgNome.x', placa.x + 14)
+    setTextColor('dlgNome', placa.corNome)
+
+    -- quem começa a falar dá um pulinho (retrato e plaquinha)
+    if l.quem ~= personagemAtivo then
+        setProperty('dlgPlaca.y', PLACA_Y + 16)
+        doTweenY('dlgPulaPlaca', 'dlgPlaca', PLACA_Y, 0.2, 'backOut')
+        setProperty('dlgNome.y', NOME_Y + 16)
+        doTweenY('dlgPulaNome', 'dlgNome', NOME_Y, 0.2, 'backOut')
+    end
+    if l.grito then cameraShake('camOther', 0.012, 0.35) end
 
     linhaAtual = l
     mostrarPersonagem(l.quem)
@@ -258,14 +303,14 @@ local function mostrarLinha(i)
     end
     digitando = true
     setTextString('dlgTexto', '')
-    setProperty('dlgSeta.visible', false)
+    setProperty('dlgBtn.visible', false)
 end
 
 local function terminarLinhaAgora()
     nChars = #chars
     setTextString('dlgTexto', table.concat(chars))
     digitando = false
-    if not modoAuto then setProperty('dlgSeta.visible', true) end
+    if not modoAuto then setProperty('dlgBtn.visible', true) end
 end
 
 local function fecharDialogo()
@@ -325,6 +370,20 @@ iniciarSecao = function(n)
     end
 end
 
+local function comecarDialogo()
+    esperandoA = false
+    iniciarSecao(1)
+
+    doTweenAlpha('dlgEntradaCaixa', 'dlgCaixa', 1, 0.25, 'linear')
+    doTweenAlpha('dlgEntradaNome',  'dlgNome',  1, 0.25, 'linear')
+    doTweenAlpha('dlgEntradaTexto', 'dlgTexto', 1, 0.25, 'linear')
+    doTweenAlpha('dlgEntradaPlaca', 'dlgPlaca', 1, 0.25, 'linear')
+
+    -- a caixa entra pulando
+    setProperty('dlgCaixa.y', CAIXA_Y + 70)
+    doTweenY('dlgSobeCaixa', 'dlgCaixa', CAIXA_Y, 0.3, 'backOut')
+end
+
 local function iniciarDialogo(qual)
     fase = qual
     seq = pegarSequencia(qual)
@@ -333,11 +392,8 @@ local function iniciarDialogo(qual)
     personagemAtivo, animAtiva, linhaAtual = nil, nil, nil
 
     criarUI()
-    iniciarSecao(1)
-
-    doTweenAlpha('dlgEntradaCaixa', 'dlgCaixa', 1, 0.25, 'linear')
-    doTweenAlpha('dlgEntradaNome',  'dlgNome',  1, 0.25, 'linear')
-    doTweenAlpha('dlgEntradaTexto', 'dlgTexto', 1, 0.25, 'linear')
+    esperandoA = true
+    esperaDesde = tempo
 end
 
 -- CALLBACKS DO PSYCH
@@ -376,6 +432,14 @@ function onUpdate(elapsed)
         return
     end
 
+    -- espera A pra começar
+    if esperandoA then
+        if tempo - esperaDesde > 0.25 and apertouA() then
+            comecarDialogo()
+        end
+        return
+    end
+
     -- sfx agendados
     for _, s in ipairs(sfxFila) do
         if not s.feito and relogio >= s.em then
@@ -401,7 +465,7 @@ function onUpdate(elapsed)
         end
         if nChars >= #chars then
             digitando = false
-            if not modoAuto then setProperty('dlgSeta.visible', true) end
+            if not modoAuto then setProperty('dlgBtn.visible', true) end
         end
     end
 
@@ -424,9 +488,9 @@ function onUpdate(elapsed)
     else
         -- avança com Enter/Espaço
         if not digitando then
-            setProperty('dlgSeta.alpha', 0.55 + 0.45 * math.sin(tempo * 6))
+            setProperty('dlgBtn.y', BOTAO_Y + 4 * math.sin(tempo * 7))
         end
-        if tempo - abriuEm > 0.25 and keyJustPressed('accept') then
+        if tempo - abriuEm > 0.25 and apertouA() then
             if digitando then
                 terminarLinhaAgora()
             else
@@ -446,7 +510,8 @@ function onTweenCompleted(tag)
         removeLuaSprite('dlgCaixa', true)
         removeLuaText('dlgNome', true)
         removeLuaText('dlgTexto', true)
-        removeLuaText('dlgSeta', true)
+        removeLuaSprite('dlgPlaca', true)
+        removeLuaSprite('dlgBtn', true)
         removerPersonagens()
         ativo = false
         fechando = false
