@@ -68,7 +68,16 @@ local textoStarPowerX = 0      -- calculado no onCreatePost
 local textoStarPowerY = 0      -- calculado no onCreatePost
 local textoStarPowerVisivel = false
 
+-- Tutorial Danii Mix: Star Power "de mentirinha", só acontece depois do rebobinar
+local tutorial = false
+local tutorialUsado = false
+local TUT_ENCHE = 47400   -- a barra começa a encher (durante o rebobinar)
+local TUT_ATIVA = 50250   -- liga o Star Power
+local TUT_FIM = 94200     -- a barra zera junto com o fim da música
+
 function onCreatePost()
+    tutorial = string.lower(songName) == 'tutorialdanii'
+    if tutorial then starSpeedMult = 1 end   -- no tutorial as notas não aceleram
     precacheSound('cheering')
 
     -- Sobreposição laranja
@@ -205,7 +214,7 @@ end
 
 function goodNoteHit(id, direction, noteType, isSustainNote)
     -- Sistema original de ganho: preservado
-    if not starActive then
+    if not starActive and not tutorial then
         if isSustainNote then
             starPower = starPower + 0.78125
         else
@@ -242,7 +251,7 @@ end
 
 function noteMiss(id, direction, noteType, isSustainNote)
     -- Sistema original de perda: preservado
-    if not starActive then
+    if not starActive and not tutorial then
         starPower = starPower - starMissLoss
 
         if starPower < 0 then
@@ -460,6 +469,20 @@ function deactivateStarPower()
 end
 
 function onUpdate(elapsed)
+    if tutorial and not tutorialUsado then
+        local pos = getSongPosition()
+        if pos >= TUT_ATIVA then
+            tutorialUsado = true
+            starPower = starMax
+            starDrain = starMax / ((TUT_FIM - TUT_ATIVA) / 1000)
+            updateStarPower()
+            activateStarPower()
+        elseif pos >= TUT_ENCHE then
+            starPower = starMax * (pos - TUT_ENCHE) / (TUT_ATIVA - TUT_ENCHE)
+            updateStarPower()
+        end
+    end
+
     currentBeat = (getSongPosition() / 1000) * (bpm / 60)
 
     local iconWobble = math.sin(currentBeat * math.pi * 0.8) * 2
