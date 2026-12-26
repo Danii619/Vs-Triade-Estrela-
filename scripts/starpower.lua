@@ -9,8 +9,14 @@ local starDrain = 10
 
 -- Cabeça do Danii que enche de líquido (images/starpower/)
 local PASTA_CABECA = 'starpower/'
-local CABECA_W, CABECA_H = 268, 249
-local cabecaX, cabecaY = 4, 0  -- a altura é calculada no onCreatePost
+local CABECA_W, CABECA_H = 164, 152
+local CABECA_X, CABECA_Y = 92, 618     -- centro da cabeça
+local CABECA_GIRO = -9                 -- inclinação dela
+local PLACA_X, PLACA_Y = 0, 586        -- canto da plaquinha torta
+local ESTRELAS = {{192, 618}, {199, 647}, {206, 676}}  -- centros, de cima pra baixo
+local painelY = 0                      -- sobe tudo pra quem joga com as setas embaixo
+local estrelaAcesa = {false, false, false}
+local estrelaPulo = {0, 0, 0}
 local cabecaEntrada = 0        -- 0 = fora da tela, 1 = no lugar
 local shaderLiquido = 'starPowerLiquido'
 local temLiquido = false       -- shader do líquido ligado?
@@ -24,10 +30,10 @@ local ONDAS_FPS = 12
 -- cor do líquido conforme enche: roxo -> dourado
 local CORES_LIQUIDO = {
     {0.00,  76,   0, 163},     -- 4C00A3
-    {0.40,  88,   8, 168},
-    {0.66, 205,  86,  92},
-    {0.84, 255, 152,  38},
-    {1.00, 255, 204,  28}
+    {0.42,  88,   6, 166},
+    {0.60, 172,  48, 128},
+    {0.77, 244, 122,  44},
+    {1.00, 255, 206,  28}
 }
 
 local nivelMostrado = 0        -- segue o starPower de forma suave
@@ -195,8 +201,8 @@ function onCreatePost()
     -- atrás das notas, pra não tampar nada quando chega grande
     addLuaSprite('starPowerText', false)
 
-    -- cabeça, de trás pra frente: brilho, vidro vazio, líquido e o desenho
-    cabecaY = downscroll and 6 or (screenHeight - CABECA_H - 6)
+    -- painel do canto, de trás pra frente: plaquinha, estrelas, cabeça vazia, líquido e o desenho
+    painelY = downscroll and -530 or 0
 
     if checkFileExists('shaders/' .. shaderLiquido .. '.frag') then
         initLuaShader(shaderLiquido)
@@ -214,20 +220,30 @@ function onCreatePost()
         end
     end
 
-    makeLuaSprite('cabecaBrilho', PASTA_CABECA .. 'cabeca_brilho', 0, 0)
+    makeLuaSprite('cabecaPlaca', PASTA_CABECA .. 'cabeca_placa', 0, 0)
     makeLuaSprite('cabecaVazia', PASTA_CABECA .. 'cabeca_vazia', 0, 0)
     makeLuaSprite('cabecaLinha', PASTA_CABECA .. 'cabeca_linha', 0, 0)
 
-    setGraphicSize('cabecaBrilho', 440, 420)
-    updateHitbox('cabecaBrilho')
-    setBlendMode('cabecaBrilho', 'add')
+    setGraphicSize('cabecaPlaca', 264, 140)
+    updateHitbox('cabecaPlaca')
+    setObjectCamera('cabecaPlaca', 'hud')
+    addLuaSprite('cabecaPlaca', false)
+
+    for i = 1, 3 do
+        local tag = 'cabecaEstrela' .. i
+        makeLuaSprite(tag, PASTA_CABECA .. 'estrela', 0, 0)
+        setGraphicSize(tag, 28, 28)
+        updateHitbox(tag)
+        setObjectCamera(tag, 'hud')
+        addLuaSprite(tag, false)
+    end
 
     for _, tag in ipairs({'cabecaVazia', 'cabecaLiquido', 'cabecaLinha'}) do
         setGraphicSize(tag, CABECA_W, CABECA_H)
         updateHitbox(tag)
     end
 
-    for _, tag in ipairs({'cabecaBrilho', 'cabecaVazia', 'cabecaLiquido', 'cabecaLinha'}) do
+    for _, tag in ipairs({'cabecaVazia', 'cabecaLiquido', 'cabecaLinha'}) do
         setObjectCamera(tag, 'hud')
         addLuaSprite(tag, false)
     end
@@ -352,7 +368,7 @@ function activateStarPower()
     starActive = true
     shaderTarget = 1
 
-    puloCabeca = 0.20
+    puloCabeca = 0.15
     agito = 1
     nivelMostrado = 1
 
@@ -684,8 +700,11 @@ function animarCabeca(elapsed)
     agito = agito * math.exp(-elapsed * 2.5)
     ouro = lerp(ouro, starActive and 1 or 0, boundTo(elapsed * 6, 0, 1))
 
+    local giro = CABECA_GIRO + math.sin(currentBeat * math.pi * 0.8) * 1.5
+
     if temLiquido then
         setShaderFloat('cabecaLiquido', 'uTime', tempoOnda)
+        setShaderFloat('cabecaLiquido', 'uGiro', math.rad(giro))
         setShaderFloat('cabecaLiquido', 'uNivel', nivelMostrado)
         setShaderFloat('cabecaLiquido', 'uAgito', agito)
         setShaderFloat('cabecaLiquido', 'uOuro', ouro)
@@ -707,11 +726,11 @@ function animarCabeca(elapsed)
         cabecaEntrada = math.min(cabecaEntrada + elapsed / 0.5, 1)
     end
     local e = cabecaEntrada - 1
-    local x = lerp(-CABECA_W - 90, cabecaX, 1 + 2.7 * e * e * e + 1.7 * e * e)
+    -- quanto o painel inteiro tá deslocado pro lado
+    local fora = lerp(-280, 0, 1 + 2.7 * e * e * e + 1.7 * e * e)
 
     puloCabeca = puloCabeca * math.exp(-elapsed * 7)
     local pulo = 1 + puloCabeca
-    local giro = math.sin(currentBeat * math.pi * 0.8) * 2
 
     for _, tag in ipairs({'cabecaVazia', 'cabecaLiquido', 'cabecaLinha'}) do
         -- vidro, molde e desenho têm o dobro do tamanho da tela
@@ -719,20 +738,38 @@ function animarCabeca(elapsed)
         if tag == 'cabecaLiquido' and not temLiquido then
             escalaX, escalaY = CABECA_W / QUADRO_W, CABECA_H / QUADRO_H
         end
-        setProperty(tag .. '.x', x)
-        setProperty(tag .. '.y', cabecaY)
+        setProperty(tag .. '.x', fora + CABECA_X - CABECA_W / 2)
+        setProperty(tag .. '.y', painelY + CABECA_Y - CABECA_H / 2)
         setProperty(tag .. '.scale.x', escalaX * pulo)
         setProperty(tag .. '.scale.y', escalaY * pulo)
         setProperty(tag .. '.angle', giro)
     end
 
-    -- brilho em volta: cresce junto com o líquido e pulsa no Star Power
-    setProperty('cabecaBrilho.x', x + CABECA_W / 2 - 220)
-    setProperty('cabecaBrilho.y', cabecaY + CABECA_H / 2 - 210)
-    setProperty('cabecaBrilho.scale.x', 2 * pulo)
-    setProperty('cabecaBrilho.scale.y', 2 * pulo)
-    setProperty('cabecaBrilho.color', corInteira)
-    setProperty('cabecaBrilho.alpha', lerp(0.15 + 0.50 * nivelMostrado, 0.75 + 0.25 * batida, ouro))
+    setProperty('cabecaPlaca.x', fora + PLACA_X)
+    setProperty('cabecaPlaca.y', painelY + PLACA_Y)
+
+    -- as três estrelas acendem de baixo pra cima: 1/3, 2/3 e cheia
+    for i = 1, 3 do
+        local tag = 'cabecaEstrela' .. i
+        local ordem = 4 - i
+        local acesa
+        if starActive then
+            acesa = nivelMostrado > (ordem - 1) / 3
+        else
+            acesa = nivelMostrado >= ordem / 3 - 0.01
+        end
+
+        if acesa and not estrelaAcesa[i] then estrelaPulo[i] = 0.6 end
+        estrelaAcesa[i] = acesa
+        estrelaPulo[i] = estrelaPulo[i] * math.exp(-elapsed * 6)
+
+        local escala = 0.5 * ((acesa and 1 or 0.85) + estrelaPulo[i])
+        setProperty(tag .. '.x', fora + ESTRELAS[i][1] - 14)
+        setProperty(tag .. '.y', painelY + ESTRELAS[i][2] - 14)
+        setProperty(tag .. '.scale.x', escala)
+        setProperty(tag .. '.scale.y', escala)
+        setProperty(tag .. '.color', acesa and 0xFFCD1E or 0x54466E)
+    end
 end
 
 function onTweenCompleted(tag)
