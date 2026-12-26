@@ -19,6 +19,7 @@ local iconColor = 0xFF32127D
 local activeBarColor = 0xFFFFB65D
 
 local shaderName = 'starPowerShader'
+local temShader = false   -- só usa se o arquivo existir em shaders/
 
 local shaderIntensity = 0
 local shaderTarget = 0
@@ -186,10 +187,14 @@ function onCreatePost()
     addLuaSprite('iconAnimadoP1', true)
 
     -- Shader original
-    initLuaShader(shaderName)
-    setSpriteShader('camGame', shaderName)
-    setShaderFloat('camGame', 'uIntensity', 0)
-    setShaderFloat('camGame', 'uTime', 0)
+    if checkFileExists('shaders/' .. shaderName .. '.frag') then
+        initLuaShader(shaderName)
+        temShader = setSpriteShader('camGame', shaderName) == true
+        if temShader then
+            setShaderFloat('camGame', 'uIntensity', 0)
+            setShaderFloat('camGame', 'uTime', 0)
+        end
+    end
 
     updateStarPower()
 end
@@ -197,7 +202,7 @@ end
 function onBeatHit(beat)
     if starActive then
         setProperty('gf.specialAnim', true)
-        characterPlayAnim('gf', 'star-power', true)
+        playAnim('gf', 'star-power', true)
     end
 
     if usandoIconeAnimado then
@@ -235,13 +240,13 @@ function goodNoteHit(id, direction, noteType, isSustainNote)
     -- Animação do ícone, sem alterar a lógica das notas
     if usandoIconeAnimado then
         if direction == 0 then
-            objectPlayAnimation('iconAnimadoP1', 'singLEFT', true)
+            playAnim('iconAnimadoP1', 'singLEFT', true)
         elseif direction == 1 then
-            objectPlayAnimation('iconAnimadoP1', 'singDOWN', true)
+            playAnim('iconAnimadoP1', 'singDOWN', true)
         elseif direction == 2 then
-            objectPlayAnimation('iconAnimadoP1', 'singUP', true)
+            playAnim('iconAnimadoP1', 'singUP', true)
         elseif direction == 3 then
-            objectPlayAnimation('iconAnimadoP1', 'singRIGHT', true)
+            playAnim('iconAnimadoP1', 'singRIGHT', true)
         end
 
         setProperty('iconAnimadoP1.scale.x', escalaDesejada * 1.25)
@@ -342,10 +347,10 @@ function activateStarPower()
     usandoIconeAnimado = true
     setProperty('iconP1.visible', false)
     setProperty('iconAnimadoP1.visible', true)
-    objectPlayAnimation('iconAnimadoP1', 'idle', true)
+    playAnim('iconAnimadoP1', 'idle', true)
 
     setProperty('gf.specialAnim', true)
-    characterPlayAnim('gf', 'star-power', true)
+    playAnim('gf', 'star-power', true)
 
     cameraFlash('camGame', 'FFBB66', 0.25, true)
 
@@ -366,13 +371,9 @@ function activateStarPower()
     end
 
     -- Coloração original das notas
-    runHaxeCode([[
-        for (note in game.notes.members) {
-            if (note != null) {
-                note.color = ]] .. starNoteColor .. [[;
-            }
-        }
-    ]])
+    for i = 0, getProperty('notes.length') - 1 do
+        setPropertyFromGroup('notes', i, 'color', starNoteColor)
+    end
 
     for i = 0, 7 do
         setPropertyFromGroup('strumLineNotes', i, 'rgbShader.enabled', true)
@@ -388,7 +389,7 @@ function activateStarPower()
         setPropertyFromGroup('strumLineNotes', i, 'blend', 'multiply')
     end
 
-    setProperty('stage.camZoom', getProperty('stage.camZoom') - 0.20)
+    setProperty('defaultCamZoom', getProperty('defaultCamZoom') - 0.20)
 end
 
 function onTimerCompleted(tag)
@@ -404,7 +405,7 @@ function deactivateStarPower()
     setProperty('starFill.color', iconColor)
 
     setProperty('gf.specialAnim', false)
-    characterPlayAnim('gf', 'idle', true)
+    playAnim('gf', 'idle', true)
 
     doTweenAlpha('sumirLaranja', 'tomStarPower', 0, 0.5, 'linear')
 
@@ -445,7 +446,6 @@ function deactivateStarPower()
     addLuaSprite('starBlackFlashEnd', true)
 
     doTweenAlpha('blackFlashEndOut', 'starBlackFlashEnd', 0, 0.18, 'quadOut')
-    runTimer('removerBlackFlashEnd', 0.2)
 
     -- Restaurar as cores originais dos receptors
     for i = 0, 7 do
@@ -465,7 +465,16 @@ function deactivateStarPower()
         setPropertyFromGroup('strumLineNotes', i, 'rgbShader.enabled', false)
     end
 
-    setProperty('stage.camZoom', getProperty('stage.camZoom') + 0.20)
+    for i = 0, getProperty('notes.length') - 1 do
+        onSpawnNotePost(i)
+    end
+
+    -- setas do jogador voltam pro lugar uma vez só
+    for i = 4, 7 do
+        setPropertyFromGroup('strumLineNotes', i, 'x', _G['defaultPlayerStrumX' .. (i - 4)])
+    end
+
+    setProperty('defaultCamZoom', getProperty('defaultCamZoom') + 0.20)
 end
 
 function onUpdate(elapsed)
@@ -500,11 +509,6 @@ function onUpdate(elapsed)
 
             setPropertyFromGroup('strumLineNotes', i, 'x', defaultX + moverX)
         end
-    else
-        for i = 4, 7 do
-            local defaultX = _G['defaultPlayerStrumX' .. (i - 4)]
-            setPropertyFromGroup('strumLineNotes', i, 'x', defaultX)
-        end
     end
 
     if starActive then
@@ -532,7 +536,7 @@ function onUpdate(elapsed)
         updateStarPower()
     end
 
-    if shaderIntensity ~= shaderTarget then
+    if temShader and shaderIntensity ~= shaderTarget then
         local speed = 4 * elapsed
 
         if shaderTarget > shaderIntensity then
@@ -544,7 +548,7 @@ function onUpdate(elapsed)
         setShaderFloat('camGame', 'uIntensity', shaderIntensity)
     end
 
-    if shaderIntensity > 0 then
+    if temShader and shaderIntensity > 0 then
         shaderTime = shaderTime + elapsed
         setShaderFloat('camGame', 'uTime', shaderTime)
     end
@@ -617,16 +621,16 @@ function onUpdatePost(elapsed)
         local animAtual = getProperty('iconAnimadoP1.animation.curAnim.name')
 
         if vida < 0.4 and animAtual == 'idle' then
-            objectPlayAnimation('iconAnimadoP1', 'losing', false)
+            playAnim('iconAnimadoP1', 'losing', false)
         elseif vida >= 0.4 and animAtual == 'losing' then
-            objectPlayAnimation('iconAnimadoP1', 'idle', false)
+            playAnim('iconAnimadoP1', 'idle', false)
         end
 
         local animTerminou = getProperty('iconAnimadoP1.animation.curAnim.finished')
         animAtual = getProperty('iconAnimadoP1.animation.curAnim.name')
 
         if animTerminou and animAtual ~= 'idle' and animAtual ~= 'losing' then
-            objectPlayAnimation(
+            playAnim(
                 'iconAnimadoP1',
                 vida < 0.4 and 'losing' or 'idle',
                 true
