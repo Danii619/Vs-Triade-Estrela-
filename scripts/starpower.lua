@@ -13,10 +13,7 @@ local CABECA_W, CABECA_H = 164, 152
 local CABECA_X, CABECA_Y = 92, 618     -- centro da cabeça
 local CABECA_GIRO = -9                 -- inclinação dela
 local PLACA_X, PLACA_Y = 0, 586        -- canto da plaquinha torta
-local ESTRELAS = {{192, 618}, {199, 647}, {206, 676}}  -- centros, de cima pra baixo
 local painelY = 0                      -- sobe tudo pra quem joga com as setas embaixo
-local estrelaAcesa = {false, false, false}
-local estrelaPulo = {0, 0, 0}
 local cabecaEntrada = 0        -- 0 = fora da tela, 1 = no lugar
 local shaderLiquido = 'starPowerLiquido'
 local temLiquido = false       -- shader do líquido ligado?
@@ -201,7 +198,7 @@ function onCreatePost()
     -- atrás das notas, pra não tampar nada quando chega grande
     addLuaSprite('starPowerText', false)
 
-    -- painel do canto, de trás pra frente: plaquinha, estrelas, cabeça vazia, líquido e o desenho
+    -- painel do canto, de trás pra frente: plaquinha, cabeça vazia, líquido e o desenho
     painelY = downscroll and -530 or 0
 
     if checkFileExists('shaders/' .. shaderLiquido .. '.frag') then
@@ -228,15 +225,6 @@ function onCreatePost()
     updateHitbox('cabecaPlaca')
     setObjectCamera('cabecaPlaca', 'hud')
     addLuaSprite('cabecaPlaca', false)
-
-    for i = 1, 3 do
-        local tag = 'cabecaEstrela' .. i
-        makeLuaSprite(tag, PASTA_CABECA .. 'estrela', 0, 0)
-        setGraphicSize(tag, 28, 28)
-        updateHitbox(tag)
-        setObjectCamera(tag, 'hud')
-        addLuaSprite(tag, false)
-    end
 
     for _, tag in ipairs({'cabecaVazia', 'cabecaLiquido', 'cabecaLinha'}) do
         setGraphicSize(tag, CABECA_W, CABECA_H)
@@ -747,29 +735,6 @@ function animarCabeca(elapsed)
 
     setProperty('cabecaPlaca.x', fora + PLACA_X)
     setProperty('cabecaPlaca.y', painelY + PLACA_Y)
-
-    -- as três estrelas acendem de baixo pra cima: 1/3, 2/3 e cheia
-    for i = 1, 3 do
-        local tag = 'cabecaEstrela' .. i
-        local ordem = 4 - i
-        local acesa
-        if starActive then
-            acesa = nivelMostrado > (ordem - 1) / 3
-        else
-            acesa = nivelMostrado >= ordem / 3 - 0.01
-        end
-
-        if acesa and not estrelaAcesa[i] then estrelaPulo[i] = 0.6 end
-        estrelaAcesa[i] = acesa
-        estrelaPulo[i] = estrelaPulo[i] * math.exp(-elapsed * 6)
-
-        local escala = 0.5 * ((acesa and 1 or 0.85) + estrelaPulo[i])
-        setProperty(tag .. '.x', fora + ESTRELAS[i][1] - 14)
-        setProperty(tag .. '.y', painelY + ESTRELAS[i][2] - 14)
-        setProperty(tag .. '.scale.x', escala)
-        setProperty(tag .. '.scale.y', escala)
-        setProperty(tag .. '.color', acesa and 0xFFCD1E or 0x54466E)
-    end
 end
 
 function onTweenCompleted(tag)
