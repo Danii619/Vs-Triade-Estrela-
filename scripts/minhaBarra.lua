@@ -75,7 +75,8 @@ function onUpdatePost(elapsed)
     local iconOffset = 26 
 
     -- Calcula a posição ideal de encontro dos ícones
-    local iconXPosition = barX + splitPoint
+    -- (o +121 segura os ícones na ponta esquerda da barra, fora da cabeça do Star Power)
+    local iconXPosition = barX + math.max(splitPoint, 121)
 
     -- Trava para os ícones não saírem pelas bordas da barra de 750px
     local minX = barX + iconOffset
