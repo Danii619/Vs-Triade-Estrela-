@@ -1,46 +1,71 @@
 #pragma header
 
-// Star Power: moldura dourada pulsando e brilhos subindo pelas laterais
+// Star Power: raios de sol entrando por cima da tela
 uniform float uTime;
 uniform float uIntensity;
 
-float sorteio(vec2 p)
+float sorteio(float n)
 {
-    return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+    return fract(sin(n * 12.9898) * 4375.8545);
 }
 
-float brilhos(vec2 uv, float colunas, float velocidade)
+// ruído suave de uma dimensão
+float ruido(float x)
 {
-    vec2 g = vec2(uv.x * colunas, (uv.y + uTime * velocidade) * colunas * 0.5625);
-    vec2 id = floor(g);
-    vec2 f = fract(g) - 0.5;
-    float s = sorteio(id);
-    if (s < 0.72) return 0.0;
-    f += vec2(sorteio(id + 3.1), sorteio(id + 7.7)) * 0.4 - 0.2;
-    // estrelinha de quatro pontas
-    float d = sqrt(abs(f.x)) + sqrt(abs(f.y));
-    float pisca = 0.6 + 0.4 * sin(uTime * 6.0 + s * 40.0);
-    return smoothstep(0.65, 0.25, d) * pisca;
+    float i = floor(x);
+    float f = fract(x);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(sorteio(i), sorteio(i + 1.0), f);
+}
+
+// feixes: duas camadas andando devagar em sentidos opostos
+float feixes(float ang, float escala, float vel)
+{
+    float a = ruido(ang * escala + uTime * vel + 40.0);
+    float b = ruido(ang * escala * 1.7 - uTime * vel * 1.3 + 90.0);
+    return a * b;
 }
 
 void main()
 {
     vec2 uv = openfl_TextureCoordv;
-    vec2 c = uv - 0.5;
 
-    // quanto mais perto da borda, mais forte (o meio fica limpo pras notas)
-    float borda = smoothstep(0.30, 0.72, length(c * vec2(1.0, 1.1)));
-    float lado = smoothstep(0.22, 0.48, abs(c.x));
-    float pulso = 0.85 + 0.15 * sin(uTime * 5.0);
+    // o sol fica fora da tela, em cima e um pouco pra esquerda
+    vec2 p = vec2((uv.x - 0.20) * 1.7778, uv.y + 0.42);
+    float dist = length(p);
+    float ang = atan(p.x, p.y);
 
-    float luz = brilhos(uv, 18.0, 0.12) + brilhos(uv + 0.37, 28.0, 0.20) * 0.7;
-    luz *= lado;
+    // raios largos e macios + raios finos por cima
+    float largos = smoothstep(0.12, 0.75, feixes(ang, 5.0, 0.10));
+    float finos = smoothstep(0.22, 0.85, feixes(ang, 17.0, 0.16));
+    float raios = largos * 0.75 + finos * 0.55 * (0.35 + largos);
 
-    vec3 dourado = vec3(1.0, 0.72, 0.18);
-    float aBorda = borda * 0.55 * pulso;
-    float aLuz = clamp(luz, 0.0, 1.0);
-    float a = clamp(aBorda + aLuz, 0.0, 1.0) * uIntensity;
-    vec3 cor = mix(dourado, vec3(1.0, 0.97, 0.75), aLuz);
+    // os raios crescem quando o Star Power liga e somem com a distância
+    float alcance = mix(0.55, 2.25, uIntensity);
+    float queda = 1.0 - smoothstep(0.30, alcance, dist);
+    queda *= queda;
 
-    gl_FragColor = vec4(cor * a, a);
+    // clarão em volta do sol, respirando devagar
+    float clarao = exp(-dist * 2.6) * (0.95 + 0.10 * sin(uTime * 1.6));
+
+    float luz = raios * queda * 1.15 + clarao * 0.55 + queda * 0.10;
+
+    // segura o brilho pra não estourar em cima das notas
+    luz = 0.90 * (1.0 - exp(-luz * 1.45));
+
+    // perto do sol é quase branco, longe vai pro laranja
+    vec3 quente = vec3(1.0, 0.50, 0.14);
+    vec3 ouro = vec3(1.0, 0.78, 0.36);
+    vec3 branco = vec3(1.0, 0.95, 0.80);
+    vec3 cor = mix(quente, ouro, smoothstep(0.05, 0.45, luz));
+    cor = mix(cor, branco, smoothstep(0.45, 0.90, luz));
+
+    // granulado bem leve pra não formar faixas no degradê
+    float grao = (sorteio(dot(uv, vec2(91.7, 47.3)) + fract(uTime)) - 0.5) / 128.0;
+
+    vec3 luzFinal = max(cor * luz + grao * step(0.01, luz), 0.0) * uIntensity;
+
+    // alfa baixo = a luz soma com o cenário em vez de tampar
+    float a = clamp(luz * 0.22, 0.0, 0.5) * uIntensity;
+    gl_FragColor = vec4(min(luzFinal, 1.0), a);
 }
