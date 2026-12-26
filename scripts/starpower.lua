@@ -28,17 +28,11 @@ local shaderTime = 0
 local opacidadeLaranja = 0.225
 local qtdEstrelas = 20
 
-local starSpeedMult = 2
+local COR_OURO = {0xFFD700, 0xFFAA00, 0xFFFFFF}
 
-local starNoteColor = 0xFFFFD700
-local defaultNoteColor = 0xFFFFFFFF
-
-local defaultColors = {
-    {0xC24B99, 0x00FFFF, 0xFFFFFF},
-    {0x00FFFF, 0x00FFFF, 0xFFFFFF},
-    {0x12FA05, 0x00FFFF, 0xFFFFFF},
-    {0xF9393F, 0x00FFFF, 0xFFFFFF}
-}
+-- cores que as notas e setas tinham antes do Star Power
+local coresNotas = {}
+local coresSetas = {}
 
 local currentBeat = 0
 
@@ -78,7 +72,6 @@ local TUT_FIM = 94200     -- a barra zera junto com o fim da música
 
 function onCreatePost()
     tutorial = string.lower(songName) == 'tutorialdanii'
-    if tutorial then starSpeedMult = 1 end   -- no tutorial as notas não aceleram
     precacheSound('cheering')
 
     -- Sobreposição laranja
@@ -274,38 +267,46 @@ function noteMiss(id, direction, noteType, isSustainNote)
     end
 end
 
-function onSpawnNotePost(id)
-    -- SISTEMA ORIGINAL DAS NOTAS: mantido
-    if starActive then
-        setPropertyFromGroup('notes', id, 'multSpeed', starSpeedMult)
-        setPropertyFromGroup('notes', id, 'color', starNoteColor)
-        setPropertyFromGroup('notes', id, 'rgbShader.enabled', true)
+local function lerCores(grupo, i)
+    return {
+        getPropertyFromGroup(grupo, i, 'rgbShader.r'),
+        getPropertyFromGroup(grupo, i, 'rgbShader.g'),
+        getPropertyFromGroup(grupo, i, 'rgbShader.b'),
+        getPropertyFromGroup(grupo, i, 'rgbShader.enabled')
+    }
+end
 
-        setRGBColor(
-            'notes',
-            id,
-            0xFFD700,
-            0xFFAA00,
-            0xFFFFFF
-        )
-    else
-        setPropertyFromGroup('notes', id, 'multSpeed', 1)
-        setPropertyFromGroup('notes', id, 'color', defaultNoteColor)
+-- identifica a nota mesmo quando a posição dela na lista muda
+local function chaveDaNota(i)
+    return tostring(getPropertyFromGroup('notes', i, 'strumTime'))
+        .. '|' .. tostring(getPropertyFromGroup('notes', i, 'noteData'))
+        .. '|' .. tostring(getPropertyFromGroup('notes', i, 'mustPress'))
+        .. '|' .. tostring(getPropertyFromGroup('notes', i, 'isSustainNote'))
+end
 
-        local noteData = getPropertyFromGroup('notes', id, 'noteData')
-        local colors = defaultColors[(noteData % 4) + 1]
-
-        setRGBColor(
-            'notes',
-            id,
-            colors[1],
-            colors[2],
-            colors[3]
-        )
-
-        setPropertyFromGroup('notes', id, 'rgbShader.enabled', false)
+local function dourarNotas()
+    for i = 0, getProperty('notes.length') - 1 do
+        if getPropertyFromGroup('notes', i, 'rgbShader.r') ~= COR_OURO[1] then
+            coresNotas[chaveDaNota(i)] = lerCores('notes', i)
+            setRGBColor('notes', i, COR_OURO[1], COR_OURO[2], COR_OURO[3])
+            setPropertyFromGroup('notes', i, 'rgbShader.enabled', true)
+        end
     end
 end
+
+-- A imagem das notas é vermelha pura: quem pinta é o rgbShader.
+-- Por isso ele volta com a cor original, em vez de ser desligado.
+local function restaurarNotas()
+    for i = 0, getProperty('notes.length') - 1 do
+        local c = coresNotas[chaveDaNota(i)]
+        if c then
+            setRGBColor('notes', i, c[1], c[2], c[3])
+            setPropertyFromGroup('notes', i, 'rgbShader.enabled', c[4])
+        end
+    end
+    coresNotas = {}
+end
+
 function activateStarPower()
     starActive = true
     shaderTarget = 1
@@ -377,22 +378,13 @@ function activateStarPower()
         setProperty(tag .. '.x', math.random(-100, screenWidth + 100))
     end
 
-    -- Coloração original das notas
-    for i = 0, getProperty('notes.length') - 1 do
-        setPropertyFromGroup('notes', i, 'color', starNoteColor)
-    end
+    dourarNotas()
 
-    for i = 0, 7 do
+    -- só as setas do jogador (4 a 7); as do oponente ficam normais
+    for i = 4, 7 do
+        coresSetas[i] = lerCores('strumLineNotes', i)
+        setRGBColor('strumLineNotes', i, COR_OURO[1], COR_OURO[2], COR_OURO[3])
         setPropertyFromGroup('strumLineNotes', i, 'rgbShader.enabled', true)
-
-        setRGBColor(
-            'strumLineNotes',
-            i,
-            0xFFD700,
-            0xFFAA00,
-            0xFFFFFF
-        )
-
         setPropertyFromGroup('strumLineNotes', i, 'blend', 'multiply')
     end
 
@@ -454,30 +446,18 @@ function deactivateStarPower()
 
     doTweenAlpha('blackFlashEndOut', 'starBlackFlashEnd', 0, 0.18, 'quadOut')
 
-    -- Restaurar as cores originais dos receptors
-    for i = 0, 7 do
-        local direction = (i % 4) + 1
-        local colors = defaultColors[direction]
+    restaurarNotas()
 
-        setPropertyFromGroup('strumLineNotes', i, 'blend', 'normal')
-
-        setRGBColor(
-            'strumLineNotes',
-            i,
-            colors[1],
-            colors[2],
-            colors[3]
-        )
-
-        setPropertyFromGroup('strumLineNotes', i, 'rgbShader.enabled', false)
-    end
-
-    for i = 0, getProperty('notes.length') - 1 do
-        onSpawnNotePost(i)
-    end
-
-    -- setas do jogador voltam pro lugar uma vez só
+    -- setas do jogador: cor e lugar de antes
     for i = 4, 7 do
+        local c = coresSetas[i]
+        if c then
+            setRGBColor('strumLineNotes', i, c[1], c[2], c[3])
+            -- parada = cinza (sem shader); apertada = colorida
+            local anim = getPropertyFromGroup('strumLineNotes', i, 'animation.curAnim.name')
+            setPropertyFromGroup('strumLineNotes', i, 'rgbShader.enabled', anim ~= 'static')
+        end
+        setPropertyFromGroup('strumLineNotes', i, 'blend', 'normal')
         setPropertyFromGroup('strumLineNotes', i, 'x', _G['defaultPlayerStrumX' .. (i - 4)])
     end
 
@@ -563,19 +543,9 @@ function onUpdate(elapsed)
 end
 
 function onUpdatePost(elapsed)
-    -- Cores originais das notas durante o Star Power
+    -- Notas que forem aparecendo durante o Star Power também ficam douradas
     if starActive then
-        for i = 0, getProperty('notes.length') - 1 do
-            setPropertyFromGroup('notes', i, 'rgbShader.enabled', true)
-
-            setRGBColor(
-                'notes',
-                i,
-                0xFFD700,
-                0xFFAA00,
-                0xFFFFFF
-            )
-        end
+        dourarNotas()
     end
 
     -- Volta suave do pulso do texto Star Power
