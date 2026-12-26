@@ -9,25 +9,33 @@ local starDrain = 10
 
 -- Cabeça do Danii que enche de líquido (images/starpower/)
 local PASTA_CABECA = 'starpower/'
-local CABECA_W, CABECA_H = 140, 130
-local cabecaX, cabecaY = 0, 0  -- calculado no onCreatePost
+local CABECA_W, CABECA_H = 268, 249
+local cabecaX, cabecaY = 4, 0  -- a altura é calculada no onCreatePost
+local cabecaEntrada = 0        -- 0 = fora da tela, 1 = no lugar
+local shaderLiquido = 'starPowerLiquido'
+local temLiquido = false       -- shader do líquido ligado?
+
+-- reserva pra quem joga com shaders desligados: líquido em quadros prontos
+local QUADRO_W, QUADRO_H = 140, 130
 local NIVEIS = 40              -- 0 = vazia, 40 = cheia
 local ONDAS = 8                -- quadros da ondinha em cada nível
 local ONDAS_FPS = 12
 
 -- cor do líquido conforme enche: roxo -> dourado
 local CORES_LIQUIDO = {
-    {0.00, 139,  61, 255},
-    {0.40, 170,  70, 215},
-    {0.65, 232, 120,  90},
-    {0.85, 255, 170,  40},
-    {1.00, 255, 205,  30}
+    {0.00,  76,   0, 163},     -- 4C00A3
+    {0.40,  88,   8, 168},
+    {0.66, 205,  86,  92},
+    {0.84, 255, 152,  38},
+    {1.00, 255, 204,  28}
 }
 
 local nivelMostrado = 0        -- segue o starPower de forma suave
 local nivelAtual = -1
 local tempoOnda = 0
 local puloCabeca = 0
+local agito = 0                -- o líquido balança a cada nota acertada
+local ouro = 0
 
 local shaderName = 'starPowerShader'
 local temShader = false   -- só usa se o arquivo existir em shaders/
@@ -187,26 +195,39 @@ function onCreatePost()
     -- atrás das notas, pra não tampar nada quando chega grande
     addLuaSprite('starPowerText', false)
 
-    -- cabeça: vidro vazio, líquido e o desenho por cima (atrás das notas)
-    cabecaX = screenWidth - CABECA_W - 6
-    cabecaY = downscroll and 90 or 490
+    -- cabeça, de trás pra frente: brilho, vidro vazio, líquido e o desenho
+    cabecaY = downscroll and 6 or (screenHeight - CABECA_H - 6)
 
-    makeLuaSprite('cabecaVazia', PASTA_CABECA .. 'cabeca_vazia', cabecaX, cabecaY)
-    makeLuaSprite('cabecaLiquido', nil, cabecaX, cabecaY)
-    loadGraphic('cabecaLiquido', PASTA_CABECA .. 'cabeca_liquido', CABECA_W, CABECA_H)
-    makeLuaSprite('cabecaLinha', PASTA_CABECA .. 'cabeca_linha', cabecaX, cabecaY)
-
-    for n = 0, NIVEIS do
-        local quadros = {}
-        for o = 1, ONDAS do quadros[o] = n * ONDAS + o - 1 end
-        addAnimation('cabecaLiquido', 'nivel' .. n, quadros, ONDAS_FPS, true)
+    if checkFileExists('shaders/' .. shaderLiquido .. '.frag') then
+        initLuaShader(shaderLiquido)
+        makeLuaSprite('cabecaLiquido', PASTA_CABECA .. 'cabeca_mascara', 0, 0)
+        temLiquido = setSpriteShader('cabecaLiquido', shaderLiquido) == true
     end
+
+    if not temLiquido then
+        makeLuaSprite('cabecaLiquido', nil, 0, 0)
+        loadGraphic('cabecaLiquido', PASTA_CABECA .. 'cabeca_liquido', QUADRO_W, QUADRO_H)
+        for n = 0, NIVEIS do
+            local quadros = {}
+            for o = 1, ONDAS do quadros[o] = n * ONDAS + o - 1 end
+            addAnimation('cabecaLiquido', 'nivel' .. n, quadros, ONDAS_FPS, true)
+        end
+    end
+
+    makeLuaSprite('cabecaBrilho', PASTA_CABECA .. 'cabeca_brilho', 0, 0)
+    makeLuaSprite('cabecaVazia', PASTA_CABECA .. 'cabeca_vazia', 0, 0)
+    makeLuaSprite('cabecaLinha', PASTA_CABECA .. 'cabeca_linha', 0, 0)
+
+    setGraphicSize('cabecaBrilho', 440, 420)
+    updateHitbox('cabecaBrilho')
+    setBlendMode('cabecaBrilho', 'add')
 
     for _, tag in ipairs({'cabecaVazia', 'cabecaLiquido', 'cabecaLinha'}) do
         setGraphicSize(tag, CABECA_W, CABECA_H)
         updateHitbox(tag)
-        setProperty(tag .. '.x', cabecaX)
-        setProperty(tag .. '.y', cabecaY)
+    end
+
+    for _, tag in ipairs({'cabecaBrilho', 'cabecaVazia', 'cabecaLiquido', 'cabecaLinha'}) do
         setObjectCamera(tag, 'hud')
         addLuaSprite(tag, false)
     end
@@ -217,7 +238,7 @@ end
 function onBeatHit()
     if starActive then
         batida = 1
-        puloCabeca = math.max(puloCabeca, 0.06)
+        puloCabeca = math.max(puloCabeca, 0.04)
     end
 
     if starActive then
@@ -238,6 +259,8 @@ function onBeatHit()
 end
 
 function goodNoteHit(id, direction, noteType, isSustainNote)
+    agito = math.max(agito, isSustainNote and 0.4 or 1)
+
     -- Sistema original de ganho: preservado
     if not starActive and not tutorial then
         if isSustainNote then
@@ -329,7 +352,8 @@ function activateStarPower()
     starActive = true
     shaderTarget = 1
 
-    puloCabeca = 0.30
+    puloCabeca = 0.20
+    agito = 1
     nivelMostrado = 1
 
     playSound('cheering', 1.6)
@@ -639,13 +663,11 @@ local function corDoLiquido(p)
         local a, b = CORES_LIQUIDO[i - 1], CORES_LIQUIDO[i]
         if p <= b[1] then
             local k = (p - a[1]) / (b[1] - a[1])
-            local r = math.floor(lerp(a[2], b[2], k) + 0.5)
-            local g = math.floor(lerp(a[3], b[3], k) + 0.5)
-            local z = math.floor(lerp(a[4], b[4], k) + 0.5)
-            return r * 65536 + g * 256 + z
+            return lerp(a[2], b[2], k), lerp(a[3], b[3], k), lerp(a[4], b[4], k)
         end
     end
-    return 0xFFCD1E
+    local fim = CORES_LIQUIDO[#CORES_LIQUIDO]
+    return fim[2], fim[3], fim[4]
 end
 
 function animarCabeca(elapsed)
@@ -655,31 +677,62 @@ function animarCabeca(elapsed)
     local alvo = boundTo(starPower / starMax, 0, 1)
     nivelMostrado = lerp(nivelMostrado, alvo, boundTo(elapsed * 9, 0, 1))
 
-    local nivel = math.floor(nivelMostrado * NIVEIS + 0.5)
-    if nivel ~= nivelAtual then
-        nivelAtual = nivel
-        -- continua a ondinha de onde ela estava
-        playAnim('cabecaLiquido', 'nivel' .. nivel, true, false, math.floor(tempoOnda * ONDAS_FPS) % ONDAS)
+    -- enchendo vai do roxo pro dourado; no Star Power esvazia sempre dourado
+    local r, g, b = corDoLiquido(starActive and 1 or nivelMostrado)
+    local corInteira = math.floor(r + 0.5) * 65536 + math.floor(g + 0.5) * 256 + math.floor(b + 0.5)
+
+    agito = agito * math.exp(-elapsed * 2.5)
+    ouro = lerp(ouro, starActive and 1 or 0, boundTo(elapsed * 6, 0, 1))
+
+    if temLiquido then
+        setShaderFloat('cabecaLiquido', 'uTime', tempoOnda)
+        setShaderFloat('cabecaLiquido', 'uNivel', nivelMostrado)
+        setShaderFloat('cabecaLiquido', 'uAgito', agito)
+        setShaderFloat('cabecaLiquido', 'uOuro', ouro)
+        setShaderFloat('cabecaLiquido', 'uR', r / 255)
+        setShaderFloat('cabecaLiquido', 'uG', g / 255)
+        setShaderFloat('cabecaLiquido', 'uB', b / 255)
+    else
+        local nivel = math.floor(nivelMostrado * NIVEIS + 0.5)
+        if nivel ~= nivelAtual then
+            nivelAtual = nivel
+            -- continua a ondinha de onde ela estava
+            playAnim('cabecaLiquido', 'nivel' .. nivel, true, false, math.floor(tempoOnda * ONDAS_FPS) % ONDAS)
+        end
+        setProperty('cabecaLiquido.color', corInteira)
     end
 
-    -- enchendo vai do roxo pro dourado; no Star Power esvazia sempre dourado
-    setProperty('cabecaLiquido.color', corDoLiquido(starActive and 1 or nivelMostrado))
+    -- entra pulando pela esquerda; com as setas em cima, espera o aviso da música sair
+    if getSongPosition() >= (downscroll and 0 or 4600) and cabecaEntrada < 1 then
+        cabecaEntrada = math.min(cabecaEntrada + elapsed / 0.5, 1)
+    end
+    local e = cabecaEntrada - 1
+    local x = lerp(-CABECA_W - 90, cabecaX, 1 + 2.7 * e * e * e + 1.7 * e * e)
 
     puloCabeca = puloCabeca * math.exp(-elapsed * 7)
     local pulo = 1 + puloCabeca
     local giro = math.sin(currentBeat * math.pi * 0.8) * 2
 
-    -- o desenho e o vidro têm o dobro do tamanho, por isso a metade
-    setProperty('cabecaVazia.scale.x', 0.5 * pulo)
-    setProperty('cabecaVazia.scale.y', 0.5 * pulo)
-    setProperty('cabecaLinha.scale.x', 0.5 * pulo)
-    setProperty('cabecaLinha.scale.y', 0.5 * pulo)
-    setProperty('cabecaLiquido.scale.x', pulo)
-    setProperty('cabecaLiquido.scale.y', pulo)
+    for _, tag in ipairs({'cabecaVazia', 'cabecaLiquido', 'cabecaLinha'}) do
+        -- vidro, molde e desenho têm o dobro do tamanho da tela
+        local escalaX, escalaY = 0.5, 0.5
+        if tag == 'cabecaLiquido' and not temLiquido then
+            escalaX, escalaY = CABECA_W / QUADRO_W, CABECA_H / QUADRO_H
+        end
+        setProperty(tag .. '.x', x)
+        setProperty(tag .. '.y', cabecaY)
+        setProperty(tag .. '.scale.x', escalaX * pulo)
+        setProperty(tag .. '.scale.y', escalaY * pulo)
+        setProperty(tag .. '.angle', giro)
+    end
 
-    setProperty('cabecaVazia.angle', giro)
-    setProperty('cabecaLinha.angle', giro)
-    setProperty('cabecaLiquido.angle', giro)
+    -- brilho em volta: cresce junto com o líquido e pulsa no Star Power
+    setProperty('cabecaBrilho.x', x + CABECA_W / 2 - 220)
+    setProperty('cabecaBrilho.y', cabecaY + CABECA_H / 2 - 210)
+    setProperty('cabecaBrilho.scale.x', 2 * pulo)
+    setProperty('cabecaBrilho.scale.y', 2 * pulo)
+    setProperty('cabecaBrilho.color', corInteira)
+    setProperty('cabecaBrilho.alpha', lerp(0.15 + 0.50 * nivelMostrado, 0.75 + 0.25 * batida, ouro))
 end
 
 function onTweenCompleted(tag)
