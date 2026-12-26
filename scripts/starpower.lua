@@ -7,18 +7,27 @@ local starMissLoss = 3
 local starActive = false
 local starDrain = 10
 
-local barX = 1204             -- encostada no canto, fora das setas
-local barY = 165
+-- Cabeça do Danii que enche de líquido (images/starpower/)
+local PASTA_CABECA = 'starpower/'
+local CABECA_W, CABECA_H = 140, 130
+local cabecaX, cabecaY = 0, 0  -- calculado no onCreatePost
+local NIVEIS = 40              -- 0 = vazia, 40 = cheia
+local ONDAS = 8                -- quadros da ondinha em cada nível
+local ONDAS_FPS = 12
 
-local barW = 75
-local barH = 500
+-- cor do líquido conforme enche: roxo -> dourado
+local CORES_LIQUIDO = {
+    {0.00, 139,  61, 255},
+    {0.40, 170,  70, 215},
+    {0.65, 232, 120,  90},
+    {0.85, 255, 170,  40},
+    {1.00, 255, 205,  30}
+}
 
-local iconTam = 80            -- tamanho da carinha
-local iconOffsetX = -3
-local iconOffsetY = -18
-
-local iconColor = 0xFF32127D
-local activeBarColor = 0xFFFFB65D
+local nivelMostrado = 0        -- segue o starPower de forma suave
+local nivelAtual = -1
+local tempoOnda = 0
+local puloCabeca = 0
 
 local shaderName = 'starPowerShader'
 local temShader = false   -- só usa se o arquivo existir em shaders/
@@ -34,8 +43,6 @@ local COR_OURO = {0xFFD700, 0xFFAA00, 0xFFFFFF}
 
 -- cores que as notas e setas tinham antes do Star Power
 local coresNotas = {}
-local coresSetas = {}
-
 local currentBeat = 0
 
 local strumMoveX = 30
@@ -119,36 +126,6 @@ function onCreatePost()
         addLuaSprite(tag, true)
     end
 
-    -- Barra
-    makeLuaSprite('starBase', 'starBase', 0, 0)
-    setObjectCamera('starBase', 'hud')
-    setGraphicSize('starBase', barW, barH)
-    updateHitbox('starBase')
-    setProperty('starBase.x', barX)
-    setProperty('starBase.y', barY)
-    addLuaSprite('starBase', true)
-
-    makeLuaSprite('starFill', 'starFill', 0, 0)
-    setObjectCamera('starFill', 'hud')
-    addLuaSprite('starFill', true)
-    setProperty('starFill.color', iconColor)
-
-    -- Ícones da barra
-    makeLuaSprite('starIcon', 'starIcon', 0, 0)
-    setObjectCamera('starIcon', 'hud')
-    setGraphicSize('starIcon', iconTam, iconTam)
-    updateHitbox('starIcon')
-    setProperty('starIcon.x', barX + iconOffsetX)
-    addLuaSprite('starIcon', true)
-
-    makeLuaSprite('starIcon_dourada', 'starIcon_dourada', 0, 0)
-    setObjectCamera('starIcon_dourada', 'hud')
-    setGraphicSize('starIcon_dourada', iconTam, iconTam)
-    updateHitbox('starIcon_dourada')
-    setProperty('starIcon_dourada.x', barX + iconOffsetX)
-    setProperty('starIcon_dourada.alpha', 0)
-    addLuaSprite('starIcon_dourada', true)
-
     -- Texto: arquivo em images/STARPOWERtext.png
     makeLuaSprite('starPowerText', 'STARPOWERtext', 0, 0)
     setObjectCamera('starPowerText', 'hud')
@@ -210,11 +187,38 @@ function onCreatePost()
     -- atrás das notas, pra não tampar nada quando chega grande
     addLuaSprite('starPowerText', false)
 
-    updateStarPower()
+    -- cabeça: vidro vazio, líquido e o desenho por cima (atrás das notas)
+    cabecaX = screenWidth - CABECA_W - 6
+    cabecaY = downscroll and 90 or 490
+
+    makeLuaSprite('cabecaVazia', PASTA_CABECA .. 'cabeca_vazia', cabecaX, cabecaY)
+    makeLuaSprite('cabecaLiquido', nil, cabecaX, cabecaY)
+    loadGraphic('cabecaLiquido', PASTA_CABECA .. 'cabeca_liquido', CABECA_W, CABECA_H)
+    makeLuaSprite('cabecaLinha', PASTA_CABECA .. 'cabeca_linha', cabecaX, cabecaY)
+
+    for n = 0, NIVEIS do
+        local quadros = {}
+        for o = 1, ONDAS do quadros[o] = n * ONDAS + o - 1 end
+        addAnimation('cabecaLiquido', 'nivel' .. n, quadros, ONDAS_FPS, true)
+    end
+
+    for _, tag in ipairs({'cabecaVazia', 'cabecaLiquido', 'cabecaLinha'}) do
+        setGraphicSize(tag, CABECA_W, CABECA_H)
+        updateHitbox(tag)
+        setProperty(tag .. '.x', cabecaX)
+        setProperty(tag .. '.y', cabecaY)
+        setObjectCamera(tag, 'hud')
+        addLuaSprite(tag, false)
+    end
+
+    animarCabeca(0)
 end
 
 function onBeatHit()
-    if starActive then batida = 1 end
+    if starActive then
+        batida = 1
+        puloCabeca = math.max(puloCabeca, 0.06)
+    end
 
     if starActive then
         setProperty('gf.specialAnim', true)
@@ -246,7 +250,6 @@ function goodNoteHit(id, direction, noteType, isSustainNote)
             starPower = starMax
         end
 
-        updateStarPower()
 
         if starPower >= starMax and not starActive then
             activateStarPower()
@@ -279,7 +282,6 @@ function noteMiss(id, direction, noteType, isSustainNote)
             starPower = 0
         end
 
-        updateStarPower()
     end
 end
 
@@ -327,7 +329,8 @@ function activateStarPower()
     starActive = true
     shaderTarget = 1
 
-    setProperty('starFill.color', activeBarColor)
+    puloCabeca = 0.30
+    nivelMostrado = 1
 
     playSound('cheering', 1.6)
 
@@ -381,14 +384,6 @@ function activateStarPower()
 
     dourarNotas()
 
-    -- só as setas do jogador (4 a 7); as do oponente ficam normais
-    for i = 4, 7 do
-        coresSetas[i] = lerCores('strumLineNotes', i)
-        setRGBColor('strumLineNotes', i, COR_OURO[1], COR_OURO[2], COR_OURO[3])
-        setPropertyFromGroup('strumLineNotes', i, 'rgbShader.enabled', true)
-        setPropertyFromGroup('strumLineNotes', i, 'blend', 'multiply')
-    end
-
     setProperty('defaultCamZoom', getProperty('defaultCamZoom') - 0.20)
 end
 
@@ -401,8 +396,6 @@ end
 function deactivateStarPower()
     starActive = false
     shaderTarget = 0
-
-    setProperty('starFill.color', iconColor)
 
     setProperty('gf.specialAnim', false)
     playAnim('gf', 'idle', true)
@@ -450,16 +443,8 @@ function deactivateStarPower()
 
     restaurarNotas()
 
-    -- setas do jogador: cor e lugar de antes
+    -- setas do jogador voltam pro lugar
     for i = 4, 7 do
-        local c = coresSetas[i]
-        if c then
-            setRGBColor('strumLineNotes', i, c[1], c[2], c[3])
-            -- parada = cinza (sem shader); apertada = colorida
-            local anim = getPropertyFromGroup('strumLineNotes', i, 'animation.curAnim.name')
-            setPropertyFromGroup('strumLineNotes', i, 'rgbShader.enabled', anim ~= 'static')
-        end
-        setPropertyFromGroup('strumLineNotes', i, 'blend', 'normal')
         setPropertyFromGroup('strumLineNotes', i, 'x', _G['defaultPlayerStrumX' .. (i - 4)])
     end
 
@@ -473,20 +458,15 @@ function onUpdate(elapsed)
             tutorialUsado = true
             starPower = starMax
             starDrain = starMax / ((TUT_FIM - TUT_ATIVA) / 1000)
-            updateStarPower()
             activateStarPower()
         elseif pos >= TUT_ENCHE then
             starPower = starMax * (pos - TUT_ENCHE) / (TUT_ATIVA - TUT_ENCHE)
-            updateStarPower()
         end
     end
 
     currentBeat = (getSongPosition() / 1000) * (bpm / 60)
 
-    local iconWobble = math.sin(currentBeat * math.pi * 0.8) * 2
-
-    setProperty('starIcon.angle', iconWobble)
-    setProperty('starIcon_dourada.angle', iconWobble)
+    animarCabeca(elapsed)
 
     if starActive then
         for i = 4, 7 do
@@ -522,7 +502,6 @@ function onUpdate(elapsed)
             deactivateStarPower()
         end
 
-        updateStarPower()
     end
 
     if temShader and shaderIntensity ~= shaderTarget then
@@ -551,13 +530,6 @@ function onUpdatePost(elapsed)
     -- Notas que forem aparecendo durante o Star Power também ficam douradas
     if starActive then
         dourarNotas()
-
-        -- a engine desliga a cor da seta toda vez que ela volta a ficar parada
-        for i = 4, 7 do
-            if not getPropertyFromGroup('strumLineNotes', i, 'rgbShader.enabled') then
-                setPropertyFromGroup('strumLineNotes', i, 'rgbShader.enabled', true)
-            end
-        end
     end
 
     -- Volta suave do pulso do texto Star Power
@@ -662,39 +634,52 @@ function animarEntradaTexto(elapsed)
     end
 end
 
-function updateStarPower()
-    local percent = starPower / starMax
+local function corDoLiquido(p)
+    for i = 2, #CORES_LIQUIDO do
+        local a, b = CORES_LIQUIDO[i - 1], CORES_LIQUIDO[i]
+        if p <= b[1] then
+            local k = (p - a[1]) / (b[1] - a[1])
+            local r = math.floor(lerp(a[2], b[2], k) + 0.5)
+            local g = math.floor(lerp(a[3], b[3], k) + 0.5)
+            local z = math.floor(lerp(a[4], b[4], k) + 0.5)
+            return r * 65536 + g * 256 + z
+        end
+    end
+    return 0xFFCD1E
+end
 
-    if percent < 0 then
-        percent = 0
+function animarCabeca(elapsed)
+    tempoOnda = tempoOnda + elapsed
+
+    -- o nível sobe e desce macio até o valor do starPower
+    local alvo = boundTo(starPower / starMax, 0, 1)
+    nivelMostrado = lerp(nivelMostrado, alvo, boundTo(elapsed * 9, 0, 1))
+
+    local nivel = math.floor(nivelMostrado * NIVEIS + 0.5)
+    if nivel ~= nivelAtual then
+        nivelAtual = nivel
+        -- continua a ondinha de onde ela estava
+        playAnim('cabecaLiquido', 'nivel' .. nivel, true, false, math.floor(tempoOnda * ONDAS_FPS) % ONDAS)
     end
 
-    if percent > 1 then
-        percent = 1
-    end
+    -- enchendo vai do roxo pro dourado; no Star Power esvazia sempre dourado
+    setProperty('cabecaLiquido.color', corDoLiquido(starActive and 1 or nivelMostrado))
 
-    local fillH = barH * percent
+    puloCabeca = puloCabeca * math.exp(-elapsed * 7)
+    local pulo = 1 + puloCabeca
+    local giro = math.sin(currentBeat * math.pi * 0.8) * 2
 
-    if fillH < 1 then
-        fillH = 1
-    end
+    -- o desenho e o vidro têm o dobro do tamanho, por isso a metade
+    setProperty('cabecaVazia.scale.x', 0.5 * pulo)
+    setProperty('cabecaVazia.scale.y', 0.5 * pulo)
+    setProperty('cabecaLinha.scale.x', 0.5 * pulo)
+    setProperty('cabecaLinha.scale.y', 0.5 * pulo)
+    setProperty('cabecaLiquido.scale.x', pulo)
+    setProperty('cabecaLiquido.scale.y', pulo)
 
-    setGraphicSize('starFill', barW, fillH)
-    updateHitbox('starFill')
-
-    setProperty('starFill.x', barX)
-
-    local fillTopY = barY + barH - fillH
-
-    setProperty('starFill.y', fillTopY)
-
-    setProperty('starIcon.x', barX + iconOffsetX)
-    setProperty('starIcon.y', fillTopY + iconOffsetY)
-
-    setProperty('starIcon_dourada.x', barX + iconOffsetX)
-    setProperty('starIcon_dourada.y', fillTopY + iconOffsetY)
-
-    setProperty('starIcon_dourada.alpha', percent)
+    setProperty('cabecaVazia.angle', giro)
+    setProperty('cabecaLinha.angle', giro)
+    setProperty('cabecaLiquido.angle', giro)
 end
 
 function onTweenCompleted(tag)
