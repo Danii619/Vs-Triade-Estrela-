@@ -3,6 +3,7 @@
 // Star Power: raios de sol entrando por cima da tela
 uniform float uTime;
 uniform float uIntensity;
+uniform float uBatida;   // 1 na batida, descendo até 0
 
 float sorteio(float n)
 {
@@ -49,6 +50,7 @@ void main()
     float clarao = exp(-dist * 2.6) * (0.95 + 0.10 * sin(uTime * 1.6));
 
     float luz = raios * queda * 1.15 + clarao * 0.55 + queda * 0.10;
+    luz *= 1.0 + 0.45 * uBatida;
 
     // segura o brilho pra não estourar em cima das notas
     luz = 0.90 * (1.0 - exp(-luz * 1.45));

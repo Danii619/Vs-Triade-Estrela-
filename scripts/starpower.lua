@@ -7,13 +7,15 @@ local starMissLoss = 3
 local starActive = false
 local starDrain = 10
 
-local barX = 1120
+local barX = 1204             -- encostada no canto, fora das setas
 local barY = 165
 
 local barW = 75
 local barH = 500
 
-local iconOffsetY = -45
+local iconTam = 80            -- tamanho da carinha
+local iconOffsetX = -3
+local iconOffsetY = -18
 
 local iconColor = 0xFF32127D
 local activeBarColor = 0xFFFFB65D
@@ -62,6 +64,15 @@ local textoPulsoVelocidade = 12 -- velocidade da volta ao tamanho normal
 local textoStarPowerX = 0      -- calculado no onCreatePost
 local textoStarPowerY = 0      -- calculado no onCreatePost
 local textoStarPowerVisivel = false
+
+-- Entrada do texto: chega grande no meio, dá um pulo e vai pro lugar
+local textoGrande = 2.4        -- quantas vezes maior na entrada
+local textoGrandeY = 330       -- altura do centro da tela onde ele aparece
+local textoTempo = -1          -- tempo da entrada (-1 = já terminou)
+
+-- Batida: os raios de sol dão uma acendida e apagam
+local batida = 0
+local batidaVelocidade = 5
 
 -- Tutorial Danii Mix: Star Power "de mentirinha", só acontece depois do rebobinar
 local tutorial = false
@@ -125,16 +136,16 @@ function onCreatePost()
     -- Ícones da barra
     makeLuaSprite('starIcon', 'starIcon', 0, 0)
     setObjectCamera('starIcon', 'hud')
-    setGraphicSize('starIcon', 150, 150)
+    setGraphicSize('starIcon', iconTam, iconTam)
     updateHitbox('starIcon')
-    setProperty('starIcon.x', barX - 30)
+    setProperty('starIcon.x', barX + iconOffsetX)
     addLuaSprite('starIcon', true)
 
     makeLuaSprite('starIcon_dourada', 'starIcon_dourada', 0, 0)
     setObjectCamera('starIcon_dourada', 'hud')
-    setGraphicSize('starIcon_dourada', 150, 150)
+    setGraphicSize('starIcon_dourada', iconTam, iconTam)
     updateHitbox('starIcon_dourada')
-    setProperty('starIcon_dourada.x', barX - 30)
+    setProperty('starIcon_dourada.x', barX + iconOffsetX)
     setProperty('starIcon_dourada.alpha', 0)
     addLuaSprite('starIcon_dourada', true)
 
@@ -154,7 +165,6 @@ function onCreatePost()
     setProperty('starPowerText.y', textoStarPowerY)
     setProperty('starPowerText.alpha', 0)
     setProperty('starPowerText.visible', false)
-    addLuaSprite('starPowerText', true)
 
     -- Ícone animado do Danii
     makeAnimatedLuaSprite(
@@ -189,6 +199,7 @@ function onCreatePost()
         if temShader then
             setShaderFloat('starShaderLayer', 'uIntensity', 0)
             setShaderFloat('starShaderLayer', 'uTime', 0)
+            setShaderFloat('starShaderLayer', 'uBatida', 0)
             setProperty('starShaderLayer.visible', false)
             addLuaSprite('starShaderLayer', false)
         else
@@ -196,10 +207,15 @@ function onCreatePost()
         end
     end
 
+    -- atrás das notas, pra não tampar nada quando chega grande
+    addLuaSprite('starPowerText', false)
+
     updateStarPower()
 end
 
-function onBeatHit(beat)
+function onBeatHit()
+    if starActive then batida = 1 end
+
     if starActive then
         setProperty('gf.specialAnim', true)
         playAnim('gf', 'star-power', true)
@@ -211,7 +227,7 @@ function onBeatHit(beat)
     end
 
     -- Pulso do texto Star Power
-    if textoStarPowerVisivel then
+    if textoStarPowerVisivel and textoTempo < 0 then
         setProperty('starPowerText.scale.x', textoEscala * textoPulso)
         setProperty('starPowerText.scale.y', textoEscala * textoPulso)
     end
@@ -329,27 +345,12 @@ function activateStarPower()
     -- Mostrar texto com entrada suave
     textoStarPowerVisivel = true
     setProperty('starPowerText.visible', true)
-    setProperty('starPowerText.scale.x', textoEscala)
-    setProperty('starPowerText.scale.y', textoEscala)
+    cancelTween('textoStarPowerSairAlpha')
+    cancelTween('textoStarPowerSairY')
     setProperty('starPowerText.x', textoStarPowerX)
-    setProperty('starPowerText.y', textoStarPowerY - 25)
     setProperty('starPowerText.alpha', 0)
-
-    doTweenY(
-        'textoStarPowerEntrarY',
-        'starPowerText',
-        textoStarPowerY,
-        0.35,
-        'quadOut'
-    )
-
-    doTweenAlpha(
-        'textoStarPowerEntrarAlpha',
-        'starPowerText',
-        1,
-        0.25,
-        'quadOut'
-    )
+    textoTempo = 0
+    batida = 1
 
     -- Ativar ícone animado e esconder o ícone original
     usandoIconeAnimado = true
@@ -414,6 +415,7 @@ function deactivateStarPower()
 
     -- Esconder o texto ao terminar o efeito
     textoStarPowerVisivel = false
+    textoTempo = -1
 
     doTweenAlpha(
         'textoStarPowerSairAlpha',
@@ -539,6 +541,9 @@ function onUpdate(elapsed)
     if temShader and shaderIntensity > 0 then
         shaderTime = shaderTime + elapsed
         setShaderFloat('starShaderLayer', 'uTime', shaderTime)
+
+        batida = math.max(batida - batidaVelocidade * elapsed * batida, 0)
+        setShaderFloat('starShaderLayer', 'uBatida', batida)
     end
 end
 
@@ -546,10 +551,19 @@ function onUpdatePost(elapsed)
     -- Notas que forem aparecendo durante o Star Power também ficam douradas
     if starActive then
         dourarNotas()
+
+        -- a engine desliga a cor da seta toda vez que ela volta a ficar parada
+        for i = 4, 7 do
+            if not getPropertyFromGroup('strumLineNotes', i, 'rgbShader.enabled') then
+                setPropertyFromGroup('strumLineNotes', i, 'rgbShader.enabled', true)
+            end
+        end
     end
 
     -- Volta suave do pulso do texto Star Power
-    if textoStarPowerVisivel then
+    if textoTempo >= 0 then
+        animarEntradaTexto(elapsed)
+    elseif textoStarPowerVisivel then
         local t = boundTo(elapsed * textoPulsoVelocidade, 0, 1)
 
         setProperty(
@@ -617,6 +631,37 @@ function onUpdatePost(elapsed)
     end
 end
 
+function animarEntradaTexto(elapsed)
+    textoTempo = textoTempo + elapsed
+
+    local ENTRA, FICA, VAI = 0.25, 0.70, 1.05
+    local escala, y
+
+    if textoTempo < ENTRA then
+        -- cresce passando um pouquinho do tamanho e volta
+        local k = textoTempo / ENTRA - 1
+        escala = textoGrande * (1 + 2.7 * k * k * k + 1.7 * k * k)
+        y = textoGrandeY
+    elseif textoTempo < FICA then
+        escala = textoGrande
+        y = textoGrandeY
+    else
+        local k = boundTo((textoTempo - FICA) / (VAI - FICA), 0, 1)
+        k = k * k * (3 - 2 * k)
+        escala = lerp(textoGrande, 1, k)
+        y = lerp(textoGrandeY, textoCentroY, k)
+    end
+
+    setProperty('starPowerText.alpha', boundTo(textoTempo / 0.12, 0, 1))
+    setProperty('starPowerText.scale.x', textoEscala * escala)
+    setProperty('starPowerText.scale.y', textoEscala * escala)
+    setProperty('starPowerText.y', textoStarPowerY + (y - textoCentroY))
+
+    if textoTempo >= VAI then
+        textoTempo = -1
+    end
+end
+
 function updateStarPower()
     local percent = starPower / starMax
 
@@ -643,11 +688,11 @@ function updateStarPower()
 
     setProperty('starFill.y', fillTopY)
 
-    setProperty('starIcon.x', barX - 30)
-    setProperty('starIcon.y', fillTopY + iconOffsetY - 10)
+    setProperty('starIcon.x', barX + iconOffsetX)
+    setProperty('starIcon.y', fillTopY + iconOffsetY)
 
-    setProperty('starIcon_dourada.x', barX - 30)
-    setProperty('starIcon_dourada.y', fillTopY + iconOffsetY - 10)
+    setProperty('starIcon_dourada.x', barX + iconOffsetX)
+    setProperty('starIcon_dourada.y', fillTopY + iconOffsetY)
 
     setProperty('starIcon_dourada.alpha', percent)
 end
