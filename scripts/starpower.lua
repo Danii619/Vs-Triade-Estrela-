@@ -186,13 +186,20 @@ function onCreatePost()
     setProperty('iconAnimadoP1.visible', false)
     addLuaSprite('iconAnimadoP1', true)
 
-    -- Shader original
+    -- Shader: camada transparente por cima do jogo e atrás do HUD
     if checkFileExists('shaders/' .. shaderName .. '.frag') then
+        makeLuaSprite('starShaderLayer', nil, 0, 0)
+        makeGraphic('starShaderLayer', screenWidth, screenHeight, 'FFFFFF')
+        setObjectCamera('starShaderLayer', 'hud')
         initLuaShader(shaderName)
-        temShader = setSpriteShader('camGame', shaderName) == true
+        temShader = setSpriteShader('starShaderLayer', shaderName) == true
         if temShader then
-            setShaderFloat('camGame', 'uIntensity', 0)
-            setShaderFloat('camGame', 'uTime', 0)
+            setShaderFloat('starShaderLayer', 'uIntensity', 0)
+            setShaderFloat('starShaderLayer', 'uTime', 0)
+            setProperty('starShaderLayer.visible', false)
+            addLuaSprite('starShaderLayer', false)
+        else
+            removeLuaSprite('starShaderLayer', true)   -- shaders desligados nas opções
         end
     end
 
@@ -545,12 +552,13 @@ function onUpdate(elapsed)
             shaderIntensity = math.max(shaderIntensity - speed, shaderTarget)
         end
 
-        setShaderFloat('camGame', 'uIntensity', shaderIntensity)
+        setShaderFloat('starShaderLayer', 'uIntensity', shaderIntensity)
+        setProperty('starShaderLayer.visible', shaderIntensity > 0)
     end
 
     if temShader and shaderIntensity > 0 then
         shaderTime = shaderTime + elapsed
-        setShaderFloat('camGame', 'uTime', shaderTime)
+        setShaderFloat('starShaderLayer', 'uTime', shaderTime)
     end
 end
 
