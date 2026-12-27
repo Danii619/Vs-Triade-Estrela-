@@ -10,6 +10,18 @@ local QUADROS = 90
 local luzFps = 35
 local luzAntes = -1
 
+-- No Star Power a barra doura, puxando pra cor de quem ta jogando
+local ouro = 0                         -- 0 = cor normal, 1 = dourada
+local OUTRO_LADO = '8a8a8a'            -- o lado do oponente fica mais escuro, pra ver a divisao
+
+local function corDoOuro()
+    local nome = string.lower(boyfriendName or '')
+    if string.find(nome, 'danii', 1, true) then return 'danii' end
+    if string.find(nome, 'kin', 1, true) then return 'kin' end
+    if string.sub(nome, 1, 2) == 'bf' then return 'bf' end
+    return 'danii'
+end
+
 function onCreatePost()
     -- 1. Pega as coordenadas X e Y exatas da barra original do jogo
     local originalX = getProperty('healthBar.x')
@@ -46,6 +58,16 @@ function onCreatePost()
     setProperty('fillEnemy.color', getColorFromHex(dadHex))
     setProperty('fillPlayer.color', getColorFromHex(bfHex))
 
+    -- Copias douradas por cima, escondidas ate o Star Power
+    for _, lado in ipairs({'Enemy', 'Player'}) do
+        local tag = 'ouro' .. lado
+        makeLuaSprite(tag, 'minhaBarraOuro_' .. corDoOuro(), targetX, targetY)
+        setObjectCamera(tag, 'hud')
+        addLuaSprite(tag, true)
+        setProperty(tag .. '.alpha', 0)
+    end
+    setProperty('ouroEnemy.color', getColorFromHex(OUTRO_LADO))
+
     -- Vidro: brilho, fio de dentro e os riscos de luz
     makeLuaSprite('barraVidro', nil, targetX + VIDRO_X, targetY + VIDRO_Y)
     loadGraphic('barraVidro', 'minhaBarraVidro', 560, 92)
@@ -69,9 +91,11 @@ function onCreatePost()
     setObjectOrder('barraBG', 10)
     setObjectOrder('fillEnemy', 11)
     setObjectOrder('fillPlayer', 12)
-    setObjectOrder('barraVidro', 13)
-    setObjectOrder('iconP1', 14)
-    setObjectOrder('iconP2', 15)
+    setObjectOrder('ouroEnemy', 13)
+    setObjectOrder('ouroPlayer', 14)
+    setObjectOrder('barraVidro', 15)
+    setObjectOrder('iconP1', 16)
+    setObjectOrder('iconP2', 17)
 
     -- 7. Esconde a barra nativa do FNF
     setProperty('healthBar.visible', false)
@@ -85,6 +109,14 @@ function onUpdatePost(elapsed)
         setProperty('barraVidro.animation.curAnim.curFrame', luz)
     end
 
+    local alvo = getVar('starPowerLigado') == 1 and 1 or 0
+    if ouro ~= alvo then
+        local passo = elapsed / 0.3
+        ouro = alvo > ouro and math.min(alvo, ouro + passo) or math.max(alvo, ouro - passo)
+        setProperty('ouroEnemy.alpha', ouro)
+        setProperty('ouroPlayer.alpha', ouro)
+    end
+
     -- Lógica de porcentagem de vida baseada nos 750 pixels
     local healthPercent = getProperty('health') / 2
     local splitPoint = barWidth * (1 - healthPercent)
@@ -96,6 +128,10 @@ function onUpdatePost(elapsed)
         if (fillE != null) {
             fillE.clipRect = new flixel.math.FlxRect(0, 0, ]]..splitPoint..[[, ]]..barHeight..[[);
         }
+        var ouroE = game.modchartSprites.get('ouroEnemy');
+        var ouroP = game.modchartSprites.get('ouroPlayer');
+        if (ouroE != null) ouroE.clipRect = new flixel.math.FlxRect(0, 0, ]]..splitPoint..[[, ]]..barHeight..[[);
+        if (ouroP != null) ouroP.clipRect = new flixel.math.FlxRect(]]..splitPoint..[[, 0, ]]..(barWidth - splitPoint)..[[, ]]..barHeight..[[);
         if (fillP != null) {
             fillP.clipRect = new flixel.math.FlxRect(]]..splitPoint..[[, 0, ]]..(barWidth - splitPoint)..[[, ]]..barHeight..[[);
         }
