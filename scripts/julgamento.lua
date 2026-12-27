@@ -1,32 +1,58 @@
--- Classificacao das notas numa plaquinha no canto direito (images/julgamento/):
--- a palavra bate branca, assenta no tom dela e some; o combo fica em cima
+-- Classificacao das notas numa maquina de poker torta, no canto direito (images/julgamento/).
+-- Cada letra gira na janelinha dela e para, da esquerda pra direita. O combo gira em cima.
 local PASTA = 'julgamento/'
 local ORDEM = {sick = 0, good = 1, bad = 2, shit = 3, miss = 4}
-local MAX_NUM = 4                      -- quantos algarismos de combo cabem
 
--- posicoes dentro da plaquinha
-local PALAVRA_X, PALAVRA_Y = 31, 23
-local NUM_X, NUM_Y, NUM_PASSO = 46, -13, 28
+-- os desenhos sao 1.5x maiores que na tela
+local LETRAS_X, LETRAS_Y, LETRAS_W, LETRAS_H = 14, 34, 423, 213
+local NUM = {{34.667, 19.333}, {62.667, 16}, {94, 11.333}}
+local NUM_W, NUM_H = 49, 72
 
-local PALAVRA_FICA = 0.75              -- quanto tempo a palavra fica depois da nota
+-- quadros de cada palavra: 0 vazia, 1 a 10 girando, 11 parada, 12 parada e branca
+local QUADROS, PARADA, BRANCA = 13, 11, 12
+local GIRO_FPS = 40                    -- velocidade dos rolos
+local NUM_FPS = 28
+local FICA = 0.9                       -- segundos ate a palavra girar pra fora
 
 local ligado = false
 local painelX, painelY = 0, 0
 local entrada = 0
-local tempoNota = 9                    -- desde a ultima nota
-local lado = 1
-local triste = false
-local qtdNum = 0
+local tempoNota = 99
+local palavra = -1                     -- qual ta na maquina (-1 = nenhuma)
+local quadro = 0
+local estado = 'vazia'                 -- vazia, gira, parada, sai
+local clarao = 0
+local digito = {0, 0, 0}
+local giroNum = {3, 3, 3}
 
-local function quadros(tag, img, w, h, n)
+local function folha(tag, img, w, h, total)
     makeLuaSprite(tag, nil, 0, 0)
     loadGraphic(tag, PASTA .. img, w, h)
-    for i = 0, n - 1 do addAnimation(tag, 'q' .. i, {i}, 1, true) end
-    playAnim(tag, 'q0', true)
-    setGraphicSize(tag, w / 2, h / 2)
+    local q = {}
+    for i = 1, total do q[i] = i - 1 end
+    addAnimation(tag, 'tudo', q, 1, false)
+    playAnim(tag, 'tudo', true)
+    setProperty(tag .. '.animation.curAnim.paused', true)     -- quem escolhe o quadro e o script
+    setGraphicSize(tag, w / 1.5, h / 1.5)
     updateHitbox(tag)
     setObjectCamera(tag, 'hud')
     addLuaSprite(tag, false)           -- atras das notas
+end
+
+local function mostrar(tag, n)
+    setProperty(tag .. '.animation.curAnim.curFrame', n)
+end
+
+local function mostrarLetras(f)
+    mostrar('julgaLetras', math.max(0, palavra) * QUADROS + f)
+end
+
+local function posicionar()
+    local e = 1 - entrada              -- entra deslizando pela direita
+    local x = painelX + 320 * e * e * e
+    setProperty('julgaPlaca.x', x)
+    setProperty('julgaLetras.x', x + LETRAS_X)
+    for i = 1, 3 do setProperty('julgaNum' .. i .. '.x', x + NUM[i][1]) end
 end
 
 function onCreatePost()
@@ -38,33 +64,34 @@ function onCreatePost()
     setProperty('showCombo', false)
     setProperty('showComboNum', false)
 
-    painelX = screenWidth - 264
-    painelY = downscroll and 56 or 586
+    painelX = screenWidth - 296
+    painelY = downscroll and 14 or 544
 
-    makeLuaSprite('julgaPlaca', PASTA .. 'placa', 0, 0)
-    setGraphicSize('julgaPlaca', 264, 140)
+    makeLuaSprite('julgaPlaca', PASTA .. 'placa', 0, painelY)
+    setGraphicSize('julgaPlaca', 296, 176)
     updateHitbox('julgaPlaca')
     setObjectCamera('julgaPlaca', 'hud')
     addLuaSprite('julgaPlaca', false)
 
-    quadros('julgaPalavra', 'palavras', 460, 210, 5)
-    quadros('julgaClarao', 'clarao', 460, 210, 5)
-    for i = 1, MAX_NUM + 1 do quadros('julgaNum' .. i, 'numeros', 92, 112, 11) end
+    folha('julgaLetras', 'letras', LETRAS_W, LETRAS_H, QUADROS * 5)
+    setProperty('julgaLetras.y', painelY + LETRAS_Y)
+    mostrarLetras(0)
 
-    setProperty('julgaPalavra.alpha', 0)
-    setProperty('julgaClarao.alpha', 0)
-    for i = 1, MAX_NUM + 1 do setProperty('julgaNum' .. i .. '.visible', false) end
-    arrumar()
+    for i = 1, 3 do
+        folha('julgaNum' .. i, 'numeros', NUM_W, NUM_H, 120)
+        setProperty('julgaNum' .. i .. '.y', painelY + NUM[i][2])
+        mostrar('julgaNum' .. i, (i - 1) * 40 + 3)
+    end
+    posicionar()
 end
 
-local function mostrarCombo(n)
-    local texto = tostring(math.max(0, math.min(n, 9999)))
-    qtdNum = #texto + 1
-    for i = 1, MAX_NUM + 1 do
-        local tag = 'julgaNum' .. i
-        setProperty(tag .. '.visible', i <= qtdNum)
-        if i <= qtdNum then
-            playAnim(tag, 'q' .. (i == 1 and 10 or string.sub(texto, i - 1, i - 1)), true)
+local function girarCombo(n)
+    n = math.max(0, math.min(n, 999))
+    local d = {math.floor(n / 100), math.floor(n / 10) % 10, n % 10}
+    for i = 1, 3 do
+        if d[i] ~= digito[i] then
+            digito[i] = d[i]
+            giroNum[i] = 0
         end
     end
 end
@@ -72,12 +99,18 @@ end
 local function julgar(nome, combo)
     local q = ORDEM[nome]
     if not ligado or not q then return end
-    playAnim('julgaPalavra', 'q' .. q, true)
-    playAnim('julgaClarao', 'q' .. q, true)
-    triste = q >= 2
     tempoNota = 0
-    lado = -lado
-    mostrarCombo(combo)
+    girarCombo(combo)
+
+    if q == palavra and (estado == 'gira' or estado == 'parada') then
+        -- mesma palavra de novo: se ja parou, so acende
+        if estado == 'parada' then clarao = 0.07 end
+        return
+    end
+    palavra = q
+    quadro = 1
+    estado = 'gira'
+    clarao = 0
 end
 
 function goodNoteHit(id, direcao, tipo, segurada)
@@ -89,51 +122,43 @@ function noteMiss(id, direcao, tipo, segurada)
     if not segurada then julgar('miss', 0) end
 end
 
--- vai alem do ponto e balanca ate parar
-local function mola(t, forca)
-    return math.exp(-t * 9) * math.cos(t * 20) * forca
-end
-
-local function por(tag, x, y, sx, sy, giro)
-    setProperty(tag .. '.x', x)
-    setProperty(tag .. '.y', y)
-    setProperty(tag .. '.scale.x', sx * 0.5)     -- os desenhos tem o dobro do tamanho da tela
-    setProperty(tag .. '.scale.y', sy * 0.5)
-    setProperty(tag .. '.angle', giro)
-end
-
-function arrumar()
-    -- entra pulando pela direita
-    local e = entrada - 1
-    local x = painelX + 300 * (1 - (1 + 2.7 * e * e * e + 1.7 * e * e))
-    setProperty('julgaPlaca.x', x)
-    setProperty('julgaPlaca.y', painelY)
-
-    -- nota ruim treme; nota boa estoura
-    local treme = triste and math.sin(tempoNota * 60) * math.exp(-tempoNota * 7) * 7 or 0
-
-    -- palavra: entra grande e branca, assenta, e no fim cai um pouquinho e some
-    local some = math.max(0, math.min(1, (tempoNota - PALAVRA_FICA) / 0.18))
-    local bate = triste and 0.10 or 0.26
-    local tam = 1 + mola(tempoNota, bate)
-    local px, py = x + PALAVRA_X + treme, painelY + PALAVRA_Y + some * 12
-    local giro = -2 + mola(tempoNota, triste and 2 or 5) * lado
-    por('julgaPalavra', px, py, tam, tam, giro)
-    por('julgaClarao', px, py, tam, tam, giro)
-    setProperty('julgaPalavra.alpha', 1 - some)
-    setProperty('julgaClarao.alpha', math.exp(-tempoNota * (triste and 22 or 12)) * (tempoNota < 5 and 1 or 0))
-
-    -- combo: um numero depois do outro; com tres ou mais fica mais juntinho
-    local k = qtdNum > 3 and 0.82 or 1
-    for i = 1, qtdNum do
-        local n = mola(math.max(0, tempoNota - (i - 1) * 0.025), 0.24)
-        por('julgaNum' .. i, x + NUM_X + (i - 1) * NUM_PASSO * k + treme * 0.5, painelY + NUM_Y - (i - 1) * 1.5 - n * 16, k * (1 + n * 0.5), k * (1 + n), -2)
-    end
-end
-
 function onUpdatePost(elapsed)
     if not ligado then return end
-    if getSongPosition() >= 0 and entrada < 1 then entrada = math.min(1, entrada + elapsed / 0.5) end
+
+    if getSongPosition() >= 0 and entrada < 1 then
+        entrada = math.min(1, entrada + elapsed / 0.45)
+        posicionar()
+    end
+
     tempoNota = tempoNota + elapsed
-    arrumar()
+
+    if estado == 'gira' then
+        quadro = quadro + GIRO_FPS * elapsed
+        if quadro >= PARADA then
+            quadro = PARADA
+            estado = 'parada'
+        end
+        mostrarLetras(math.floor(quadro))
+    elseif estado == 'parada' then
+        clarao = clarao - elapsed
+        mostrarLetras(clarao > 0 and BRANCA or PARADA)
+        if tempoNota > FICA then
+            estado = 'sai'
+            quadro = 3.9
+        end
+    elseif estado == 'sai' then
+        quadro = math.max(0, quadro - GIRO_FPS * 0.6 * elapsed)
+        mostrarLetras(math.floor(quadro))
+        if quadro < 1 then
+            estado = 'vazia'
+            mostrarLetras(0)
+        end
+    end
+
+    for i = 1, 3 do
+        if giroNum[i] < 3 then
+            giroNum[i] = math.min(3, giroNum[i] + NUM_FPS * elapsed)
+            mostrar('julgaNum' .. i, (i - 1) * 40 + digito[i] * 4 + math.floor(giroNum[i]))
+        end
+    end
 end
