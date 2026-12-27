@@ -10,16 +10,13 @@ local QUADROS = 90
 local luzFps = 35
 local luzAntes = -1
 
--- No Star Power a barra doura, puxando pra cor de quem ta jogando
+-- No Star Power a barra doura, e cada lado puxa pra cor do icone dele
 local ouro = 0                         -- 0 = cor normal, 1 = dourada
-local OUTRO_LADO = '8a8a8a'            -- o lado do oponente fica mais escuro, pra ver a divisao
+local OURO_DO_ICONE = {danii = 'danii', kin = 'kin', bf = 'bf', jade = 'bf', joao = 'joao'}
 
-local function corDoOuro()
-    local nome = string.lower(boyfriendName or '')
-    if string.find(nome, 'danii', 1, true) then return 'danii' end
-    if string.find(nome, 'kin', 1, true) then return 'kin' end
-    if string.sub(nome, 1, 2) == 'bf' then return 'bf' end
-    return 'danii'
+local function ouroDe(personagem)
+    local icone = string.lower(tostring(getProperty(personagem .. '.healthIcon')))
+    return OURO_DO_ICONE[icone] or 'danii'
 end
 
 function onCreatePost()
@@ -59,14 +56,16 @@ function onCreatePost()
     setProperty('fillPlayer.color', getColorFromHex(bfHex))
 
     -- Copias douradas por cima, escondidas ate o Star Power
-    for _, lado in ipairs({'Enemy', 'Player'}) do
-        local tag = 'ouro' .. lado
-        makeLuaSprite(tag, 'minhaBarraOuro_' .. corDoOuro(), targetX, targetY)
+    local ladoE, ladoP = ouroDe('dad'), ouroDe('boyfriend')
+    for tag, cor in pairs({ouroEnemy = ladoE, ouroPlayer = ladoP}) do
+        makeLuaSprite(tag, 'minhaBarraOuro_' .. cor, targetX, targetY)
         setObjectCamera(tag, 'hud')
         addLuaSprite(tag, true)
         setProperty(tag .. '.alpha', 0)
     end
-    setProperty('ouroEnemy.color', getColorFromHex(OUTRO_LADO))
+    if ladoE == ladoP then             -- mesma cor dos dois lados: escurece o oponente
+        setProperty('ouroEnemy.color', getColorFromHex('a0a0a0'))
+    end
 
     -- Vidro: brilho, fio de dentro e os riscos de luz
     makeLuaSprite('barraVidro', nil, targetX + VIDRO_X, targetY + VIDRO_Y)

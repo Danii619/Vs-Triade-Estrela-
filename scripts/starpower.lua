@@ -413,6 +413,10 @@ function activateStarPower()
     usandoIconeAnimado = true
     setProperty('iconP1.visible', false)
     setProperty('iconAnimadoP1.visible', true)
+    local ordemUi = getObjectOrder('uiGroup')
+    if ordemUi >= 0 then
+        setObjectOrder('iconAnimadoP1', ordemUi)      -- atras do placar, pra nao tampar o Score
+    end
     playAnim('iconAnimadoP1', 'idle', true)
 
     if gfTemStarPower() then
