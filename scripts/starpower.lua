@@ -52,6 +52,9 @@ local qtdEstrelas = 20
 
 local COR_OURO = {0xFFD700, 0xFFFFFF, 0xB87400}   -- cor da nota, linha, lado escuro
 
+-- quanto a camera afasta. A festa tem o tamanho exato da tela, entao la afasta menos
+local zoomRecuo = 0.20
+
 -- cores que as notas e setas tinham antes do Star Power
 local coresNotas = {}
 local currentBeat = 0
@@ -118,6 +121,10 @@ function onCreatePost()
 
     tutorial = string.lower(songName) == 'tutorialdanii'
     precacheSound('cheering')
+
+    if string.find(curStage or '', 'JunePartyNew', 1, true) then
+        zoomRecuo = 0.12
+    end
 
     -- Sobreposição laranja
     makeLuaSprite('tomStarPower', nil, -300, -300)
@@ -433,7 +440,7 @@ function activateStarPower()
 
     dourarNotas()
 
-    setProperty('defaultCamZoom', getProperty('defaultCamZoom') - 0.20)
+    setProperty('defaultCamZoom', getProperty('defaultCamZoom') - zoomRecuo)
 end
 
 function onTimerCompleted(tag)
@@ -500,7 +507,7 @@ function deactivateStarPower()
         setPropertyFromGroup('strumLineNotes', i, 'x', _G['defaultPlayerStrumX' .. (i - 4)])
     end
 
-    setProperty('defaultCamZoom', getProperty('defaultCamZoom') + 0.20)
+    setProperty('defaultCamZoom', getProperty('defaultCamZoom') + zoomRecuo)
 end
 
 function onUpdate(elapsed)
