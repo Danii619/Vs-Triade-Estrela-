@@ -24,8 +24,9 @@ local estado = 'vazia'                 -- vazia, gira, parada, sai
 local clarao = 0
 local digito = {0, 0, 0}
 local giroNum = {3, 3, 3}
+local ouro = 0                         -- 0 = cinza, 1 = dourado (Star Power)
 
-local function folha(tag, img, w, h, total)
+local function folha1(tag, img, w, h, total)
     makeLuaSprite(tag, nil, 0, 0)
     loadGraphic(tag, PASTA .. img, w, h)
     local q = {}
@@ -39,8 +40,16 @@ local function folha(tag, img, w, h, total)
     addLuaSprite(tag, false)           -- atras das notas
 end
 
+-- cada folha tem uma copia dourada por cima, que aparece no Star Power
+local function folha(tag, img, w, h, total)
+    folha1(tag, img, w, h, total)
+    folha1(tag .. 'Ouro', img .. '_ouro', w, h, total)
+    setProperty(tag .. 'Ouro.alpha', 0)
+end
+
 local function mostrar(tag, n)
     setProperty(tag .. '.animation.curAnim.curFrame', n)
+    setProperty(tag .. 'Ouro.animation.curAnim.curFrame', n)
 end
 
 local function mostrarLetras(f)
@@ -50,9 +59,11 @@ end
 local function posicionar()
     local e = 1 - entrada              -- entra deslizando pela direita
     local x = painelX + 320 * e * e * e
-    setProperty('julgaPlaca.x', x)
-    setProperty('julgaLetras.x', x + LETRAS_X)
-    for i = 1, 3 do setProperty('julgaNum' .. i .. '.x', x + NUM[i][1]) end
+    for _, s in ipairs({'', 'Ouro'}) do
+        setProperty('julgaPlaca' .. s .. '.x', x)
+        setProperty('julgaLetras' .. s .. '.x', x + LETRAS_X)
+        for i = 1, 3 do setProperty('julgaNum' .. i .. s .. '.x', x + NUM[i][1]) end
+    end
 end
 
 function onCreatePost()
@@ -72,14 +83,22 @@ function onCreatePost()
     updateHitbox('julgaPlaca')
     setObjectCamera('julgaPlaca', 'hud')
     addLuaSprite('julgaPlaca', false)
+    makeLuaSprite('julgaPlacaOuro', PASTA .. 'placa_ouro', 0, painelY)
+    setGraphicSize('julgaPlacaOuro', 296, 176)
+    updateHitbox('julgaPlacaOuro')
+    setObjectCamera('julgaPlacaOuro', 'hud')
+    addLuaSprite('julgaPlacaOuro', false)
+    setProperty('julgaPlacaOuro.alpha', 0)
 
     folha('julgaLetras', 'letras', LETRAS_W, LETRAS_H, QUADROS * 5)
     setProperty('julgaLetras.y', painelY + LETRAS_Y)
+    setProperty('julgaLetrasOuro.y', painelY + LETRAS_Y)
     mostrarLetras(0)
 
     for i = 1, 3 do
         folha('julgaNum' .. i, 'numeros', NUM_W, NUM_H, 120)
         setProperty('julgaNum' .. i .. '.y', painelY + NUM[i][2])
+        setProperty('julgaNum' .. i .. 'Ouro.y', painelY + NUM[i][2])
         mostrar('julgaNum' .. i, (i - 1) * 40 + 3)
     end
     posicionar()
@@ -131,6 +150,16 @@ function onUpdatePost(elapsed)
     end
 
     tempoNota = tempoNota + elapsed
+
+    -- doura quando o Star Power liga e volta pro cinza quando acaba
+    local alvo = getVar('starPowerLigado') == 1 and 1 or 0
+    if ouro ~= alvo then
+        local passo = elapsed / 0.3
+        ouro = alvo > ouro and math.min(alvo, ouro + passo) or math.max(alvo, ouro - passo)
+        setProperty('julgaPlacaOuro.alpha', ouro)
+        setProperty('julgaLetrasOuro.alpha', ouro)
+        for i = 1, 3 do setProperty('julgaNum' .. i .. 'Ouro.alpha', ouro) end
+    end
 
     if estado == 'gira' then
         quadro = quadro + GIRO_FPS * elapsed
