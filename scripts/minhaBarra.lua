@@ -4,6 +4,12 @@
 local barWidth = 750   -- Sua largura atualizada para 750
 local barHeight = 117  -- Sua altura mantida em 117
 
+-- Vidro por cima da barra: a luz anda e volta junto com a das notas (scripts/notas.lua)
+local VIDRO_X, VIDRO_Y = 95, 15        -- onde o vidro começa dentro da barra
+local QUADROS = 90
+local luzFps = 35
+local luzAntes = -1
+
 function onCreatePost()
     -- 1. Pega as coordenadas X e Y exatas da barra original do jogo
     local originalX = getProperty('healthBar.x')
@@ -40,12 +46,32 @@ function onCreatePost()
     setProperty('fillEnemy.color', getColorFromHex(dadHex))
     setProperty('fillPlayer.color', getColorFromHex(bfHex))
 
+    -- Vidro: brilho, fio de dentro e os riscos de luz
+    makeLuaSprite('barraVidro', nil, targetX + VIDRO_X, targetY + VIDRO_Y)
+    loadGraphic('barraVidro', 'minhaBarraVidro', 560, 92)
+    local quadros = {}
+    for i = 0, 27 do quadros[#quadros + 1] = math.floor(i / 2) end      -- vai
+    for i = 1, 10 do quadros[#quadros + 1] = 13 end                     -- para
+    for i = 26, 1, -1 do quadros[#quadros + 1] = math.floor(i / 2) end  -- volta
+    for i = 1, 26 do quadros[#quadros + 1] = 0 end                      -- para
+    local volta = crochet / 1000 * 4
+    while volta < 1.9 do volta = volta * 2 end
+    luzFps = QUADROS / volta
+    addAnimation('barraVidro', 'luz', quadros, luzFps, true)
+    playAnim('barraVidro', 'luz', true)
+    setObjectCamera('barraVidro', 'hud')
+    addLuaSprite('barraVidro', true)
+
+    -- Placar logo abaixo da barra, sem encostar nela
+    setProperty('scoreTxt.y', targetY + (downscroll and 110 or 106))
+
     -- 6. Organiza as camadas da HUD
     setObjectOrder('barraBG', 10)
     setObjectOrder('fillEnemy', 11)
     setObjectOrder('fillPlayer', 12)
-    setObjectOrder('iconP1', 13)
-    setObjectOrder('iconP2', 14)
+    setObjectOrder('barraVidro', 13)
+    setObjectOrder('iconP1', 14)
+    setObjectOrder('iconP2', 15)
 
     -- 7. Esconde a barra nativa do FNF
     setProperty('healthBar.visible', false)
@@ -53,6 +79,12 @@ function onCreatePost()
 end
 
 function onUpdatePost(elapsed)
+    local luz = math.floor(getSongPosition() / 1000 * luzFps) % QUADROS
+    if luz ~= luzAntes then
+        luzAntes = luz
+        setProperty('barraVidro.animation.curAnim.curFrame', luz)
+    end
+
     -- Lógica de porcentagem de vida baseada nos 750 pixels
     local healthPercent = getProperty('health') / 2
     local splitPoint = barWidth * (1 - healthPercent)
