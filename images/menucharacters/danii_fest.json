@@ -1,0 +1,12 @@
+{
+ "image": "danii_fest",
+ "scale": 1,
+ "position": [
+  110,
+  14
+ ],
+ "idle_anim": "idle",
+ "confirm_anim": "idle",
+ "flipX": false,
+ "antialiasing": true
+}

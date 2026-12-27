@@ -52,17 +52,14 @@ function onUpdate(elapsed:Float) {
         vinil.angle += 200 * elapsed;
     }
 
-    // Enche a barra suavemente até 95%
-    if (loadingBar != null && loadingBar.scale.x < 0.95) {
-        loadingBar.scale.x += 0.4 * elapsed; 
-        
+    // Enche a barra com o carregamento de verdade
+    if (loadingBar != null) {
+        var total:Float = getLoadMax();
+        var alvo:Float = total > 0 ? getLoaded() / total : 0;
+        if (alvo > 1) alvo = 1;
+        loadingBar.scale.x += (alvo - loadingBar.scale.x) * (elapsed > 0.1 ? 1 : elapsed * 10);
+
         // Segue a ponta da barra branca em tempo real
         vinil.x = barX + (barWidth * loadingBar.scale.x) - (vinil.width / 2);
     }
-}
-
-function onSongStart() {
-    // Completa a barra e move o vinil para o final quando o jogo inicia
-    loadingBar.scale.x = 1;
-    vinil.x = barX + barWidth - (vinil.width / 2);
 }

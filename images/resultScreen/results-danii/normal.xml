@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="normal.png">
+	<SubTexture name="danii0000" x="0" y="0" width="493" height="745"/>
+	<SubTexture name="danii0001" x="0" y="0" width="493" height="745"/>
+	<SubTexture name="danii0002" x="0" y="0" width="493" height="745"/>
+	<SubTexture name="danii0003" x="493" y="0" width="493" height="745"/>
+	<SubTexture name="danii0004" x="493" y="0" width="493" height="745"/>
+	<SubTexture name="danii0005" x="493" y="0" width="493" height="745"/>
+	<SubTexture name="danii0006" x="986" y="0" width="493" height="745"/>
+	<SubTexture name="danii0007" x="986" y="0" width="493" height="745"/>
+	<SubTexture name="danii0008" x="986" y="0" width="493" height="745"/>
+	<SubTexture name="danii0009" x="0" y="745" width="493" height="745"/>
+	<SubTexture name="danii0010" x="0" y="745" width="493" height="745"/>
+	<SubTexture name="danii0011" x="0" y="745" width="493" height="745"/>
+	<SubTexture name="danii0012" x="493" y="745" width="493" height="745"/>
+	<SubTexture name="danii0013" x="493" y="745" width="493" height="745"/>
+	<SubTexture name="danii0014" x="493" y="745" width="493" height="745"/>
+	<SubTexture name="danii0015" x="986" y="745" width="493" height="745"/>
+	<SubTexture name="danii0016" x="986" y="745" width="493" height="745"/>
+	<SubTexture name="danii0017" x="986" y="745" width="493" height="745"/>
+	<SubTexture name="danii0018" x="0" y="1490" width="493" height="745"/>
+	<SubTexture name="danii0019" x="0" y="1490" width="493" height="745"/>
+	<SubTexture name="danii0020" x="0" y="1490" width="493" height="745"/>
+</TextureAtlas>

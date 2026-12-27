@@ -1,12 +1,25 @@
 {
 	"songs": [
 		[
-			"tutorialdanii",
+			"TutorialDanii",
 			"car-jade",
-			[135, 206, 250]
+			[
+				135,
+				206,
+				250
+			]
 		],
 		[
-			"gohigh",
+			"GoHigh",
+			"car-jade",
+			[
+				135,
+				206,
+				250
+			]
+		],
+		[
+			"Junkyard",
 			"NewKin",
 			[
 				146,
@@ -15,7 +28,7 @@
 			]
 		],
 		[
-			"junkyard",
+			"2Hot-Danii",
 			"NewKin",
 			[
 				146,
@@ -24,7 +37,7 @@
 			]
 		],
 		[
-			"2hot-danii",
+			"DaniiBattle",
 			"NewKin",
 			[
 				146,
@@ -33,16 +46,7 @@
 			]
 		],
 		[
-			"daniibattle",
-			"NewKin",
-			[
-				146,
-				113,
-				253
-			]
-		],
-		[
-			"starmess",
+			"StarMess",
 			"NewKin",
 			[
 				146,
@@ -53,11 +57,11 @@
 	],
 	"hiddenUntilUnlocked": false,
 	"hideFreeplay": false,
-	"weekBackground": "oi",
-	"difficulties": "hard",
+	"weekBackground": "fest",
+	"difficulties": "Easy, Normal, Hard",
 	"weekCharacters": [
 		"",
-		"",
+		"danii_fest",
 		""
 	],
 	"storyName": "funkin' with triade estrela",

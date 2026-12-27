@@ -49,3 +49,12 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 - `NewDanii.png` tinha 8246 px de largura (passa do limite de muita placa de vídeo). Reorganizada pra 6290, mesmos quadros. Folhas novas: manter abaixo de 8192, melhor 4096 no celular.
 - Instrumentos: Virtuosity Drums, Karoryfer (Growlybass, Emilyguitar, Shinyguitar) CC0; Splendid Grand Piano domínio público; jRhodes3c; MuseScore General (MIT).
 - Testado só em simulação.
+
+## Semana e telas (27/12/2026, branch correcoes-noite, falta testar no jogo)
+- Semana Fest Day: mesma ordem, agora com Easy e Normal (tirados do Hard). Two Left Feet e One More Thing seguem so no freeplay.
+- Dialogos: a mesma conversa tocava na tutorialdanii e na gohigh. Agora um arquivo so, `scripts/dialogo.lua`, so no modo historia e sem repetir no retry: casa > tutorial > saida; carro1 e carro2 > gohigh > estrada e chegada; starmess > final. Sons porta, motor e carro_saindo nao existem (pulados).
+- Menu da historia: `menu_fest.png` + `menucharacters/danii_fest` (o danii_menu e a hand do Danii, animados).
+- Resultado: `registry/players/bf.json` troca o BF pelo Danii no fim da semana (`images/resultScreen/results-danii`). No freeplay continua o BF. Refazer com os sprites novos.
+- Stickers: o pacote se chamava "alt" e o script pede "all"; faltava o jade.png (feito com o icone dela).
+- Loading: a barra segue o carregamento de verdade. Creditos: links "error" abriam pagina invalida. Falta o icone `soul`.
+- `data/<musica>/metadata.json`: nota de dificuldade e previa no freeplay.
