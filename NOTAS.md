@@ -39,3 +39,9 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 - introtriade.lua mexia nos diálogos das outras músicas; diálogos sem arquivo não são mais chamados.
 - pack.json, pasta JuneParty com maiúscula errada, créditos do tutorial.
 - Faltam os arquivos de diálogo: apresentacao2/3/4, kin, danii-happy-dialogue, agradecimento-dialogue.
+
+## Músicas novas (26/12/2026, sem aprovação ainda, só freeplay em weeks/extras.json)
+- Saideira (Danii x João, pop rock sertanejo), One More Thing e Bricks (Danii x Kin), Relogio Parado, Cafe das Tres e Quase Manha (Kin x voz de dentro).
+- `data/<musica>/clima.lua`: luz, escurecimento e zoom por parte da música. Números no topo do arquivo.
+- `JoaoProvisorio`: João recortado do `partners`, com bocas novas e balcão. É provisório, trocar quando o Danii desenhar.
+- Testado só em simulação.
