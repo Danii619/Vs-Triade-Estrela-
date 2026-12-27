@@ -56,6 +56,9 @@ local COR_OURO = {0xFFD700, 0xFFFFFF, 0xB87400}   -- cor da nota, linha, lado es
 local coresNotas = {}
 local currentBeat = 0
 
+local strumMoveX = 30
+local strumMoveSpeed = 0.5
+
 -- Ícone animado do Danii
 local escalaDesejada = 0.25
 local fpsAnimacao = 8
@@ -369,7 +372,7 @@ end
 
 function activateStarPower()
     starActive = true
-    setVar('starPowerLigado', true)      -- scripts/notas.lua faz as setas dancarem
+    setVar('starPowerLigado', 1)         -- scripts/notas.lua pulsa mais forte
     shaderTarget = 1
 
     puloCabeca = 0.15
@@ -441,7 +444,7 @@ end
 
 function deactivateStarPower()
     starActive = false
-    setVar('starPowerLigado', false)
+    setVar('starPowerLigado', 0)
     shaderTarget = 0
 
     if gfTemStarPower() then
@@ -492,6 +495,11 @@ function deactivateStarPower()
 
     restaurarNotas()
 
+    -- setas do jogador voltam pro lugar
+    for i = 4, 7 do
+        setPropertyFromGroup('strumLineNotes', i, 'x', _G['defaultPlayerStrumX' .. (i - 4)])
+    end
+
     setProperty('defaultCamZoom', getProperty('defaultCamZoom') + 0.20)
 end
 
@@ -511,6 +519,18 @@ function onUpdate(elapsed)
     currentBeat = (getSongPosition() / 1000) * (bpm / 60)
 
     animarCabeca(elapsed)
+
+    if starActive then
+        for i = 4, 7 do
+            local defaultX = _G['defaultPlayerStrumX' .. (i - 4)]
+
+            local moverX = math.sin(
+                (currentBeat * strumMoveSpeed + i * 0.25) * math.pi
+            ) * strumMoveX
+
+            setPropertyFromGroup('strumLineNotes', i, 'x', defaultX + moverX)
+        end
+    end
 
     if starActive then
         for i = 1, qtdEstrelas do

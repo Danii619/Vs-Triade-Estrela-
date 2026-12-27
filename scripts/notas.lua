@@ -11,32 +11,23 @@ local cor = {}
 local ligado = false
 
 -- luz no vidro: os quadros vao, param, voltam e param (images/noteSkins/NOTE_assets.xml)
-local QUADROS = 60
+local QUADROS = 90
 local LUZ_BATIDAS = 4          -- a luz vai e volta uma vez a cada 4 batidas
-local luzFps = 24
+local luzFps = 35
+local luzAntes = -1
 
--- pulso
+-- pulso: cada seta e uma molinha, e o pulso corre da esquerda pra direita
 local PULSO_BATIDAS = 4        -- normal: a cada 4 batidas
-local PULSO_MIN = 0.045        -- parte calma
-local PULSO_MAX = 0.085        -- parte cheia de nota
-local PULSO_STAR = 0.11        -- Star Power
+local PULSO_MIN = 0.07         -- parte calma
+local PULSO_MAX = 0.12         -- parte cheia de nota
+local PULSO_STAR = 0.13        -- Star Power
+local PULSO_ATRASO = 0.035     -- de uma seta pra outra
+local PULSO_FIM = 1.0
 local pulsoTempo = 9
 local pulsoForca = 0
 local acertos = 0
 
--- danca do Star Power: as quatro juntas, um passo por pulso
-local PASSO_X = 30
-local PASSO_TEMPO = 0.2
-local lado = 1
-local xDe, xPara, xAgora = 0, 0, 0
-local passoTempo = 9
-local estavaStar = false
-
 local base = {}                -- tamanho normal de cada seta parada
-
-local function noStar()
-    return getVar('starPowerLigado') == true
-end
 
 local function pintar(grupo, i, d)
     for c = 1, 3 do
@@ -79,11 +70,15 @@ function onCountdownStarted()
     end
 end
 
+local function quadroDaLuz()
+    return math.floor(getSongPosition() / 1000 * luzFps) % QUADROS
+end
+
 -- toda nota nasce com a luz no mesmo ponto das outras
 function onSpawnNote(id, direcao, tipo, segurada)
     if not ligado or segurada then return end
     setPropertyFromGroup('notes', id, 'animation.curAnim.frameRate', luzFps)
-    setPropertyFromGroup('notes', id, 'animation.curAnim.curFrame', math.floor(getSongPosition() / 1000 * luzFps) % QUADROS)
+    setPropertyFromGroup('notes', id, 'animation.curAnim.curFrame', quadroDaLuz())
 end
 
 function goodNoteHit(id, direcao, tipo, segurada)
@@ -94,18 +89,12 @@ function opponentNoteHit(id, direcao, tipo, segurada)
     if not segurada then acertos = acertos + 1 end
 end
 
-local function passo(x)
-    xDe, xPara, passoTempo = xAgora, x, 0
-end
-
 function onBeatHit()
-    if noStar() then
+    if getVar('starPowerLigado') == 1 then
         -- musica rapida pulsa de 2 em 2, senao vira tremedeira
-        if curBeat % (crochet >= 440 and 1 or 2) ~= 0 then return end
+        if curBeat % (crochet >= 380 and 1 or 2) ~= 0 then return end
         pulsoForca = PULSO_STAR
         pulsoTempo = 0
-        lado = -lado
-        passo(lado * PASSO_X)
     elseif curBeat % PULSO_BATIDAS == 0 then
         pulsoForca = PULSO_MIN + (PULSO_MAX - PULSO_MIN) * math.min(1, acertos / 14)
         pulsoTempo = 0
@@ -113,57 +102,63 @@ function onBeatHit()
     end
 end
 
--- sobe rapido, desce macio e passa um tiquinho do ponto antes de parar
-local function curvaPulso(t)
-    if t < 0.05 then return t / 0.05 end
-    t = t - 0.05
-    return math.exp(-t * 9) * math.cos(t * 9)
+-- cresce, passa do ponto e balanca ate parar
+local function mola(t)
+    if t <= 0 then return 0 end
+    if t < 0.07 then
+        local k = 1 - t / 0.07
+        return 1 - k * k
+    end
+    t = t - 0.07
+    return math.exp(-t * 6.5) * math.cos(t * 13)
 end
 
-local function curvaPasso(p)
-    p = p - 1
-    return 1 + 2.4 * p * p * p + 1.4 * p * p
+-- estica primeiro pra cima e depois pros lados, que nem gelatina
+local function tamanho(d)
+    local t = pulsoTempo - d * PULSO_ATRASO
+    return 1 + pulsoForca * mola(t - 0.045), 1 + pulsoForca * mola(t)
 end
 
 function onUpdate(elapsed)
-    if not base[0] then return end
+    if not base[0] or pulsoTempo >= PULSO_FIM then return end
 
     -- volta ao tamanho normal antes da engine posicionar as notas; o pulso entra em onUpdatePost
-    if pulsoTempo < 0.6 then
-        for i = 0, 7 do
-            setPropertyFromGroup('strumLineNotes', i, 'scale.x', base[i])
-            setPropertyFromGroup('strumLineNotes', i, 'scale.y', base[i])
-        end
-        pulsoTempo = pulsoTempo + elapsed
+    for i = 0, 7 do
+        setPropertyFromGroup('strumLineNotes', i, 'scale.x', base[i])
+        setPropertyFromGroup('strumLineNotes', i, 'scale.y', base[i])
     end
-
-    local star = noStar()
-    if estavaStar and not star then passo(0) end      -- acabou: volta pro lugar
-    estavaStar = star
-
-    if passoTempo < PASSO_TEMPO then
-        passoTempo = math.min(PASSO_TEMPO, passoTempo + elapsed)
-        xAgora = xDe + (xPara - xDe) * curvaPasso(passoTempo / PASSO_TEMPO)
-        for i = 0, 3 do
-            setPropertyFromGroup('strumLineNotes', i + 4, 'x', _G['defaultPlayerStrumX' .. i] + xAgora)
-        end
-    end
+    pulsoTempo = pulsoTempo + elapsed
 end
 
 function onUpdatePost(elapsed)
-    if not base[0] or pulsoTempo >= 0.6 then return end
-    local k = 1 + pulsoForca * curvaPulso(pulsoTempo)
+    if not base[0] then return end
+    local pulsa = pulsoTempo < PULSO_FIM
+    local luz = ligado and quadroDaLuz() or luzAntes
+    local mudou = luz ~= luzAntes
+    luzAntes = luz
+    if not pulsa and not mudou then return end
+
+    local sx, sy = {}, {}
+    if pulsa then
+        for d = 0, 3 do sx[d], sy[d] = tamanho(d) end
+    end
 
     for i = 0, 7 do
         if getPropertyFromGroup('strumLineNotes', i, 'animation.curAnim.name') == 'static' then
-            setPropertyFromGroup('strumLineNotes', i, 'scale.x', base[i] * k)
-            setPropertyFromGroup('strumLineNotes', i, 'scale.y', base[i] * k)
+            if mudou then setPropertyFromGroup('strumLineNotes', i, 'animation.curAnim.curFrame', luz) end
+            if pulsa then
+                setPropertyFromGroup('strumLineNotes', i, 'scale.x', base[i] * sx[i % 4])
+                setPropertyFromGroup('strumLineNotes', i, 'scale.y', base[i] * sy[i % 4])
+            end
         end
     end
+
+    if not pulsa then return end
     for i = 0, getProperty('notes.length') - 1 do
         if not getPropertyFromGroup('notes', i, 'isSustainNote') then
-            setPropertyFromGroup('notes', i, 'scale.x', base[0] * k)
-            setPropertyFromGroup('notes', i, 'scale.y', base[0] * k)
+            local d = getPropertyFromGroup('notes', i, 'noteData') % 4
+            setPropertyFromGroup('notes', i, 'scale.x', base[0] * sx[d])
+            setPropertyFromGroup('notes', i, 'scale.y', base[0] * sy[d])
         end
     end
 end
