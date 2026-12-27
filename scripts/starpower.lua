@@ -50,7 +50,7 @@ local shaderTime = 0
 local opacidadeLaranja = 0.225
 local qtdEstrelas = 20
 
-local COR_OURO = {0xFFD700, 0xFFAA00, 0xFFFFFF}
+local COR_OURO = {0xFFD700, 0xFFFFFF, 0xB87400}   -- cor da nota, linha, lado escuro
 
 -- cores que as notas e setas tinham antes do Star Power
 local coresNotas = {}
