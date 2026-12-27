@@ -1,15 +1,13 @@
 {
 	"name": "Vs Tríade Estrela",
-	"description": "Tríade Estrela: Friday Night Funkin’ é um mod baseado no universo original de Tríade Estrela.
-
-Durante uma noite na June Party, Danii, Kin, Jade e João se reúnem para curtir a festa. O que começa como uma simples noite de diversão acaba virando uma sequência de músicas, desafios e situações cada vez mais caóticas.
-
-O mod apresenta personagens originais, músicas remixadas e inéditas, novos cenários, animações e a mecânica especial de Star Power, trazendo elementos do universo de Tríade Estrela para dentro de Friday Night Funkin’.
-
-Entre na festa, pegue o microfone e veja até onde essa noite vai chegar.",
-	"restart":false,
+	"description": "Tríade Estrela: Friday Night Funkin’ é um mod baseado no universo original de Tríade Estrela.\n\nDurante uma noite na June Party, Danii, Kin, Jade e João se reúnem para curtir a festa. O que começa como uma simples noite de diversão acaba virando uma sequência de músicas, desafios e situações cada vez mais caóticas.\n\nO mod apresenta personagens originais, músicas remixadas e inéditas, novos cenários, animações e a mecânica especial de Star Power, trazendo elementos do universo de Tríade Estrela para dentro de Friday Night Funkin’.\n\nEntre na festa, pegue o microfone e veja até onde essa noite vai chegar.",
+	"restart": false,
 	"runsGlobally": false,
-	"color": [170, 0, 255],
+	"color": [
+		170,
+		0,
+		255
+	],
 	"discordRPC": "863222024192262205",
 	"iconFramerate": 10
 }

@@ -1,7 +1,8 @@
 local dialogueStep = 0
 
 function onStartCountdown()
-    if isStoryMode and not seenCutscene then
+    -- so abre se o arquivo do dialogo existir
+    if isStoryMode and not seenCutscene and checkFileExists('data/junkyard/apresentacao2.json') then
         startDialogue('apresentacao2')
         seenCutscene = true
         dialogueStep = 1

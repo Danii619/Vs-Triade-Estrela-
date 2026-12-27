@@ -1,3 +1,7 @@
+-- DESLIGADO: usava mouseX, setSongTime, pauseMusic e resumeMusic, que a engine nao tem,
+-- entao cada clique dava erro. E o R ja e a tecla de reiniciar. Pra religar, apague a linha abaixo.
+do return end
+
 local teclaRebobinar = 'R'
 local tempoRebobinar = 5
 local duracaoEfeito = 5

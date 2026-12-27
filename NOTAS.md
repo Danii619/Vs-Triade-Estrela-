@@ -6,7 +6,7 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 - Diálogos com visual novo: nomes na esquerda, New Super Mario Font Galaxy, caixa da June creme com luzinhas.
 - Star Power (scripts/starpower.lua): cabeça do Danii enchendo de líquido (roxo 4C00A3 -> dourado) numa peça torta no canto, shader de raios de sol, quadradinhos amarelos, setas sempre cinzas. No tutorial liga sozinho depois do rebobinar.
 - Tutorial Danii Mix (Danii vs Jade): música, chart e entrada na semana fest.
-- Two Left Feet (Danii vs Kin, 128 BPM): chart e áudio novos. Ainda não está na semana.
+- Two Left Feet (Danii vs Kin, 128 BPM): chart e áudio novos. Agora em weeks/extras.json (só freeplay).
 
 ## Ainda não testado no jogo
 - Última versão do Star Power (só simulada) e o conjunto todo depois de juntar na main.
@@ -30,3 +30,12 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 - Música sem `gameOverChar` usa `newdaniidies` em vez do BF.
 - Instrumentos: FluidR3 GM (Frank Wen, licença MIT).
 - Testado só em simulação, falta testar no jogo.
+
+## Correções da noite de 26/12/2026 (branch correcoes-noite, falta testar no jogo)
+- Cenários JunePartyNew1 e 2: tinham um erro em todo quadro (camFollowPos não existe). Linha removida, o visual fica igual.
+- 2hot: a morte falsa nunca era criada, agora é (conferir a posição). rebobinar.lua desligado: cada clique dava erro.
+- Star Mess: inst.ogg virou Inst.ogg (não abria no Android) e 4 notas repetidas saíram; 2hot tinha 1.
+- Two Left Feet: faltava o "-hard" no nome do chart.
+- introtriade.lua mexia nos diálogos das outras músicas; diálogos sem arquivo não são mais chamados.
+- pack.json, pasta JuneParty com maiúscula errada, créditos do tutorial.
+- Faltam os arquivos de diálogo: apresentacao2/3/4, kin, danii-happy-dialogue, agradecimento-dialogue.

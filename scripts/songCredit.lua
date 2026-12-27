@@ -29,6 +29,15 @@ function onCreate()
         tituloManual = 'STARMESS'
         criadorManual = 'Sleepless'
         
+    elseif currentSong == 'tutorialdanii' then
+        tituloManual = 'Tutorial: Danii Mix'
+        criadorManual = 'Creator Danii'
+
+    elseif currentSong == 'two left feet' or currentSong == 'saideira' or currentSong == 'one more thing'
+        or currentSong == 'relogio parado' or currentSong == 'cafe das tres' or currentSong == 'quase manha' then
+        criadorManual = 'Creator Danii'
+        tituloManual = songName
+
     else
         tituloManual = songName
         criadorManual = 'Autor Desconhecido'

@@ -42,6 +42,15 @@ function onCreatePost()
     setObjectCamera('telaPretaApagao', 'camGame')
     addLuaSprite('telaPretaApagao', true)
 
+    -- Cria a morte falsa (sem isso ela nunca aparecia)
+    makeAnimatedLuaSprite('newdaniidies', 'characters/newdaniidies', getProperty('boyfriendGroup.x'), getProperty('boyfriendGroup.y') + 300)
+    scaleObject('newdaniidies', 0.46, 0.46)
+    addAnimationByPrefix('newdaniidies', 'deathStart', 'firstDeath', 8, false)
+    addAnimationByPrefix('newdaniidies', 'deathLoop', 'loop', 8, true)
+    addOffset('newdaniidies', 'deathStart', 280, 841)
+    addOffset('newdaniidies', 'deathLoop', 280, 841)
+    addLuaSprite('newdaniidies', true)
+
     -- A morte fica ACIMA da tela preta
     setProperty('newdaniidies.visible', false)
     setProperty('newdaniidies.alpha', 1)
@@ -78,7 +87,7 @@ function onUpdatePost(elapsed)
 
     if getProperty('newdaniidies.animation.curAnim.name') == 'deathStart' then
         if getProperty('newdaniidies.animation.curAnim.finished') then
-            objectPlayAnim('newdaniidies', 'deathLoop', true)
+            playAnim('newdaniidies', 'deathLoop', true)
         end
     end
 end
@@ -103,7 +112,7 @@ function onStepHit()
     if curStep == 1659 then
         setProperty('newdaniidies.visible', true)
         setProperty('newdaniidies.alpha', 1)
-        objectPlayAnim('newdaniidies', 'deathStart', true)
+        playAnim('newdaniidies', 'deathStart', true)
 
         setObjectOrder('newdaniidies', getObjectOrder('telaPretaApagao') + 1)
     end

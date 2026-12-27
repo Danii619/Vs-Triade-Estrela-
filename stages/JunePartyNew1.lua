@@ -74,10 +74,6 @@ function onUpdate(elapsed)
     end
 end
 
-function onUpdatePost(elapsed)
-    camFollowPos.y = camFollowPos.y + 100
-end
-
 -- Ajustado para forçar a animação a cada tick da contagem (sem atrasos)
 function onCountdownTick(tick)
     objectPlayAnimation('frontnpcs', 'idle', true)

@@ -18,10 +18,12 @@ function onStartCountdown()
 end
 
 function onVideoComplete()
+    if songName ~= 'GO_HIGH' then return end
     startDialogue(dialogueOrder[currentDialogueIndex])
 end
 
 function onDialogueComplete()
+    if songName ~= 'GO_HIGH' then return end
     currentDialogueIndex = currentDialogueIndex + 1
     if currentDialogueIndex <= #dialogueOrder then
         startDialogue(dialogueOrder[currentDialogueIndex])

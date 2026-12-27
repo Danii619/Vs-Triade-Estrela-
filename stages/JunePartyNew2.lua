@@ -45,6 +45,3 @@ function onCreatePost()
 	setObjectOrder('boyfriendGroup', getObjectOrder('dadGroup') + 1)
 end
 
-function onUpdatePost(elapsed)
-	camFollowPos.y = camFollowPos.y + 100
-end

@@ -1,7 +1,8 @@
 local dialogueStep = 0
 
 function onStartCountdown()
-    if isStoryMode and not seenCutscene then
+    -- so abre se o arquivo do dialogo existir
+    if isStoryMode and not seenCutscene and checkFileExists('data/starmess/danii-happy-dialogue.json') then
         startDialogue('danii-happy-dialogue')
         seenCutscene = true
         dialogueStep = 1
