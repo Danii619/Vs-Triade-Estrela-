@@ -40,8 +40,12 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 - pack.json, pasta JuneParty com maiúscula errada, créditos do tutorial.
 - Faltam os arquivos de diálogo: apresentacao2/3/4, kin, danii-happy-dialogue, agradecimento-dialogue.
 
-## Músicas novas (26/12/2026, sem aprovação ainda, só freeplay em weeks/extras.json)
-- Saideira (Danii x João, pop rock sertanejo), One More Thing e Bricks (Danii x Kin), Relogio Parado, Cafe das Tres e Quase Manha (Kin x voz de dentro).
-- `data/<musica>/clima.lua`: luz, escurecimento e zoom por parte da música. Números no topo do arquivo.
-- `JoaoProvisorio`: João recortado do `partners`, com bocas novas e balcão. É provisório, trocar quando o Danii desenhar.
+## Músicas novas (26/12/2026, só freeplay em weeks/extras.json, Easy/Normal/Hard)
+- Saideira (Danii x João, 98 BPM, pop rock sertanejo com banda gravada), One More Thing (Danii x Kin, refeita do zero, 94 BPM, C maior), Little Flag (Danii x Kin, antes se chamava Bricks).
+- Relogio Parado, Cafe das Tres e Quase Manha: Kin x voz de dentro. Game over delas é o `KinDorme` (usa a folha do NewKin), sem os gritos.
+- `data/<musica>/clima.lua`: luz, escurecimento e zoom por parte. Também na Two Left Feet.
+- `JoaoProvisorio`: João recortado do `partners`, com bocas novas e balcão. Trocar quando o Danii desenhar.
+- Star Power só carrega quando o jogador é o Danii.
+- `NewDanii.png` tinha 8246 px de largura (passa do limite de muita placa de vídeo). Reorganizada pra caber em 8000, mesmos quadros. Folhas novas: manter abaixo de 8192, melhor 4096 no celular.
+- Instrumentos: Virtuosity Drums, Karoryfer (Growlybass, Emilyguitar, Shinyguitar) CC0; Splendid Grand Piano domínio público; jRhodes3c; MuseScore General (MIT).
 - Testado só em simulação.

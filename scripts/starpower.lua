@@ -99,7 +99,23 @@ local TUT_ENCHE = 47400   -- a barra começa a encher (durante o rebobinar)
 local TUT_ATIVA = 50250   -- liga o Star Power
 local TUT_FIM = 94200     -- a barra zera junto com o fim da música
 
+-- O Star Power e do Danii: jogando com outro personagem ele nem carrega
+local function desligar()
+    for _, f in ipairs({'onBeatHit', 'goodNoteHit', 'noteMiss', 'onUpdate', 'onUpdatePost', 'onTweenCompleted', 'onTimerCompleted'}) do
+        _G[f] = nil
+    end
+end
+
+local function gfTemStarPower()
+    return string.find(string.lower(gfName or ''), 'partners', 1, true) ~= nil
+end
+
 function onCreatePost()
+    if not string.find(string.lower(boyfriendName or 'danii'), 'danii', 1, true) then
+        desligar()
+        return
+    end
+
     tutorial = string.lower(songName) == 'tutorialdanii'
     precacheSound('cheering')
 
@@ -246,8 +262,10 @@ function onBeatHit()
     end
 
     if starActive then
-        setProperty('gf.specialAnim', true)
-        playAnim('gf', 'star-power', true)
+        if gfTemStarPower() then
+            playAnim('gf', 'star-power', true)
+            setProperty('gf.specialAnim', true)   -- depois do playAnim, que zera isso
+        end
     end
 
     if usandoIconeAnimado then
@@ -389,8 +407,10 @@ function activateStarPower()
     setProperty('iconAnimadoP1.visible', true)
     playAnim('iconAnimadoP1', 'idle', true)
 
-    setProperty('gf.specialAnim', true)
-    playAnim('gf', 'star-power', true)
+    if gfTemStarPower() then
+        playAnim('gf', 'star-power', true)
+        setProperty('gf.specialAnim', true)
+    end
 
     cameraFlash('camGame', 'FFBB66', 0.25, true)
 
@@ -425,8 +445,10 @@ function deactivateStarPower()
     starActive = false
     shaderTarget = 0
 
-    setProperty('gf.specialAnim', false)
-    playAnim('gf', 'idle', true)
+    if gfTemStarPower() then
+        setProperty('gf.specialAnim', false)
+        playAnim('gf', 'idle', true)
+    end
 
     doTweenAlpha('sumirLaranja', 'tomStarPower', 0, 0.5, 'linear')
 
