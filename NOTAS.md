@@ -46,6 +46,6 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 - `data/<musica>/clima.lua`: luz, escurecimento e zoom por parte. Também na Two Left Feet.
 - `JoaoProvisorio`: João recortado do `partners`, com bocas novas e balcão. Trocar quando o Danii desenhar.
 - Star Power só carrega quando o jogador é o Danii.
-- `NewDanii.png` tinha 8246 px de largura (passa do limite de muita placa de vídeo). Reorganizada pra caber em 8000, mesmos quadros. Folhas novas: manter abaixo de 8192, melhor 4096 no celular.
+- `NewDanii.png` tinha 8246 px de largura (passa do limite de muita placa de vídeo). Reorganizada pra 6290, mesmos quadros. Folhas novas: manter abaixo de 8192, melhor 4096 no celular.
 - Instrumentos: Virtuosity Drums, Karoryfer (Growlybass, Emilyguitar, Shinyguitar) CC0; Splendid Grand Piano domínio público; jRhodes3c; MuseScore General (MIT).
 - Testado só em simulação.
