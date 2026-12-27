@@ -1,0 +1,80 @@
+{
+ "animations": [
+  {
+   "anim": "idle",
+   "name": "idle",
+   "fps": 12,
+   "loop": false,
+   "indices": [],
+   "offsets": [
+    258,
+    956
+   ]
+  },
+  {
+   "anim": "singLEFT",
+   "name": "singLEFT",
+   "fps": 14,
+   "loop": false,
+   "indices": [],
+   "offsets": [
+    258,
+    956
+   ]
+  },
+  {
+   "anim": "singRIGHT",
+   "name": "singRIGHT",
+   "fps": 14,
+   "loop": false,
+   "indices": [],
+   "offsets": [
+    258,
+    956
+   ]
+  },
+  {
+   "anim": "singUP",
+   "name": "singUP",
+   "fps": 14,
+   "loop": false,
+   "indices": [],
+   "offsets": [
+    258,
+    956
+   ]
+  },
+  {
+   "anim": "singDOWN",
+   "name": "singDOWN",
+   "fps": 14,
+   "loop": false,
+   "indices": [],
+   "offsets": [
+    258,
+    956
+   ]
+  }
+ ],
+ "image": "characters/joao-provisorio",
+ "scale": 0.5,
+ "position": [
+  0,
+  270
+ ],
+ "camera_position": [
+  100,
+  -460
+ ],
+ "healthicon": "joao",
+ "flip_x": false,
+ "no_antialiasing": false,
+ "healthbar_colors": [
+  107,
+  142,
+  35
+ ],
+ "sing_duration": 4,
+ "vocals_file": "",
+ "_editor_isPlayer": false
+}

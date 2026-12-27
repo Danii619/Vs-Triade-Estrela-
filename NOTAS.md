@@ -58,3 +58,6 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 - Stickers: o pacote se chamava "alt" e o script pede "all"; faltava o jade.png (feito com o icone dela).
 - Loading: a barra segue o carregamento de verdade. Creditos: links "error" abriam pagina invalida. Falta o icone `soul`.
 - `data/<musica>/metadata.json`: nota de dificuldade e previa no freeplay.
+
+## Decisao do Danii (27/12/2026)
+- A semana vai ser refeita: so 4 musicas, o tutorial e 3 na festa. Falta ele dizer quais 3. Por enquanto a fest.json segue com as 6.
