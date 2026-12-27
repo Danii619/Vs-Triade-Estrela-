@@ -1,13 +1,12 @@
 -- Classificacao das notas numa plaquinha no canto direito (images/julgamento/):
--- a setinha muda de carinha, a palavra pula e o combo fica do lado
+-- a palavra bate branca, assenta no tom dela e some; o combo fica em cima
 local PASTA = 'julgamento/'
 local ORDEM = {sick = 0, good = 1, bad = 2, shit = 3, miss = 4}
 local MAX_NUM = 4                      -- quantos algarismos de combo cabem
 
 -- posicoes dentro da plaquinha
-local CARA_X, CARA_Y, CARA = 102, -39, 150
-local PALAVRA_X, PALAVRA_Y, PALAVRA_W, PALAVRA_H = 40, 50, 210, 95
-local NUM_X, NUM_Y, NUM_W, NUM_H, NUM_PASSO = 42, 21, 42, 52, 28
+local PALAVRA_X, PALAVRA_Y = 31, 23
+local NUM_X, NUM_Y, NUM_PASSO = 46, -13, 28
 
 local PALAVRA_FICA = 0.75              -- quanto tempo a palavra fica depois da nota
 
@@ -15,7 +14,6 @@ local ligado = false
 local painelX, painelY = 0, 0
 local entrada = 0
 local tempoNota = 9                    -- desde a ultima nota
-local tempoBatida = 9
 local lado = 1
 local triste = false
 local qtdNum = 0
@@ -49,12 +47,12 @@ function onCreatePost()
     setObjectCamera('julgaPlaca', 'hud')
     addLuaSprite('julgaPlaca', false)
 
-    quadros('julgaCara', 'carinhas', 300, 300, 5)
-    for i = 1, MAX_NUM + 1 do quadros('julgaNum' .. i, 'numeros', 84, 104, 11) end
-    quadros('julgaPalavra', 'palavras', 420, 190, 5)
+    quadros('julgaPalavra', 'palavras', 460, 210, 5)
+    quadros('julgaClarao', 'clarao', 460, 210, 5)
+    for i = 1, MAX_NUM + 1 do quadros('julgaNum' .. i, 'numeros', 92, 112, 11) end
 
-    playAnim('julgaCara', 'q1', true)
     setProperty('julgaPalavra.alpha', 0)
+    setProperty('julgaClarao.alpha', 0)
     for i = 1, MAX_NUM + 1 do setProperty('julgaNum' .. i .. '.visible', false) end
     arrumar()
 end
@@ -74,8 +72,8 @@ end
 local function julgar(nome, combo)
     local q = ORDEM[nome]
     if not ligado or not q then return end
-    playAnim('julgaCara', 'q' .. q, true)
     playAnim('julgaPalavra', 'q' .. q, true)
+    playAnim('julgaClarao', 'q' .. q, true)
     triste = q >= 2
     tempoNota = 0
     lado = -lado
@@ -89,10 +87,6 @@ end
 
 function noteMiss(id, direcao, tipo, segurada)
     if not segurada then julgar('miss', 0) end
-end
-
-function onBeatHit()
-    tempoBatida = 0
 end
 
 -- vai alem do ponto e balanca ate parar
@@ -115,25 +109,25 @@ function arrumar()
     setProperty('julgaPlaca.x', x)
     setProperty('julgaPlaca.y', painelY)
 
-    -- carinha: respira na batida e da um pulinho em cada nota (ou treme, se foi mal)
-    local bate = math.exp(-tempoBatida * 7) * 0.05
-    local pulo = tempoNota < 0.28 and math.sin(tempoNota / 0.28 * math.pi) or 0
-    local estica = mola(tempoNota, 0.16)
-    local treme = triste and math.sin(tempoNota * 55) * math.exp(-tempoNota * 7) * 6 or 0
-    por('julgaCara', x + CARA_X + treme, painelY + CARA_Y - (triste and 0 or pulo * 16) + bate * 40,
-        1 + bate - estica * 0.7, 1 - bate + estica, 3 + (triste and 0 or mola(tempoNota, 7) * lado))
+    -- nota ruim treme; nota boa estoura
+    local treme = triste and math.sin(tempoNota * 60) * math.exp(-tempoNota * 7) * 7 or 0
 
-    -- palavra: estoura, assenta e some
+    -- palavra: entra grande e branca, assenta, e no fim cai um pouquinho e some
     local some = math.max(0, math.min(1, (tempoNota - PALAVRA_FICA) / 0.18))
-    local tam = (tempoNota < 0.06 and 0.65 + tempoNota / 0.06 * 0.35 or 1 + mola(tempoNota - 0.06, 0.20)) * (1 - some * 0.35)
+    local bate = triste and 0.10 or 0.26
+    local tam = 1 + mola(tempoNota, bate)
+    local px, py = x + PALAVRA_X + treme, painelY + PALAVRA_Y + some * 12
+    local giro = -2 + mola(tempoNota, triste and 2 or 5) * lado
+    por('julgaPalavra', px, py, tam, tam, giro)
+    por('julgaClarao', px, py, tam, tam, giro)
     setProperty('julgaPalavra.alpha', 1 - some)
-    por('julgaPalavra', x + PALAVRA_X + treme * 0.6, painelY + PALAVRA_Y + some * 10, tam, tam, -3 + mola(tempoNota, 5) * lado)
+    setProperty('julgaClarao.alpha', math.exp(-tempoNota * (triste and 22 or 12)) * (tempoNota < 5 and 1 or 0))
 
-    -- combo: com tres algarismos ou mais fica mais juntinho
-    local k = qtdNum > 3 and 0.78 or 1
+    -- combo: um numero depois do outro; com tres ou mais fica mais juntinho
+    local k = qtdNum > 3 and 0.82 or 1
     for i = 1, qtdNum do
-        local n = mola(math.max(0, tempoNota - i * 0.02), 0.22)
-        por('julgaNum' .. i, x + NUM_X + (i - 1) * NUM_PASSO * k - (1 - k) * NUM_W / 2, painelY + NUM_Y - n * 18, k * (1 + n * 0.6), k * (1 + n), -4)
+        local n = mola(math.max(0, tempoNota - (i - 1) * 0.025), 0.24)
+        por('julgaNum' .. i, x + NUM_X + (i - 1) * NUM_PASSO * k + treme * 0.5, painelY + NUM_Y - (i - 1) * 1.5 - n * 16, k * (1 + n * 0.5), k * (1 + n), -2)
     end
 end
 
@@ -141,6 +135,5 @@ function onUpdatePost(elapsed)
     if not ligado then return end
     if getSongPosition() >= 0 and entrada < 1 then entrada = math.min(1, entrada + elapsed / 0.5) end
     tempoNota = tempoNota + elapsed
-    tempoBatida = tempoBatida + elapsed
     arrumar()
 end
