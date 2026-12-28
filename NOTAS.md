@@ -85,3 +85,7 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 - Rain Check (122 BPM, Do menor, fusao Garcello + Ugh, autoral) entrou na semana no lugar da Junkyard. A Junkyard saiu do mod (ta no historico do git, commit 25587a6).
 - Vozes: render do Danii num arquivo so (`Voices.ogg`), so volume, sem efeito. O trovao ja vem no instrumental.
 - `data/rain-check/chuva.lua`: a chuva cresce com a musica e o clarao vem na batida 124. Sem a animacao `rain-intro` (o Danii nao quis).
+
+## 28/12/2026 (fim do dia)
+- Tutorial Danii Mix: o BF agora e `car-danii`, velocidade 2 nas tres dificuldades. Saiu o evento "Change Scroll Speed" (1.25x), senao a velocidade ia pra 2.5 no fim. O `car-danii` nao tem animacao de erro nem de "Hey!".
+- Rain Check: chuva por shader (`shaders/chuvaRealista.frag`), com gotas grandes e fracas na tela durante o Star Power. Sem shaders, usa os desenhos de `images/chuva/`. Falta testar no jogo.
