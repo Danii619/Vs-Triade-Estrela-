@@ -30,7 +30,7 @@ O mod já vem com tudo pronto. Você pode jogar de dois jeitos:
 3. Prepare-se para cantar:
 
 - HIGH
-- Junkyard
+- Rain Check (autoral!)
 - DADBATTLE 2025
 - STARMESS (autoral!)
 

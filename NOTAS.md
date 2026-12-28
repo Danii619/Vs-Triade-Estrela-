@@ -80,3 +80,8 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 ## Falta o Danii decidir
 - GF da Two Left Feet: o chart usa a GF normal; as outras da festa usam `partners`.
 - Quais 3 musicas da festa ficam na semana.
+
+## Rain Check (28/12/2026)
+- Rain Check (122 BPM, Do menor, fusao Garcello + Ugh, autoral) entrou na semana no lugar da Junkyard. A Junkyard saiu do mod (ta no historico do git, commit 25587a6).
+- Vozes: render do Danii num arquivo so (`Voices.ogg`), so volume, sem efeito. O trovao ja vem no instrumental.
+- `data/rain-check/chuva.lua`: a chuva cresce com a musica e o clarao vem na batida 124. Sem a animacao `rain-intro` (o Danii nao quis).

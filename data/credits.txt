@@ -14,7 +14,6 @@ HERMOINE BEYOND::herm::Criadora do cenário "June Party". Design original criado
 MÚSICAS
 DANII::criador::Chromatics, chart das músicas e mixagem dos covers.::https://www.instagram.com/creator_danii619?igsh=MTluNHJoeTF0NDh4OQ==::0xFF78B170
 SLEEPLEES::sleep::Compositor da música autoral "Starmess".::https://youtube.com/@sleepyphatboi?si=4vVtYH0FKUqxPGqd::0xFF674B9F
-BANIMS::ba::Criador de "Junkyard (UGH Remix)" cover usado no mod.::https://youtube.com/@banimstheanims?si=27fsNg4AVzspHfo7::0xFF3A393E
 DISLAMP::lamp::Criador do "HIGH (Toby Fox mix)" cover usado no mod.::https://youtube.com/@dislampmusic?si=yjQ5ylXLp_OAqFm1::0xFFFFFFFF
 SOULTLEZZ::soul::Criador do "Dadbattle 2025" cover usado no mod.::https://youtube.com/@soultlezz?si=CrN-uM7XpVqOeHOf::0xFFFEFEFE
 HISTÓRIA
