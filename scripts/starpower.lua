@@ -40,12 +40,12 @@ local puloCabeca = 0
 local agito = 0                -- o líquido balança a cada nota acertada
 local ouro = 0
 
-local shaderName = 'starPowerShader'
-local temShader = false   -- só usa se o arquivo existir em shaders/
-
-local shaderIntensity = 0
-local shaderTarget = 0
-local shaderTime = 0
+-- luz: a tarde la fora clareia um pouco (images/starpower/luz_faixas). Fica atras da barraca
+local LUZ_TEMPO = 1.2          -- segundos pra clarear e pra apagar
+local LUZ_TOM = 0.10           -- quanto o fundo esquenta
+local LUZ_FPS = 6              -- as faixas mexem em poucos quadros, que nem desenho
+local luz, luzAlvo, luzTempo = 0, 0, 0
+local temFaixas = false
 
 local opacidadeLaranja = 0.225
 local qtdEstrelas = 20
@@ -90,10 +90,6 @@ local textoStarPowerVisivel = false
 local textoGrande = 2.4        -- quantas vezes maior na entrada
 local textoGrandeY = 330       -- altura do centro da tela onde ele aparece
 local textoTempo = -1          -- tempo da entrada (-1 = já terminou)
-
--- Batida: os raios de sol dão uma acendida e apagam
-local batida = 0
-local batidaVelocidade = 5
 
 -- Tutorial Danii Mix: Star Power "de mentirinha", só acontece depois do rebobinar
 local tutorial = false
@@ -141,20 +137,16 @@ function onCreatePost()
 
         makeLuaSprite(
             tag,
-            nil,
+            'starpower/lasca' .. (i % 3 + 1),
             math.random(0, screenWidth + 200),
             math.random(750, 1100)
         )
 
-        makeGraphic(
-            tag,
-            math.random(6, 12),
-            math.random(6, 12),
-            'FFE666'
-        )
+        local tamanho = 0.55 + (i % 4) * 0.15
+        scaleObject(tag, tamanho, tamanho)
+        setProperty(tag .. '.angle', i * 47 % 360)
 
         setProperty(tag .. '.alpha', 0)
-        setBlendMode(tag, 'add')
         setScrollFactor(tag, 0.4, 0.4)
         setObjectCamera(tag, 'camGame')
         addLuaSprite(tag, true)
@@ -200,21 +192,22 @@ function onCreatePost()
     setProperty('iconAnimadoP1.visible', false)
     addLuaSprite('iconAnimadoP1', true)
 
-    -- Shader: camada transparente por cima do jogo e atrás do HUD
-    if checkFileExists('shaders/' .. shaderName .. '.frag') then
-        makeLuaSprite('starShaderLayer', nil, 0, 0)
-        makeGraphic('starShaderLayer', screenWidth, screenHeight, 'FFFFFF')
-        setObjectCamera('starShaderLayer', 'hud')
-        initLuaShader(shaderName)
-        temShader = setSpriteShader('starShaderLayer', shaderName) == true
-        if temShader then
-            setShaderFloat('starShaderLayer', 'uIntensity', 0)
-            setShaderFloat('starShaderLayer', 'uTime', 0)
-            setShaderFloat('starShaderLayer', 'uBatida', 0)
-            setProperty('starShaderLayer.visible', false)
-            addLuaSprite('starShaderLayer', false)
-        else
-            removeLuaSprite('starShaderLayer', true)   -- shaders desligados nas opções
+    -- Luz do sol la fora: entre o povo e a barraca, entao ninguem fica lavado
+    temFaixas = string.find(curStage or '', 'JunePartyNew', 1, true) ~= nil
+    local naFrenteDaLuz = temFaixas and 'barraquinhas_tras' or 'gfGroup'
+    makeLuaSprite('luzTom', nil, -300, -300)
+    makeGraphic('luzTom', screenWidth + 600, screenHeight + 600, 'FFB45A')
+    setScrollFactor('luzTom', 0, 0)
+    setBlendMode('luzTom', 'add')
+    setProperty('luzTom.alpha', 0)
+    addLuaSprite('luzTom', false)
+    setObjectOrder('luzTom', getObjectOrder(naFrenteDaLuz))
+    if temFaixas then
+        for i = 1, 2 do
+            makeLuaSprite('luzFaixas' .. i, 'starpower/luz_faixas' .. i, -100, -100)
+            setProperty('luzFaixas' .. i .. '.alpha', 0)
+            addLuaSprite('luzFaixas' .. i, false)
+            setObjectOrder('luzFaixas' .. i, getObjectOrder(naFrenteDaLuz))
         end
     end
 
@@ -264,7 +257,6 @@ end
 
 function onBeatHit()
     if starActive then
-        batida = 1
         puloCabeca = math.max(puloCabeca, 0.04)
     end
 
@@ -380,7 +372,7 @@ end
 function activateStarPower()
     starActive = true
     setVar('starPowerLigado', 1)         -- scripts/notas.lua pulsa mais forte
-    shaderTarget = 1
+    luzAlvo = 1
 
     puloCabeca = 0.15
     agito = 1
@@ -407,7 +399,6 @@ function activateStarPower()
     setProperty('starPowerText.x', textoStarPowerX)
     setProperty('starPowerText.alpha', 0)
     textoTempo = 0
-    batida = 1
 
     -- Ativar ícone animado e esconder o ícone original
     usandoIconeAnimado = true
@@ -456,7 +447,7 @@ end
 function deactivateStarPower()
     starActive = false
     setVar('starPowerLigado', 0)
-    shaderTarget = 0
+    luzAlvo = 0
 
     if gfTemStarPower() then
         setProperty('gf.specialAnim', false)
@@ -567,25 +558,19 @@ function onUpdate(elapsed)
 
     end
 
-    if temShader and shaderIntensity ~= shaderTarget then
-        local speed = 4 * elapsed
-
-        if shaderTarget > shaderIntensity then
-            shaderIntensity = math.min(shaderIntensity + speed, shaderTarget)
-        else
-            shaderIntensity = math.max(shaderIntensity - speed, shaderTarget)
+    if luz ~= luzAlvo or luz > 0 then
+        local passo = elapsed / LUZ_TEMPO
+        luz = luzAlvo > luz and math.min(luzAlvo, luz + passo) or math.max(luzAlvo, luz - passo)
+        local suave = luz * luz * (3 - 2 * luz)
+        setProperty('luzTom.alpha', LUZ_TOM * suave)
+        if temFaixas then
+            luzTempo = luzTempo + elapsed
+            local t = math.floor(luzTempo * LUZ_FPS) / LUZ_FPS
+            setProperty('luzFaixas1.alpha', suave)
+            setProperty('luzFaixas2.alpha', suave)
+            setProperty('luzFaixas1.angle', math.sin(t * 0.9) * 0.6)
+            setProperty('luzFaixas2.angle', math.sin(t * 0.7 + 2) * 0.6)
         end
-
-        setShaderFloat('starShaderLayer', 'uIntensity', shaderIntensity)
-        setProperty('starShaderLayer.visible', shaderIntensity > 0)
-    end
-
-    if temShader and shaderIntensity > 0 then
-        shaderTime = shaderTime + elapsed
-        setShaderFloat('starShaderLayer', 'uTime', shaderTime)
-
-        batida = math.max(batida - batidaVelocidade * elapsed * batida, 0)
-        setShaderFloat('starShaderLayer', 'uBatida', batida)
     end
 end
 
