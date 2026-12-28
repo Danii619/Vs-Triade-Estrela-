@@ -78,8 +78,8 @@ local animacoes = {
 
 -- Texto do Star Power
 local textoEscala = 0.36       -- tamanho do texto (aumenta/diminui aqui)
-local textoCentroX = 632      -- centro horizontal do texto
-local textoCentroY = 128       -- centro vertical do texto
+local textoCentroX = 640      -- centro horizontal do texto
+local textoCentroY = 176       -- centro vertical do texto
 local textoPulso = 1.04        -- força do pulso no beat (1.0 = sem pulso)
 local textoPulsoVelocidade = 12 -- velocidade da volta ao tamanho normal
 local textoStarPowerX = 0      -- calculado no onCreatePost
