@@ -89,3 +89,7 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 ## 28/12/2026 (fim do dia)
 - Tutorial Danii Mix: o BF agora e `car-danii`, velocidade 2 nas tres dificuldades. Saiu o evento "Change Scroll Speed" (1.25x), senao a velocidade ia pra 2.5 no fim. O `car-danii` nao tem animacao de erro nem de "Hey!".
 - Rain Check: chuva por shader (`shaders/chuvaRealista.frag`), com gotas grandes e fracas na tela durante o Star Power. Sem shaders, usa os desenhos de `images/chuva/`. Falta testar no jogo.
+- Tutorial, montagem nova (`stages/Danii House.lua`): Danii encostado no carro, os dois com os pes na mesma linha e altura 1,71 / 1,62. O fundo anda junto com a camera (scroll 1), senao o Danii descola do carro.
+- Tutorial, camera: comeca aberta (0.86), fecha em 1.05 e anda ate quem canta (`onMoveCamera`). No Star Power recua so 0.15 pra nao mostrar a borda do fundo.
+- `data/tutorialdanii/contagem.lua`: pulinhos e escurecida no "1, 2, 3, Vai!" (72,0s a 74,4s).
+- Icone da Jade 18% menor. Falta testar tudo isso no jogo.

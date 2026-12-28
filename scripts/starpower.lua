@@ -120,6 +120,8 @@ function onCreatePost()
 
     if string.find(curStage or '', 'JunePartyNew', 1, true) then
         zoomRecuo = 0.12
+    elseif curStage == 'Danii House' then
+        zoomRecuo = 0.15
     end
 
     -- Sobreposição laranja
