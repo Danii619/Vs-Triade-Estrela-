@@ -8,6 +8,13 @@ local LETRAS_X, LETRAS_Y, LETRAS_W, LETRAS_H = 14, 34, 423, 213
 local NUM = {{34.667, 19.333}, {62.667, 16}, {94, 11.333}}
 local NUM_W, NUM_H = 49, 72
 
+-- placar inclinado embaixo da maquina: 7 numeros de score, 3 de erros e 3 da porcentagem
+-- quadros de cada numero: 0 a 9, e o 10 e o zero apagado da frente
+local PLACA_H = 238
+local PLACAR = {{116.00, 159.33}, {138.67, 161.33}, {161.33, 163.33}, {185.33, 166.00}, {210.00, 168.00}, {236.00, 170.67}, {262.67, 172.67}, {86.00, 184.67}, {107.33, 187.33}, {128.67, 189.33}, {185.33, 195.33}, {210.67, 198.00}, {236.67, 200.67}}
+local PLACAR_W, PLACAR_H = 39, 45
+local mostrado = {}
+
 -- quadros de cada palavra: 0 vazia, 1 a 10 girando, 11 parada, 12 parada e branca
 local QUADROS, PARADA, BRANCA = 13, 11, 12
 local GIRO_FPS = 40                    -- velocidade dos rolos
@@ -63,7 +70,28 @@ local function posicionar()
         setProperty('julgaPlaca' .. s .. '.x', x)
         setProperty('julgaLetras' .. s .. '.x', x + LETRAS_X)
         for i = 1, 3 do setProperty('julgaNum' .. i .. s .. '.x', x + NUM[i][1]) end
+        for i = 1, #PLACAR do setProperty('julgaPlacar' .. i .. s .. '.x', x + PLACAR[i][1]) end
     end
+end
+
+-- escreve um numero nas casas 'de' ate 'ate' do placar, com os zeros da frente apagados
+local function escrever(de, ate, n)
+    n = math.max(0, math.floor(n))
+    for i = ate, de, -1 do
+        local d = n % 10
+        if n == 0 and i < ate then d = 10 end
+        n = math.floor(n / 10)
+        if mostrado[i] ~= d then
+            mostrado[i] = d
+            mostrar('julgaPlacar' .. i, (i - 1) * 11 + d)
+        end
+    end
+end
+
+local function atualizarPlacar()
+    escrever(1, 7, math.min(getProperty('songScore'), 9999999))
+    escrever(8, 10, math.min(getProperty('songMisses'), 999))
+    escrever(11, 13, getProperty('ratingPercent') * 100 + 0.0001)
 end
 
 function onCreatePost()
@@ -76,15 +104,15 @@ function onCreatePost()
     setProperty('showComboNum', false)
 
     painelX = screenWidth - 296
-    painelY = downscroll and 14 or 544
+    painelY = downscroll and 8 or screenHeight - PLACA_H + 4
 
     makeLuaSprite('julgaPlaca', PASTA .. 'placa', 0, painelY)
-    setGraphicSize('julgaPlaca', 296, 176)
+    setGraphicSize('julgaPlaca', 296, PLACA_H)
     updateHitbox('julgaPlaca')
     setObjectCamera('julgaPlaca', 'hud')
     addLuaSprite('julgaPlaca', false)
     makeLuaSprite('julgaPlacaOuro', PASTA .. 'placa_ouro', 0, painelY)
-    setGraphicSize('julgaPlacaOuro', 296, 176)
+    setGraphicSize('julgaPlacaOuro', 296, PLACA_H)
     updateHitbox('julgaPlacaOuro')
     setObjectCamera('julgaPlacaOuro', 'hud')
     addLuaSprite('julgaPlacaOuro', false)
@@ -101,6 +129,13 @@ function onCreatePost()
         setProperty('julgaNum' .. i .. 'Ouro.y', painelY + NUM[i][2])
         mostrar('julgaNum' .. i, (i - 1) * 40 + 3)
     end
+    for i = 1, #PLACAR do
+        folha('julgaPlacar' .. i, 'placar', PLACAR_W, PLACAR_H, 143)
+        setProperty('julgaPlacar' .. i .. '.y', painelY + PLACAR[i][2])
+        setProperty('julgaPlacar' .. i .. 'Ouro.y', painelY + PLACAR[i][2])
+    end
+    atualizarPlacar()
+    setProperty('scoreTxt.visible', false)      -- o texto antigo embaixo da barra
     posicionar()
 end
 
@@ -150,6 +185,7 @@ function onUpdatePost(elapsed)
     end
 
     tempoNota = tempoNota + elapsed
+    atualizarPlacar()
 
     -- doura quando o Star Power liga e volta pro cinza quando acaba
     local alvo = getVar('starPowerLigado') == 1 and 1 or 0
@@ -159,6 +195,7 @@ function onUpdatePost(elapsed)
         setProperty('julgaPlacaOuro.alpha', ouro)
         setProperty('julgaLetrasOuro.alpha', ouro)
         for i = 1, 3 do setProperty('julgaNum' .. i .. 'Ouro.alpha', ouro) end
+        for i = 1, #PLACAR do setProperty('julgaPlacar' .. i .. 'Ouro.alpha', ouro) end
     end
 
     if estado == 'gira' then
