@@ -1,9 +1,9 @@
 -- Clima da musica: escurece nas partes calmas, acende e pulsa nas fortes
-local PARTES = {{0, 'calmo'}, {48, 'sobe'}, {64, 'forte'}, {112, 'calmo'}, {128, 'solo'}, {140, 'sobe'}, {144, 'forte'}}
-local FIM = 184                -- batida onde a musica acaba
-local ESCURO = 0.42           -- o quanto o cenario escurece na parte calma
-local ESCURO_FORTE = 0.19
-local CORES = {'FF7A3C', 'FF4F8B'}  -- luzes que trocam a cada batida
+local PARTES = {{0, 'calmo'}, {48, 'forte'}, {96, 'sobe'}, {104, 'forte'}, {168, 'calmo'}}
+local FIM = 176                -- batida onde a musica acaba
+local ESCURO = 0.46           -- o quanto o cenario escurece na parte calma
+local ESCURO_FORTE = 0.21
+local CORES = {'FF5A2C', '9ACD32'}  -- luzes que trocam a cada batida
 local PULSO = .24
 local atual, parte, zoomExtra = 0, 'calmo', 0
 
@@ -19,7 +19,7 @@ local function camada(tag, cor, alpha)
 end
 
 function onCreatePost()
-    camada('climaEscuro', '140A2E', ESCURO)
+    camada('climaEscuro', '120A14', ESCURO)
     camada('climaLuz1', CORES[1], 0)
     camada('climaLuz2', CORES[2], 0)
     setBlendMode('climaLuz1', 'add')
