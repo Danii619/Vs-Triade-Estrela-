@@ -77,17 +77,17 @@ local animacoes = {
 }
 
 -- Texto do Star Power
-local textoEscala = 0.36       -- tamanho do texto (aumenta/diminui aqui)
+local textoEscala = 0.37       -- tamanho do texto (aumenta/diminui aqui)
 local textoCentroX = 632      -- centro horizontal do texto
 local textoCentroY = 128       -- centro vertical do texto
-local textoPulso = 1.06        -- força do pulso no beat (1.0 = sem pulso)
+local textoPulso = 1.04        -- força do pulso no beat (1.0 = sem pulso)
 local textoPulsoVelocidade = 12 -- velocidade da volta ao tamanho normal
 local textoStarPowerX = 0      -- calculado no onCreatePost
 local textoStarPowerY = 0      -- calculado no onCreatePost
 local textoStarPowerVisivel = false
 
 -- Entrada do texto: chega grande no meio, dá um pulo e vai pro lugar
-local textoGrande = 2.3        -- quantas vezes maior na entrada
+local textoGrande = 1.7        -- quantas vezes maior na entrada
 local textoGrandeY = 330       -- altura do centro da tela onde ele aparece
 local textoTempo = -1          -- tempo da entrada (-1 = já terminou)
 
