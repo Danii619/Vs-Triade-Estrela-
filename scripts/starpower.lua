@@ -79,7 +79,7 @@ local animacoes = {
 -- Texto do Star Power
 local textoEscala = 0.36       -- tamanho do texto (aumenta/diminui aqui)
 local textoCentroX = 640      -- centro horizontal do texto
-local textoCentroY = 176       -- centro vertical do texto
+local textoCentroY = 158       -- centro vertical do texto
 local textoPulso = 1.04        -- força do pulso no beat (1.0 = sem pulso)
 local textoPulsoVelocidade = 12 -- velocidade da volta ao tamanho normal
 local textoStarPowerX = 0      -- calculado no onCreatePost
@@ -161,6 +161,7 @@ function onCreatePost()
     updateHitbox('starPowerText')
 
     -- Posição final calculada pelo centro desejado
+    if downscroll then textoCentroY = 208 end      -- em downscroll a barra fica em cima
     textoStarPowerX = textoCentroX - getProperty('starPowerText.width') / 2
     textoStarPowerY = textoCentroY - getProperty('starPowerText.height') / 2
 
@@ -226,11 +227,6 @@ function onCreatePost()
     if not temLiquido then
         makeLuaSprite('cabecaLiquido', nil, 0, 0)
         loadGraphic('cabecaLiquido', PASTA_CABECA .. 'cabeca_liquido', QUADRO_W, QUADRO_H)
-        for n = 0, NIVEIS do
-            local quadros = {}
-            for o = 1, ONDAS do quadros[o] = n * ONDAS + o - 1 end
-            addAnimation('cabecaLiquido', 'nivel' .. n, quadros, ONDAS_FPS, true)
-        end
     end
 
     makeLuaSprite('cabecaPlaca', PASTA_CABECA .. 'cabeca_placa', 0, 0)
@@ -405,8 +401,8 @@ function activateStarPower()
     setProperty('iconP1.visible', false)
     setProperty('iconAnimadoP1.visible', true)
     local ordemUi = getObjectOrder('uiGroup')
-    if ordemUi >= 0 then
-        setObjectOrder('iconAnimadoP1', ordemUi)      -- atras do placar, pra nao tampar o Score
+    if ordemUi >= 0 and getObjectOrder('iconAnimadoP1') > ordemUi then
+        setObjectOrder('iconAnimadoP1', ordemUi)      -- na frente da barra e atras das notas
     end
     playAnim('iconAnimadoP1', 'idle', true)
 
@@ -721,10 +717,10 @@ function animarCabeca(elapsed)
         setShaderFloat('cabecaLiquido', 'uB', b / 255)
     else
         local nivel = math.floor(nivelMostrado * NIVEIS + 0.5)
-        if nivel ~= nivelAtual then
-            nivelAtual = nivel
-            -- continua a ondinha de onde ela estava
-            playAnim('cabecaLiquido', 'nivel' .. nivel, true, false, math.floor(tempoOnda * ONDAS_FPS) % ONDAS)
+        local quadro = nivel * ONDAS + math.floor(tempoOnda * ONDAS_FPS) % ONDAS
+        if quadro ~= nivelAtual then
+            nivelAtual = quadro
+            setProperty('cabecaLiquido.animation.frameIndex', quadro)
         end
         setProperty('cabecaLiquido.color', corInteira)
     end

@@ -33,14 +33,11 @@ local digito = {0, 0, 0}
 local giroNum = {3, 3, 3}
 local ouro = 0                         -- 0 = cinza, 1 = dourado (Star Power)
 
-local function folha1(tag, img, w, h, total)
+-- folha de quadros sem animacao: o script escolhe o quadro direto em animation.frameIndex.
+-- (o addAnimation desta engine nao funciona com folha de quadros, so com xml)
+local function folha1(tag, img, w, h)
     makeLuaSprite(tag, nil, 0, 0)
     loadGraphic(tag, PASTA .. img, w, h)
-    local q = {}
-    for i = 1, total do q[i] = i - 1 end
-    addAnimation(tag, 'tudo', q, 1, false)
-    playAnim(tag, 'tudo', true)
-    setProperty(tag .. '.animation.curAnim.paused', true)     -- quem escolhe o quadro e o script
     setGraphicSize(tag, w / 1.5, h / 1.5)
     updateHitbox(tag)
     setObjectCamera(tag, 'hud')
@@ -48,15 +45,15 @@ local function folha1(tag, img, w, h, total)
 end
 
 -- cada folha tem uma copia dourada por cima, que aparece no Star Power
-local function folha(tag, img, w, h, total)
-    folha1(tag, img, w, h, total)
-    folha1(tag .. 'Ouro', img .. '_ouro', w, h, total)
+local function folha(tag, img, w, h)
+    folha1(tag, img, w, h)
+    folha1(tag .. 'Ouro', img .. '_ouro', w, h)
     setProperty(tag .. 'Ouro.alpha', 0)
 end
 
 local function mostrar(tag, n)
-    setProperty(tag .. '.animation.curAnim.curFrame', n)
-    setProperty(tag .. 'Ouro.animation.curAnim.curFrame', n)
+    setProperty(tag .. '.animation.frameIndex', n)
+    setProperty(tag .. 'Ouro.animation.frameIndex', n)
 end
 
 local function mostrarLetras(f)
@@ -118,19 +115,19 @@ function onCreatePost()
     addLuaSprite('julgaPlacaOuro', false)
     setProperty('julgaPlacaOuro.alpha', 0)
 
-    folha('julgaLetras', 'letras', LETRAS_W, LETRAS_H, QUADROS * 5)
+    folha('julgaLetras', 'letras', LETRAS_W, LETRAS_H)
     setProperty('julgaLetras.y', painelY + LETRAS_Y)
     setProperty('julgaLetrasOuro.y', painelY + LETRAS_Y)
     mostrarLetras(0)
 
     for i = 1, 3 do
-        folha('julgaNum' .. i, 'numeros', NUM_W, NUM_H, 120)
+        folha('julgaNum' .. i, 'numeros', NUM_W, NUM_H)
         setProperty('julgaNum' .. i .. '.y', painelY + NUM[i][2])
         setProperty('julgaNum' .. i .. 'Ouro.y', painelY + NUM[i][2])
         mostrar('julgaNum' .. i, (i - 1) * 40 + 3)
     end
     for i = 1, #PLACAR do
-        folha('julgaPlacar' .. i, 'placar', PLACAR_W, PLACAR_H, 143)
+        folha('julgaPlacar' .. i, 'placar', PLACAR_W, PLACAR_H)
         setProperty('julgaPlacar' .. i .. '.y', painelY + PLACAR[i][2])
         setProperty('julgaPlacar' .. i .. 'Ouro.y', painelY + PLACAR[i][2])
     end

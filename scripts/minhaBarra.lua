@@ -55,12 +55,26 @@ end
 
 local PARTES = {'barraBG', 'fillEnemy', 'fillPlayer', 'ouroEnemy', 'ouroPlayer', 'ondaEnemy', 'ondaPlayer', 'barraVidro'}
 
+-- o corte da barra roda em Haxe. A funcao e criada uma vez so e depois e chamada a cada quadro
+local CORTE = [[
+    function cortar(tag, x, largura) {
+        var s = game.modchartSprites.get(tag);
+        if (s != null) s.clipRect = new flixel.math.FlxRect(x, 0, largura, 117);
+    }
+]]
+
 local function corte(tag, x, largura)
-    return "s = game.modchartSprites.get('" .. tag .. "'); if (s != null) s.clipRect = new flixel.math.FlxRect("
-        .. x .. ", 0, " .. math.max(0, largura) .. ", " .. barHeight .. ");\n"
+    runHaxeFunction('cortar', {tag, x, math.max(0, largura)})
 end
 
+local ligada = false
+local quadrosLuz = {}                  -- qual desenho do vidro em cada quadro da luz
+
 function onCreatePost()
+    if getPropertyFromClass('backend.ClientPrefs', 'data.hideHud') then return end
+    ligada = true
+    runHaxeCode(CORTE)
+
     -- 1. Pega as coordenadas X e Y exatas da barra original do jogo
     local originalX = getProperty('healthBar.x')
     local originalY = getProperty('healthBar.y')
@@ -117,33 +131,21 @@ function onCreatePost()
     -- Vidro: brilho, fio de dentro e os riscos de luz
     makeLuaSprite('barraVidro', nil, targetX + VIDRO_X, targetY + VIDRO_Y)
     loadGraphic('barraVidro', 'minhaBarraVidro', 560, 92)
-    local quadros = {}
-    for i = 0, 27 do quadros[#quadros + 1] = math.floor(i / 2) end      -- vai
-    for i = 1, 10 do quadros[#quadros + 1] = 13 end                     -- para
-    for i = 26, 1, -1 do quadros[#quadros + 1] = math.floor(i / 2) end  -- volta
-    for i = 1, 26 do quadros[#quadros + 1] = 0 end                      -- para
+    for i = 0, 27 do quadrosLuz[#quadrosLuz + 1] = math.floor(i / 2) end      -- vai
+    for i = 1, 10 do quadrosLuz[#quadrosLuz + 1] = 13 end                     -- para
+    for i = 26, 1, -1 do quadrosLuz[#quadrosLuz + 1] = math.floor(i / 2) end  -- volta
+    for i = 1, 26 do quadrosLuz[#quadrosLuz + 1] = 0 end                      -- para
     local volta = crochet / 1000 * 4
     while volta < 1.9 do volta = volta * 2 end
     luzFps = QUADROS / volta
-    addAnimation('barraVidro', 'luz', quadros, luzFps, true)
-    playAnim('barraVidro', 'luz', true)
     setObjectCamera('barraVidro', 'hud')
     addLuaSprite('barraVidro', true)
 
-    -- Placar logo abaixo da barra, sem encostar nela
-    setProperty('scoreTxt.y', targetY + (downscroll and 110 or 106))
-
-    -- 6. Organiza as camadas da HUD
-    setObjectOrder('barraBG', 10)
-    setObjectOrder('fillEnemy', 11)
-    setObjectOrder('fillPlayer', 12)
-    setObjectOrder('ouroEnemy', 13)
-    setObjectOrder('ouroPlayer', 14)
-    setObjectOrder('ondaEnemy', 15)
-    setObjectOrder('ondaPlayer', 16)
-    setObjectOrder('barraVidro', 17)
-    setObjectOrder('iconP1', 18)
-    setObjectOrder('iconP2', 19)
+    -- 6. Organiza as camadas da HUD: a barra logo atras do grupo que tem os icones,
+    -- e assim as notas sempre passam por cima dela
+    for _, tag in ipairs(PARTES) do
+        setObjectOrder(tag, getObjectOrder('uiGroup'))
+    end
 
     -- 7. Esconde a barra nativa do FNF
     setProperty('healthBar.visible', false)
@@ -151,10 +153,12 @@ function onCreatePost()
 end
 
 function onUpdatePost(elapsed)
+    if not ligada then return end
+
     local luz = math.floor(getSongPosition() / 1000 * luzFps) % QUADROS
     if luz ~= luzAntes then
         luzAntes = luz
-        setProperty('barraVidro.animation.curAnim.curFrame', luz)
+        setProperty('barraVidro.animation.frameIndex', quadrosLuz[luz + 1] or 0)
     end
 
     if pulsoTempo < PULSO_FIM then
@@ -204,11 +208,12 @@ function onUpdatePost(elapsed)
     setProperty('ondaPlayer.visible', brilho > 0)
 
     -- Executa o corte gráfico via Haxe (750x117)
-    local codigo = "var s = null;\n" .. corte('fillEnemy', 0, splitPoint) .. corte('fillPlayer', splitPoint, barWidth - splitPoint)
+    corte('fillEnemy', 0, splitPoint)
+    corte('fillPlayer', splitPoint, barWidth - splitPoint)
     if ouro > 0 then
         local esq = math.max(0, splitPoint - alcance)
-        codigo = codigo .. corte('ouroEnemy', esq, splitPoint - esq)
-            .. corte('ouroPlayer', splitPoint, math.min(barWidth - splitPoint, alcance))
+        corte('ouroEnemy', esq, splitPoint - esq)
+        corte('ouroPlayer', splitPoint, math.min(barWidth - splitPoint, alcance))
     end
     if brilho > 0 then
         setProperty('ondaEnemy.alpha', brilho)
@@ -216,10 +221,9 @@ function onUpdatePost(elapsed)
         local e2 = math.max(0, splitPoint - onda)
         local e1 = math.max(0, e2 - ONDA_LARGURA)
         local d1 = math.min(barWidth, splitPoint + onda)
-        codigo = codigo .. corte('ondaEnemy', e1, e2 - e1)
-            .. corte('ondaPlayer', d1, math.min(ONDA_LARGURA, barWidth - d1))
+        corte('ondaEnemy', e1, e2 - e1)
+        corte('ondaPlayer', d1, math.min(ONDA_LARGURA, barWidth - d1))
     end
-    runHaxeCode(codigo)
 
     -- Posicionamento inteligente dos ícones
     local barX = getProperty('barraBG.x')
