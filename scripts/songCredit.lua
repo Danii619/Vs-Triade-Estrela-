@@ -48,14 +48,14 @@ function onCreate()
     -- -------------------------------------------------------------
     
     -- 1. DISCO DE VINIL
-    makeLuaSprite('nowPlayingVinyl', 'vinil', -500, 535)
+    makeLuaSprite('nowPlayingVinyl', 'vinil', -500, 445)
     setGraphicSize('nowPlayingVinyl', 120, 120)
     updateHitbox('nowPlayingVinyl')
     setObjectCamera('nowPlayingVinyl', 'hud')
     addLuaSprite('nowPlayingVinyl', true)
 
     -- 2. CAIXINHA PRETA DE FUNDO
-    makeLuaSprite('nowPlayingBg', '', -450, 550)
+    makeLuaSprite('nowPlayingBg', '', -450, 460)
     makeGraphic('nowPlayingBg', 350, 90, '000000')
     setObjectCamera('nowPlayingBg', 'hud')
     setProperty('nowPlayingBg.alpha', 0.6)
@@ -63,7 +63,7 @@ function onCreate()
 
     -- 3. TEXTO
     local textoExibido = "Tocando Agora:\n" .. tituloManual .. "\nPor: " .. criadorManual
-    makeLuaText('nowPlayingText', textoExibido, 350, -450, 560)
+    makeLuaText('nowPlayingText', textoExibido, 350, -450, 470)
     setTextSize('nowPlayingText', 18)
     setObjectCamera('nowPlayingText', 'hud')
     setTextAlignment('nowPlayingText', 'center')
