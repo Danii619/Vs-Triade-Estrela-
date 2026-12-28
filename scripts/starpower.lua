@@ -342,12 +342,22 @@ local function chaveDaNota(i)
         .. '|' .. tostring(getPropertyFromGroup('notes', i, 'isSustainNote'))
 end
 
+local function corDoRespingo(i, r, g, b)
+    setPropertyFromGroup('notes', i, 'noteSplashData.r', r)
+    setPropertyFromGroup('notes', i, 'noteSplashData.g', g)
+    setPropertyFromGroup('notes', i, 'noteSplashData.b', b)
+end
+
 local function dourarNotas()
     for i = 0, getProperty('notes.length') - 1 do
         if getPropertyFromGroup('notes', i, 'rgbShader.r') ~= COR_OURO[1] then
             coresNotas[chaveDaNota(i)] = lerCores('notes', i)
             setRGBColor('notes', i, COR_OURO[1], COR_OURO[2], COR_OURO[3])
             setPropertyFromGroup('notes', i, 'rgbShader.enabled', true)
+            -- as lascas do Sick douram junto (-1 = usa a cor da seta)
+            if getPropertyFromGroup('notes', i, 'noteSplashData.r') == -1 then
+                corDoRespingo(i, COR_OURO[1], COR_OURO[2], COR_OURO[3])
+            end
         end
     end
 end
@@ -358,6 +368,9 @@ local function restaurarNotas()
     for i = 0, getProperty('notes.length') - 1 do
         local c = coresNotas[chaveDaNota(i)]
         if c then
+            if getPropertyFromGroup('notes', i, 'noteSplashData.r') == COR_OURO[1] then
+                corDoRespingo(i, -1, -1, -1)
+            end
             setRGBColor('notes', i, c[1], c[2], c[3])
             setPropertyFromGroup('notes', i, 'rgbShader.enabled', c[4])
         end

@@ -79,6 +79,8 @@ function onSpawnNote(id, direcao, tipo, segurada)
     if not ligado or segurada then return end
     setPropertyFromGroup('notes', id, 'animation.curAnim.frameRate', luzFps)
     setPropertyFromGroup('notes', id, 'animation.curAnim.curFrame', quadroDaLuz())
+    -- as lascas do Sick sao desenho chapado: o 0.6 padrao da engine vira opaco (0 continua desligado)
+    setPropertyFromGroup('notes', id, 'noteSplashData.a', math.min(1, getPropertyFromGroup('notes', id, 'noteSplashData.a') / 0.6))
 end
 
 function goodNoteHit(id, direcao, tipo, segurada)

@@ -1,5 +1,12 @@
 -- Variável para controlar se o vinil deve rodar ou não
 local rodarVinil = false
+local temTexto = false
+
+local DENTRO, FORA = 14, -520      -- posicao x da placa na tela e escondida
+local PLACA_Y = 424
+local ESCALA = 0.7
+local DISCO = 133
+local DISCO_X, DISCO_Y = 4, 17     -- onde o disco fica na placa
 
 function onCreate()
     local currentSong = string.lower(songName)
@@ -44,64 +51,59 @@ function onCreate()
     end
 
     -- -------------------------------------------------------------
-    -- PARTE VISUAL (VINIL 120x120)
+    -- PARTE VISUAL: placa desenhada de cada musica (images/tocandoAgora/<pasta da musica>.png)
+    -- com o disco girando por cima. Musica sem placa usa a caixinha com texto.
     -- -------------------------------------------------------------
-    
-    -- 1. DISCO DE VINIL
-    makeLuaSprite('nowPlayingVinyl', 'vinil', -500, 445)
-    setGraphicSize('nowPlayingVinyl', 120, 120)
+    local placa = 'tocandoAgora/' .. songPath
+    if checkFileExists('images/' .. placa .. '.png') then
+        makeLuaSprite('nowPlayingBg', placa, FORA, PLACA_Y)
+        scaleObject('nowPlayingBg', ESCALA, ESCALA)
+    else
+        makeLuaSprite('nowPlayingBg', nil, FORA, PLACA_Y + 38)
+        makeGraphic('nowPlayingBg', 380, 100, '14111F')
+        temTexto = true
+        makeLuaText('nowPlayingText', "Tocando Agora:\n" .. tituloManual .. "\nPor: " .. criadorManual, 260, FORA, PLACA_Y + 58)
+        setTextSize('nowPlayingText', 18)
+        setObjectCamera('nowPlayingText', 'hud')
+        setTextAlignment('nowPlayingText', 'center')
+    end
+    setObjectCamera('nowPlayingBg', 'hud')
+    addLuaSprite('nowPlayingBg', true)
+    if temTexto then addLuaText('nowPlayingText') end
+
+    makeLuaSprite('nowPlayingVinyl', 'vinil', FORA + DISCO_X, PLACA_Y + DISCO_Y)
+    setGraphicSize('nowPlayingVinyl', DISCO, DISCO)
     updateHitbox('nowPlayingVinyl')
     setObjectCamera('nowPlayingVinyl', 'hud')
     addLuaSprite('nowPlayingVinyl', true)
-
-    -- 2. CAIXINHA PRETA DE FUNDO
-    makeLuaSprite('nowPlayingBg', '', -450, 460)
-    makeGraphic('nowPlayingBg', 350, 90, '000000')
-    setObjectCamera('nowPlayingBg', 'hud')
-    setProperty('nowPlayingBg.alpha', 0.6)
-    addLuaSprite('nowPlayingBg', true)
-
-    -- 3. TEXTO
-    local textoExibido = "Tocando Agora:\n" .. tituloManual .. "\nPor: " .. criadorManual
-    makeLuaText('nowPlayingText', textoExibido, 350, -450, 470)
-    setTextSize('nowPlayingText', 18)
-    setObjectCamera('nowPlayingText', 'hud')
-    setTextAlignment('nowPlayingText', 'center')
-    addLuaText('nowPlayingText')
 end
 
 -- FUNÇÃO QUE RODA A CADA FRAME DO JOGO
 function onUpdate(elapsed)
     if rodarVinil then
         -- Gira o vinil continuamente baseando-se no tempo real (velocidade: 150)
-        local anguloAtual = getProperty('nowPlayingVinyl.angle')
-        setProperty('nowPlayingVinyl.angle', anguloAtual + (elapsed * 150))
+        setProperty('nowPlayingVinyl.angle', getProperty('nowPlayingVinyl.angle') + elapsed * 150)
     end
+end
+
+local function deslizar(x, curva)
+    doTweenX('vinylMove', 'nowPlayingVinyl', x + DISCO_X, 0.5, curva)
+    doTweenX('bgMove', 'nowPlayingBg', x, 0.5, curva)
+    if temTexto then doTweenX('textMove', 'nowPlayingText', x + 125, 0.5, curva) end
 end
 
 -- ANIMAR PARA ENTRAR NA TELA
 function onSongStart()
-    doTweenX('vinylIn', 'nowPlayingVinyl', 20, 0.5, 'cubeOut')
-    doTweenX('bgIn', 'nowPlayingBg', 90, 0.5, 'cubeOut')
-    doTweenX('textIn', 'nowPlayingText', 90, 0.5, 'cubeOut')
-
-    -- Ativa o movimento de rotação assim que o painel entra
+    deslizar(DENTRO, 'cubeOut')
     rodarVinil = true
-
     runTimer('hideNowPlaying', 4.0)
 end
 
--- ANIMAR PARA SUMIR DA TELA
+-- ANIMAR PARA SUMIR DA TELA (o disco continua girando enquanto sai)
 function onTimerCompleted(tag, loops, loopsLeft)
-    if tag == 'hideNowPlaying' then
-        -- Desativa a rotação contínua
-        rodarVinil = false
-        
-        -- Faz o vinil voltar suavemente ao ângulo reto (0) enquanto desliza para fora
-        doTweenAngle('vinylResetAngle', 'nowPlayingVinyl', 0, 0.5, 'cubeIn')
-        
-        doTweenX('vinylOut', 'nowPlayingVinyl', -500, 0.5, 'cubeIn')
-        doTweenX('bgOut', 'nowPlayingBg', -450, 0.5, 'cubeIn')
-        doTweenX('textOut', 'nowPlayingText', -450, 0.5, 'cubeIn')
-    end
+    if tag == 'hideNowPlaying' then deslizar(FORA, 'cubeIn') end
+end
+
+function onTweenCompleted(tag)
+    if tag == 'bgMove' and getProperty('nowPlayingBg.x') < 0 then rodarVinil = false end
 end

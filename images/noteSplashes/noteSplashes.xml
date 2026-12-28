@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="noteSplashes.png">
+<SubTexture name="lascas 10000" x="0" y="0" width="300" height="300"/>
+<SubTexture name="lascas 10001" x="300" y="0" width="300" height="300"/>
+<SubTexture name="lascas 10002" x="600" y="0" width="300" height="300"/>
+<SubTexture name="lascas 10003" x="900" y="0" width="300" height="300"/>
+<SubTexture name="lascas 10004" x="0" y="300" width="300" height="300"/>
+<SubTexture name="lascas 10005" x="300" y="300" width="300" height="300"/>
+<SubTexture name="lascas 10006" x="600" y="300" width="300" height="300"/>
+<SubTexture name="lascas 10007" x="900" y="300" width="300" height="300"/>
+<SubTexture name="lascas 20000" x="0" y="600" width="300" height="300"/>
+<SubTexture name="lascas 20001" x="300" y="600" width="300" height="300"/>
+<SubTexture name="lascas 20002" x="600" y="600" width="300" height="300"/>
+<SubTexture name="lascas 20003" x="900" y="600" width="300" height="300"/>
+<SubTexture name="lascas 20004" x="0" y="900" width="300" height="300"/>
+<SubTexture name="lascas 20005" x="300" y="900" width="300" height="300"/>
+<SubTexture name="lascas 20006" x="600" y="900" width="300" height="300"/>
+<SubTexture name="lascas 20007" x="900" y="900" width="300" height="300"/>
+</TextureAtlas>

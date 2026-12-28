@@ -67,6 +67,8 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 - Barra: `scripts/minhaBarra.lua`. Pulso bem leve e raro. No Star Power cada lado doura puxando pra cor do icone dele (`minhaBarraOuro_danii/kin/bf/joao`; a Jade usa a do bf).
 - Maquina de poker: `scripts/julgamento.lua` + `images/julgamento`. Letras girando, combo, SCORE, MISS e porcentagem. So cinza e branco; dourada no Star Power. Os popups e o texto de score da engine ficam desligados.
 - Star Power: luz do sol desenhada so no fundo (`starpower/luz_faixas`), lasquinhas, texto `STARPOWERtext.png` (roxo do Danii, a estrela do olho no lugar do O). O shader de raios realistas saiu.
+- Respingo do Sick: lascas angulares em `images/noteSplashes/noteSplashes` (troca o padrao da engine). Pega a cor da seta e doura no Star Power.
+- Tocando Agora: `scripts/songCredit.lua` usa `images/tocandoAgora/<pasta da musica>.png` com o disco girando. Musica nova sem placa cai na caixinha com texto.
 - Camera: `scripts/camera.lua` limita a vista pra nao aparecer borda.
 - Last Drink (94 BPM, Re menor) no lugar da Saideira. A GF dela e `partners-jade`: a Jade recortada do `partners`, porque o Joao e o oponente.
 
