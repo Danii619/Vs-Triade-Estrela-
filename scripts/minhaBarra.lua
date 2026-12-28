@@ -16,12 +16,12 @@ local OURO_ESPERA = 0.16               -- deixa o flash preto passar primeiro
 local espera = 0
 local OURO_TEMPO = 0.55                -- o dourado sai dos icones e corre ate as pontas
 
--- pulso: a mesma molinha das setas (scripts/notas.lua)
-local PULSO_BATIDAS = 4
-local PULSO_MIN, PULSO_MAX, PULSO_STAR = 0.07, 0.12, 0.14
+-- pulso: a mesma molinha das setas (scripts/notas.lua), so que bem leve e so as vezes
+local PULSO_BATIDAS = 16               -- normal: uma vez a cada 16 batidas
+local PULSO_BATIDAS_STAR = 8           -- Star Power: uma vez a cada 8
+local PULSO_FORCA, PULSO_STAR = 0.025, 0.04
 local PULSO_FIM = 1.0
 local pulsoTempo, pulsoForca = 9, 0
-local acertos = 0
 
 -- onda de luz que corre dos icones pras pontas a cada pulso do Star Power
 local ONDA_LARGURA = 46
@@ -34,25 +34,12 @@ local function ouroDe(personagem)
     return OURO_DO_ICONE[icone] or 'danii'
 end
 
-function goodNoteHit(id, direcao, tipo, segurada)
-    if not segurada then acertos = acertos + 1 end
-end
-
-function opponentNoteHit(id, direcao, tipo, segurada)
-    if not segurada then acertos = acertos + 1 end
-end
-
 function onBeatHit()
-    if getVar('starPowerLigado') == 1 then
-        if curBeat % (crochet >= 380 and 1 or 2) ~= 0 then return end
-        pulsoForca = PULSO_STAR
-        pulsoTempo = 0
-        if ouro >= 1 then ondaTempo = 0 end
-    elseif curBeat % PULSO_BATIDAS == 0 then
-        pulsoForca = PULSO_MIN + (PULSO_MAX - PULSO_MIN) * math.min(1, acertos / 14)
-        pulsoTempo = 0
-        acertos = 0
-    end
+    local star = getVar('starPowerLigado') == 1
+    if curBeat % (star and PULSO_BATIDAS_STAR or PULSO_BATIDAS) ~= 0 then return end
+    pulsoForca = star and PULSO_STAR or PULSO_FORCA
+    pulsoTempo = 0
+    if star and ouro >= 1 then ondaTempo = 0 end
 end
 
 -- cresce, passa do ponto e balanca ate parar
@@ -211,7 +198,7 @@ function onUpdatePost(elapsed)
         onda, brilho = alcance, 0.9
     elseif ouro >= 1 and ondaTempo < ONDA_TEMPO then
         local k = ondaTempo / ONDA_TEMPO
-        onda, brilho = barWidth * 0.75 * k, 0.6 * (1 - k)
+        onda, brilho = barWidth * 0.75 * k, 0.35 * (1 - k)
     end
     setProperty('ondaEnemy.visible', brilho > 0)
     setProperty('ondaPlayer.visible', brilho > 0)
