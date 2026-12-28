@@ -39,6 +39,13 @@ function onCreate()
 end
 
 function onCreatePost()
+    -- Semana Late Night: Kin dos dois lados, do mesmo tamanho e com os pés na mesma linha
+    if string.find(string.lower(boyfriendName or ''), 'kin', 1, true) then
+        daniiScale = opponentScale
+        daniiX, daniiY = -175, -138
+        opponentX, opponentY = -575, -138
+    end
+
     -- Danii
     setProperty('boyfriend.scale.x', daniiScale)
     setProperty('boyfriend.scale.y', daniiScale)

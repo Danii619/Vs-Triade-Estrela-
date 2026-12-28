@@ -1,8 +1,8 @@
 {
- "songRating": 6,
- "freeplayPrevStart": 39.3,
- "freeplayPrevEnd": 57.3,
- "freeplaySongLength": 110.2,
- "freeplayWeekName": "Fest Day",
- "allowNewTag": true
+	"songRating": 6,
+	"freeplayPrevStart": 39.3,
+	"freeplayPrevEnd": 57.3,
+	"freeplaySongLength": 110.2,
+	"freeplayWeekName": "Fest Day",
+	"allowNewTag": true
 }

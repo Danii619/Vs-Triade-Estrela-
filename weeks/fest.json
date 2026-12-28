@@ -10,12 +10,12 @@
 			]
 		],
 		[
-			"GoHigh",
-			"car-jade",
+			"Two Left Feet",
+			"NewKin",
 			[
-				135,
-				206,
-				250
+				146,
+				113,
+				253
 			]
 		],
 		[
@@ -28,7 +28,16 @@
 			]
 		],
 		[
-			"2Hot-Danii",
+			"Last Drink",
+			"JoaoProvisorio",
+			[
+				107,
+				142,
+				35
+			]
+		],
+		[
+			"Little Flag",
 			"NewKin",
 			[
 				146,
@@ -37,16 +46,7 @@
 			]
 		],
 		[
-			"DaniiBattle",
-			"NewKin",
-			[
-				146,
-				113,
-				253
-			]
-		],
-		[
-			"StarMess",
+			"One More Thing",
 			"NewKin",
 			[
 				146,
@@ -58,7 +58,6 @@
 	"hiddenUntilUnlocked": false,
 	"hideFreeplay": false,
 	"weekBackground": "fest",
-	"difficulties": "Easy, Normal, Hard",
 	"weekCharacters": [
 		"",
 		"danii_fest",
@@ -68,5 +67,6 @@
 	"weekName": "Fest Day",
 	"hideStoryMode": false,
 	"weekBefore": "tutorial",
-	"startUnlocked": true
+	"startUnlocked": true,
+	"difficulties": "Easy, Normal, Hard"
 }

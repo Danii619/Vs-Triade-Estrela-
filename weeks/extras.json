@@ -1,81 +1,54 @@
 {
- "songs": [
-  [
-   "two-left-feet",
-   "NewKin",
-   [
-    146,
-    113,
-    253
-   ]
-  ],
-  [
-   "last-drink",
-   "JoaoProvisorio",
-   [
-    107,
-    142,
-    35
-   ]
-  ],
-  [
-   "one-more-thing",
-   "NewKin",
-   [
-    146,
-    113,
-    253
-   ]
-  ],
-  [
-   "little-flag",
-   "NewKin",
-   [
-    146,
-    113,
-    253
-   ]
-  ],
-  [
-   "relogio-parado",
-   "NewKin",
-   [
-    80,
-    90,
-    140
-   ]
-  ],
-  [
-   "cafe-das-tres",
-   "NewKin",
-   [
-    150,
-    110,
-    80
-   ]
-  ],
-  [
-   "quase-manha",
-   "NewKin",
-   [
-    240,
-    170,
-    120
-   ]
-  ]
- ],
- "difficulties": "Easy, Normal, Hard",
- "weekCharacters": [
-  "",
-  "",
-  ""
- ],
- "weekBackground": "oi",
- "storyName": "freeplay",
- "weekName": "Extras",
- "weekBefore": "tutorial",
- "startUnlocked": true,
- "hiddenUntilUnlocked": false,
- "hideStoryMode": true,
- "hideFreeplay": false
+	"songs": [
+		[
+			"StarMess",
+			"NewKin",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"GoHigh",
+			"car-jade",
+			[
+				135,
+				206,
+				250
+			]
+		],
+		[
+			"2Hot-Danii",
+			"NewKin",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"DaniiBattle",
+			"NewKin",
+			[
+				146,
+				113,
+				253
+			]
+		]
+	],
+	"hiddenUntilUnlocked": false,
+	"hideFreeplay": false,
+	"weekBackground": "oi",
+	"weekCharacters": [
+		"",
+		"",
+		""
+	],
+	"storyName": "freeplay",
+	"weekName": "Extras",
+	"hideStoryMode": true,
+	"weekBefore": "tutorial",
+	"startUnlocked": true,
+	"difficulties": "Easy, Normal, Hard"
 }

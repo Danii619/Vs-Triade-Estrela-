@@ -1,0 +1,45 @@
+{
+	"songs": [
+		[
+			"Stopped Clock",
+			"NewKin",
+			[
+				80,
+				90,
+				140
+			]
+		],
+		[
+			"3 AM Coffee",
+			"NewKin",
+			[
+				150,
+				110,
+				80
+			]
+		],
+		[
+			"Almost Morning",
+			"NewKin",
+			[
+				240,
+				170,
+				120
+			]
+		]
+	],
+	"hiddenUntilUnlocked": true,
+	"hideFreeplay": false,
+	"weekBackground": "night",
+	"weekCharacters": [
+		"",
+		"",
+		""
+	],
+	"storyName": "kin alone",
+	"weekName": "Late Night",
+	"hideStoryMode": false,
+	"weekBefore": "fest",
+	"startUnlocked": false,
+	"difficulties": "Easy, Normal, Hard"
+}

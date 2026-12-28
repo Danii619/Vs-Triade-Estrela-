@@ -58,11 +58,10 @@ local SEQUENCIAS = {
         inicio = {'casa'},
         fim = {'saida'},
     },
-    ['gohigh'] = {                      -- no carro
-        inicio = {'carro1', 'carro2'},
-        fim = {'estrada', 'chegada'},
+    ['two-left-feet'] = {               -- no carro, ate chegar na festa
+        inicio = {'carro1', 'carro2', 'estrada', 'chegada'},
     },
-    ['starmess'] = {                    -- fim da festa
+    ['one-more-thing'] = {              -- fim da festa
         fim = {'final'},
     },
 }

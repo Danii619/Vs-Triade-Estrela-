@@ -93,3 +93,10 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 - Tutorial, camera: comeca aberta (0.86), fecha em 1.05 e anda ate quem canta (`onMoveCamera`). No Star Power recua so 0.15 pra nao mostrar a borda do fundo.
 - `data/tutorialdanii/contagem.lua`: pulinhos e escurecida no "1, 2, 3, Vai!" (72,0s a 74,4s).
 - Icone da Jade 18% menor. Falta testar tudo isso no jogo.
+
+## Semanas (decisao do Danii, 28/12/2026) - vale por cima do que ta escrito antes
+- Fest Day: TutorialDanii, Two Left Feet, Rain Check, Last Drink, Little Flag, One More Thing.
+- Late Night (`weeks/latenight.json`): Stopped Clock (era Relogio Parado), 3 AM Coffee (era Cafe das Tres), Almost Morning (era Quase Manha). So aparece depois de zerar a Fest Day no modo historia (sem botplay nem practice). Nome da semana ainda provisorio.
+- Extras (so freeplay): StarMess, GoHigh, 2Hot-Danii, DaniiBattle.
+- `weeks/weekList.txt` da a ordem. Dialogos: carro1, carro2, estrada e chegada agora abrem a Two Left Feet; o final fecha a One More Thing.
+- `stages/Danii House.lua`: com o Kin de jogador, os dois Kins ficam do mesmo tamanho e dentro da tela.

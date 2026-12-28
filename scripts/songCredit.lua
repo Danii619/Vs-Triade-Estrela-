@@ -37,7 +37,7 @@ function onCreate()
         criadorManual = 'Creator Danii'
 
     elseif currentSong == 'two left feet' or currentSong == 'last drink' or currentSong == 'rain check' or currentSong == 'little flag' or currentSong == 'bopeebo danii mix' or currentSong == 'one more thing'
-        or currentSong == 'relogio parado' or currentSong == 'cafe das tres' or currentSong == 'quase manha' then
+        or currentSong == 'stopped clock' or currentSong == '3 am coffee' or currentSong == 'almost morning' then
         criadorManual = 'Creator Danii'
         tituloManual = songName
 
