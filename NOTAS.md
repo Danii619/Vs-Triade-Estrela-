@@ -13,7 +13,7 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 
 ## Pendente
 - Tela de título: o Danii vai mandar o rabisco. Aproveitar pra mover images/intro/introText.txt para data/introText.txt.
-- Modernão Sabadão (pausado): bar na feira, rap meio modão, João começa e Danii responde, batida de mesa, ~93 BPM. Falta o Danii renderizar as vozes; chart só depois de aprovar.
+- Modernão Sabadão virou Saideira e depois Last Drink (ver embaixo).
 - Voz do João em .dwp (v3) sem confirmação.
 - Sprites novos das caixas de diálogo.
 
@@ -41,7 +41,7 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 - Faltam os arquivos de diálogo: apresentacao2/3/4, kin, danii-happy-dialogue, agradecimento-dialogue.
 
 ## Músicas novas (26/12/2026, só freeplay em weeks/extras.json, Easy/Normal/Hard)
-- Saideira (Danii x João, 98 BPM, pop rock sertanejo com banda gravada), One More Thing (Danii x Kin, refeita do zero, 94 BPM, C maior), Little Flag (Danii x Kin, antes se chamava Bricks).
+- One More Thing (Danii x Kin, refeita do zero, 94 BPM, C maior), Little Flag (Danii x Kin, antes se chamava Bricks).
 - Relogio Parado, Cafe das Tres e Quase Manha: Kin x voz de dentro. Game over delas é o `KinDorme` (usa a folha do NewKin), sem os gritos.
 - `data/<musica>/clima.lua`: luz, escurecimento e zoom por parte. Também na Two Left Feet.
 - `JoaoProvisorio`: João recortado do `partners`, com bocas novas e balcão. Trocar quando o Danii desenhar.
@@ -61,3 +61,20 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 
 ## Decisao do Danii (27/12/2026)
 - A semana vai ser refeita: so 4 musicas, o tutorial e 3 na festa. Falta ele dizer quais 3. Por enquanto a fest.json segue com as 6.
+
+## Visual novo do jogo (27/12/2026, falta testar no jogo de verdade)
+- Notas: `images/noteSkins/NOTE_assets` + `scripts/notas.lua` (cores por seta, luz andando no vidro, pulso de gelatina). So age com a skin "Default".
+- Barra: `scripts/minhaBarra.lua`. Pulso bem leve e raro. No Star Power cada lado doura puxando pra cor do icone dele (`minhaBarraOuro_danii/kin/bf/joao`; a Jade usa a do bf).
+- Maquina de poker: `scripts/julgamento.lua` + `images/julgamento`. Letras girando, combo, SCORE, MISS e porcentagem. So cinza e branco; dourada no Star Power. Os popups e o texto de score da engine ficam desligados.
+- Star Power: luz do sol desenhada so no fundo (`starpower/luz_faixas`), lasquinhas, texto `STARPOWERtext.png` (roxo do Danii, a estrela do olho no lugar do O). O shader de raios realistas saiu.
+- Camera: `scripts/camera.lua` limita a vista pra nao aparecer borda.
+- Last Drink (94 BPM, Re menor) no lugar da Saideira. A GF dela e `partners-jade`: a Jade recortada do `partners`, porque o Joao e o oponente.
+
+## Cuidados com a engine (P-Slice 3.4.2)
+- `addAnimation` NAO funciona em folha de quadros aberta com `loadGraphic(tag, img, w, h)`: ela chama `addByIndices` sem prefixo, a animacao nao e criada e pode dar erro. Usar `setProperty(tag .. '.animation.frameIndex', n)`.
+- `runHaxeCode` le o codigo de novo toda vez. Pra algo que roda todo quadro, criar a funcao uma vez e chamar com `runHaxeFunction`.
+- Pra por algo atras das notas e dos icones: `setObjectOrder(tag, getObjectOrder('uiGroup'))`.
+
+## Falta o Danii decidir
+- GF da Two Left Feet: o chart usa a GF normal; as outras da festa usam `partners`.
+- Quais 3 musicas da festa ficam na semana.
