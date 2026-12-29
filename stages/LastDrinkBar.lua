@@ -12,7 +12,7 @@ local NUVENS = {
 
 -- nome, folha, x, y, tamanho, animacao
 local LUGARES = {
-    {'kinMesa', 'characters/NewKin', 228, 246, 0.56, 'idle'},
+    {'kinMesa', 'characters/NewKin', 206, 246, 0.56, 'idle'},
     {'jadeMesa', 'characters/car-jade', 1118, 337, 0.55, 'idle'}
 }
 
@@ -80,9 +80,9 @@ function onUpdatePost(elapsed)
     if getProperty('camGame.zoom') < ZOOM_MIN then setProperty('camGame.zoom', ZOOM_MIN) end
 end
 
--- camera quase parada, so pende pro lado de quem canta
+-- na vez do Joao ela abre pro lado do Kin; na do Danii fica no meio
 function onMoveCamera(quem)
-    setProperty('camFollow.x', quem == 'boyfriend' and 928 or 908)
+    setProperty('camFollow.x', quem == 'boyfriend' and 922 or 832)
     setProperty('camFollow.y', 548)
 end
 
