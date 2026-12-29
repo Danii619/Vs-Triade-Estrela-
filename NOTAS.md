@@ -100,3 +100,9 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 - Extras (so freeplay): StarMess, GoHigh, 2Hot-Danii, DaniiBattle.
 - `weeks/weekList.txt` da a ordem. Dialogos: carro1, carro2, estrada e chegada agora abrem a Two Left Feet; o final fecha a One More Thing.
 - `stages/Danii House.lua`: com o Kin de jogador, os dois Kins ficam do mesmo tamanho e dentro da tela.
+
+## Late Night punk e Overthinking (28/12/2026, falta testar no jogo)
+- As 3 musicas do Kin foram refeitas em punk: Stopped Clock 108 BPM, 3 AM Coffee 160, Almost Morning 176. Charts novos nas 3 dificuldades.
+- Historia: na June Party o Kin canta com a voz do Garcello, que ele copiou. Em casa canta com a dele (voz do dublador, tirada dos videos); a voz de dentro segue com a do Garcello e some no fim da Almost Morning.
+- PENDENTE: confirmar com o dublador que ele topa virar chromatic, antes de publicar.
+- `scripts/barulho.lua`: o "Star Power" do Kin. A barra enche com a voz de dentro e com erros, esvazia com acertos. Na parte pesada comeca o Overthinking (notas falsas que nao se aperta); quem aguenta ganha o silencio. Ajustes por musica na tabela MUSICAS.

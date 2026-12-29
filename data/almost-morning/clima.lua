@@ -1,6 +1,6 @@
 -- Clima da musica: escurece nas partes calmas, acende e pulsa nas fortes
-local PARTES = {{0, 'calmo'}, {48, 'forte'}, {80, 'solo'}, {92, 'sobe'}, {96, 'calmo'}, {128, 'forte'}, {160, 'calmo'}}
-local FIM = 176                -- batida onde a musica acaba
+local PARTES = {{0, 'calmo'}, {16, 'forte'}, {112, 'solo'}, {136, 'sobe'}, {144, 'forte'}, {176, 'dia'}}
+local FIM = 240                -- batida onde a musica acaba
 local ESCURO = 0.64           -- o quanto o cenario escurece na parte calma
 local ESCURO_FORTE = 0.38
 local CORES = {'FF9E7A', 'FFD98A'}  -- luzes que trocam a cada batida
