@@ -122,6 +122,9 @@ function onCreatePost()
         zoomRecuo = 0.12
     elseif curStage == 'Danii House' then
         zoomRecuo = 0.15
+    elseif curStage == 'LastDrinkBar' then
+        zoomRecuo = 0.08               -- os quatro ja estao grandes: afasta pouco
+        textoGrandeY = 170             -- e o texto entra por cima das cabecas
     end
 
     -- Sobreposição laranja

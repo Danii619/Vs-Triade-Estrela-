@@ -71,8 +71,8 @@
 	"no_antialiasing": false,
 	"image": "characters/DaniiBar",
 	"position": [
-		-313,
-		78
+		-215,
+		107
 	],
 	"healthicon": "danii",
 	"flip_x": true,
@@ -82,10 +82,10 @@
 		163
 	],
 	"camera_position": [
-		-130,
-		124
+		0,
+		0
 	],
 	"sing_duration": 4,
-	"scale": 0.64,
+	"scale": 0.9,
 	"_editor_isPlayer": true
 }

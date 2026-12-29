@@ -10,14 +10,14 @@ local NUVENS = {
     {'nuvem3', 1210, 65, .35, 18},
 }
 
+-- nome, folha, x, y, tamanho, animacao
+local LUGARES = {
+    {'kinMesa', 'characters/NewKin', 228, 246, 0.56, 'idle'},
+    {'jadeMesa', 'characters/car-jade', 1118, 337, 0.55, 'idle'}
+}
+
 local function poe(tag, x, y)
     makeLuaSprite(tag, P .. tag, x, y)
-    addLuaSprite(tag, false)
-end
-
-local function sombra(tag, x, y, tam)
-    makeLuaSprite(tag, P .. 'sombra', x, y)
-    scaleObject(tag, tam, tam)
     addLuaSprite(tag, false)
 end
 
@@ -28,24 +28,30 @@ function onCreate()
     poe('balao', 0, 0)
     setProperty('balao.origin.x', 178)      -- balanca presa na ponta do barbante
     setProperty('balao.origin.y', 770)
-    sombra('sombraMesa', 300, 822, 1)
-    setGraphicSize('sombraMesa', 1070, 56)
-    updateHitbox('sombraMesa')
-    -- bancada na frente dos dois
-    makeLuaSprite('bancada', P .. 'bancada', 352, 662)
-    setGraphicSize('bancada', 960, 188)
-    updateHitbox('bancada')
-    addLuaSprite('bancada', true)
+    -- Kin e Jade provisorios, so pra guardar o lugar deles na mesa
+    for _, q in ipairs(LUGARES) do
+        makeAnimatedLuaSprite(q[1], q[2], q[3], q[4])
+        addAnimationByPrefix(q[1], 'idle', q[6], 12, false)
+        scaleObject(q[1], q[5], q[5])
+        setProperty(q[1] .. '.color', getColorFromHex(LUZ))
+        addLuaSprite(q[1], false)
+    end
 end
 
 function onCreatePost()
     for _, c in ipairs({'boyfriend', 'dad'}) do
         if c == 'dad' or boyfriendName ~= 'DaniiBar' then      -- o Danii do bar ja vem no tamanho certo
-            setProperty(c .. '.scale.x', 0.4)
-            setProperty(c .. '.scale.y', 0.4)
+            setProperty(c .. '.scale.x', 0.54)
+            setProperty(c .. '.scale.y', 0.54)
         end
         setProperty(c .. '.color', getColorFromHex(LUZ))
     end
+    -- a mesa ocupa a tela de ponta a ponta: na frente de todo mundo, mas o copo do Danii apoia nela
+    makeLuaSprite('mesa', P .. 'mesa', 0, 742)
+    setGraphicSize('mesa', 1920, 346)
+    updateHitbox('mesa')
+    addLuaSprite('mesa', false)
+    setObjectOrder('mesa', getObjectOrder('boyfriendGroup'))
     if boyfriendName == 'DaniiBar' then setProperty('boyfriend.danceEveryNumBeats', 1) end   -- bate o copo em toda batida
     setProperty('gfGroup.visible', false)
     -- a camera nao passa da borda do desenho
@@ -66,7 +72,19 @@ function onUpdate(elapsed)
 end
 
 -- o Star Power afasta a camera; aqui ela para antes de aparecer a beirada
-local ZOOM_MIN = .68
+local ZOOM_MIN = .74
 function onUpdatePost(elapsed)
     if getProperty('camGame.zoom') < ZOOM_MIN then setProperty('camGame.zoom', ZOOM_MIN) end
+end
+
+-- camera quase parada, so pende pro lado de quem canta
+function onMoveCamera(quem)
+    setProperty('camFollow.x', quem == 'boyfriend' and 1000 or 920)
+    setProperty('camFollow.y', 560)
+end
+
+function onBeatHit()
+    if curBeat % 2 == 0 then
+        for _, q in ipairs(LUGARES) do playAnim(q[1], 'idle', true) end
+    end
 end
