@@ -106,3 +106,10 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 - Historia: na June Party o Kin canta com a voz do Garcello, que ele copiou. Em casa canta com a dele (voz do dublador, tirada dos videos); a voz de dentro segue com a do Garcello e some no fim da Almost Morning.
 - PENDENTE: confirmar com o dublador que ele topa virar chromatic, antes de publicar.
 - `scripts/barulho.lua`: o "Star Power" do Kin. A barra enche com a voz de dentro e com erros, esvazia com acertos. Na parte pesada comeca o Overthinking (notas falsas que nao se aperta); quem aguenta ganha o silencio. Ajustes por musica na tabela MUSICAS.
+
+## Layout do Kin (Late Night)
+
+- **Barra** (`scripts/minhaBarra.lua`): com o Kin de jogador aparece um ícone só, no meio do encontro. O lado esquerdo é o barulho (`images/barulho/barra.png`, 3 desenhos de 750x117). A cor do lado direito vem do `healthbar_colors` do personagem.
+- **Relógio** (`scripts/relogio.lua`): fica no lugar da barra de tempo. Stopped Clock 1:00 a 2:59, 3 AM Coffee 3:00 a 4:29, Almost Morning 4:30 a 6:00. Pira no Overthinking.
+- **Overthinking em zine** (`scripts/barulho.lua`): casa em xerox (`xerox1/2.png`, mesmo tamanho e lugar do fundo da casa), borda de papel rasgado, letras recortadas, tiras datilografadas e nota falsa de papel com X.
+- Ícone: `images/icons/icon-kin.png`, 300x150, dois quadros de 150x150 (normal e perdendo).
