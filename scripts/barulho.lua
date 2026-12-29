@@ -3,7 +3,7 @@
 -- So carrega quando o jogador e o Kin (semana Late Night).
 -- A barra enche com a voz de dentro e com os erros, e esvazia com os acertos.
 -- Lotou: Overthinking. Aguentou: silencio.
--- O visual e de zine punk: a casa vira xerox, papel rasgado, letra recortada e caneta falhando.
+-- O visual e so tinta e rabisco: a casa em preto e roxo, e riscos fechando a tela.
 -- =========================================
 
 -- ajuste de cada musica. voz = quanto sobe por nota da voz, acerto = quanto desce por nota tua
@@ -47,8 +47,6 @@ local alphaSetas = nil          -- transparencia original das setas da voz
 local SING = {'singLEFT', 'singDOWN', 'singUP', 'singRIGHT'}
 local MAX_FALSAS = 6
 local over = 0                  -- 0 a 1: o quanto o mundo ta roxo
-local NPENSA = 6               -- frases que sobem atras deles
-local pensa = {}
 local batida = 0
 local REDE = 2.0                -- tamanho do rabisco
 
@@ -87,26 +85,18 @@ function onCreatePost()
     setProperty('barulhoCalma.alpha', 0)
     addLuaSprite('barulhoCalma', true)
 
-    -- atras dos personagens: a casa xerocada (duas copias que se alternam), os rabiscos e os pensamentos
+    -- atras dos personagens: a casa em tinta (duas copias que se alternam) e os rabiscos
     for i = 1, 2 do
-        makeLuaSprite('barulhoXerox' .. i, PASTA .. 'xerox' .. i, getProperty('daniiHouseBG.x'), getProperty('daniiHouseBG.y'))
+        makeLuaSprite('barulhoCasa' .. i, PASTA .. 'casa' .. i, getProperty('daniiHouseBG.x'), getProperty('daniiHouseBG.y'))
     end
     makeLuaSprite('barulhoRede', nil, 0, 0)
     loadGraphic('barulhoRede', PASTA .. 'redemoinho', 760, 620)
     scaleObject('barulhoRede', REDE, REDE)
     setProperty('barulhoRede.x', 640 - 760 * REDE / 2)
     setProperty('barulhoRede.y', 350 - 620 * REDE / 2)
-    local fundo = {'barulhoXerox1', 'barulhoXerox2', 'barulhoRede'}
-    for i = 1, NPENSA do
-        local tag = 'barulhoPensa' .. i
-        makeLuaSprite(tag, nil, 0, 0)
-        loadGraphic(tag, PASTA .. 'pensamentos', 340, 90)
-        setProperty(tag .. '.animation.frameIndex', i - 1)
-        pensa[i] = {x = ({60, 720, 380, 960, 200, 560})[i], y = 760 - i * 125, v = 46 + (i * 17) % 40}
-        fundo[#fundo + 1] = tag
-    end
+    local fundo = {'barulhoCasa1', 'barulhoCasa2', 'barulhoRede'}
     for _, tag in ipairs(fundo) do
-        if not string.find(tag, 'Xerox', 1, true) then setScrollFactor(tag, 0, 0) end
+        if not string.find(tag, 'Casa', 1, true) then setScrollFactor(tag, 0, 0) end
         setProperty(tag .. '.alpha', 0)
         addLuaSprite(tag, false)
         setObjectOrder(tag, getObjectOrder('dadGroup'))
@@ -179,9 +169,8 @@ local function comecaOver()
     clarao(0.8)
     setProperty('camGame.zoom', getProperty('camGame.zoom') + 0.09)
     setProperty('dad.color', getColorFromHex('A77BFF'))
-    -- garante que a xerox fica logo atras dos personagens
-    for _, tag in ipairs({'barulhoXerox1', 'barulhoXerox2', 'barulhoRede'}) do setObjectOrder(tag, getObjectOrder('dadGroup')) end
-    for i = 1, NPENSA do setObjectOrder('barulhoPensa' .. i, getObjectOrder('dadGroup')) end
+    -- garante que a casa fica logo atras dos personagens
+    for _, tag in ipairs({'barulhoCasa1', 'barulhoCasa2', 'barulhoRede'}) do setObjectOrder(tag, getObjectOrder('dadGroup')) end
     estado, tempoEstado, errosOver, textoT, tremida = 'over', 0, 0, 0, 1
     setVar('kinOver', 1)               -- o relogio pira junto (scripts/relogio.lua)
     local agora = getSongPosition() / 1000
@@ -337,31 +326,17 @@ function onUpdatePost(elapsed)
     end
     setProperty('barulho_rabisco.animation.frameIndex', math.floor(u * NIVEIS + 0.5) * 3 + quadro % 3)
 
-    -- xerox: entra rapido, e quando ele aguenta o rabisco abre e some
+    -- casa em tinta: entra rapido, e quando ele aguenta o rabisco abre e some
     over = chega(over, estado == 'over' and 1 or 0, estado == 'over' and 9 or 2.6, elapsed)
     batida = batida * math.exp(-elapsed * 6)
     local some = estado == 'over' and 0 or 1 - over
     local copia = math.floor(tempo * 6) % 2
-    setProperty('barulhoXerox1.alpha', over)
-    setProperty('barulhoXerox2.alpha', copia == 1 and over or 0)
+    setProperty('barulhoCasa1.alpha', over)
+    setProperty('barulhoCasa2.alpha', copia == 1 and over or 0)
     setProperty('barulhoRede.alpha', over * 0.9)
     setProperty('barulhoRede.animation.frameIndex', math.floor(tempo * 7) % 4)
     setProperty('barulhoRede.scale.x', REDE * (1 + batida * 0.05 + some * 0.5))
     setProperty('barulhoRede.scale.y', REDE * (1 + batida * 0.05 + some * 0.5))
-    local passo = math.floor(tempo * 7)
-    for i, q in ipairs(pensa) do
-        q.y = q.y - q.v * elapsed
-        if q.y < -100 then
-            q.y = 740
-            q.x = (q.x + 430) % 1000
-        end
-        local tag = 'barulhoPensa' .. i
-        -- anda aos pulinhos, que nem papel filmado quadro a quadro
-        setProperty(tag .. '.x', q.x + math.sin(passo * 1.7 + i) * 5)
-        setProperty(tag .. '.y', math.floor(q.y / 7) * 7)
-        setProperty(tag .. '.angle', math.sin(passo * 0.9 + i * 2) * 5)
-        setProperty(tag .. '.alpha', over * 0.95 * limita(math.min(q.y + 60, 700 - q.y) / 160, 0, 1))
-    end
 
     -- borda, setas tremendo e a voz ficando mais nitida
     setProperty('barulhoBorda.animation.frameIndex', math.floor(tempo * 8) % 3)
@@ -393,7 +368,7 @@ function onUpdatePost(elapsed)
 
     if estado == 'over' then moveFalsas(agora, quadro) end
 
-    -- texto: as letras batem uma atras da outra, treme um pouco, descola e cai
+    -- texto: as letras batem uma atras da outra, treme um pouco e cai
     if textoT >= 0 then
         textoT = textoT + elapsed
         local k = limita((textoT - 1.4) / 0.5, 0, 1)

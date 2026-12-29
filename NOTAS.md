@@ -111,5 +111,5 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 
 - **Barra** (`scripts/minhaBarra.lua`): com o Kin de jogador aparece um ícone só, no meio do encontro. O lado esquerdo é o barulho (`images/barulho/barra.png`, 3 desenhos de 750x117). A cor do lado direito vem do `healthbar_colors` do personagem.
 - **Relógio** (`scripts/relogio.lua`): fica no lugar da barra de tempo. Stopped Clock 1:00 a 2:59, 3 AM Coffee 3:00 a 4:29, Almost Morning 4:30 a 6:00. Pira no Overthinking.
-- **Overthinking em zine** (`scripts/barulho.lua`): casa em xerox (`xerox1/2.png`, mesmo tamanho e lugar do fundo da casa), borda de papel rasgado, letras recortadas, tiras datilografadas e nota falsa de papel com X.
+- **Overthinking** (`scripts/barulho.lua`): só tinta e rabisco. Casa em preto e roxo (`casa1/2.png`, mesmo tamanho e lugar do fundo da casa), riscos fechando os cantos, texto riscado à mão e nota falsa cinza rabiscada. Sem pensamentos e sem nada de papel.
 - Ícone: `images/icons/icon-kin.png`, 300x150, dois quadros de 150x150 (normal e perdendo).
