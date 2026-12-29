@@ -3,7 +3,7 @@
 		{
 			"anim": "idle",
 			"name": "idle",
-			"fps": 24,
+			"fps": 10,
 			"loop": false,
 			"indices": [],
 			"offsets": [
@@ -14,7 +14,7 @@
 		{
 			"anim": "singLEFT",
 			"name": "esquerda",
-			"fps": 24,
+			"fps": 14,
 			"loop": false,
 			"indices": [],
 			"offsets": [
@@ -25,7 +25,7 @@
 		{
 			"anim": "singDOWN",
 			"name": "baixo",
-			"fps": 24,
+			"fps": 14,
 			"loop": false,
 			"indices": [],
 			"offsets": [
@@ -36,7 +36,7 @@
 		{
 			"anim": "singUP",
 			"name": "cima",
-			"fps": 24,
+			"fps": 14,
 			"loop": false,
 			"indices": [],
 			"offsets": [
@@ -47,7 +47,7 @@
 		{
 			"anim": "singRIGHT",
 			"name": "direita",
-			"fps": 24,
+			"fps": 14,
 			"loop": false,
 			"indices": [],
 			"offsets": [
@@ -58,7 +58,7 @@
 		{
 			"anim": "brinde",
 			"name": "brinde",
-			"fps": 24,
+			"fps": 12,
 			"loop": false,
 			"indices": [],
 			"offsets": [

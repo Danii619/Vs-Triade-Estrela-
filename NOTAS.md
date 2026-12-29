@@ -120,7 +120,7 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 ## Last Drink no bar (branch last-drink)
 
 - Danii do bar (`characters/DaniiBar.json`, atlas `images/characters/DaniiBar.png`): sprite do Danii, com o guaraná simulado em cima do rosa. Poses: idle, singX e `brinde`.
-- João do bar (`characters/JoaoBar.json`): sprite do Danii com o mesmo guaraná e as entradas das poses mais bruscas (estica e volta, base presa na mesa).
+- João do bar (`characters/JoaoBar.json`): sprite do Danii com o mesmo guaraná, nos quadros originais (sem deformar).
 - `data/last-drink/brinde.lua`: quando o Star Power liga os dois esticam o copo e brindam. Cenário `LastDrinkBar`, com a mesa de frente (`mesa.png`), no estilo da mureta do cenário. Kin e Jade na mesa são provisórios (`LUGARES` no lua do cenário).
 
 ## Créditos do fim
