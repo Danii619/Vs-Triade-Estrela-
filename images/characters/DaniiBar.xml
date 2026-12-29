@@ -29,10 +29,7 @@
   <SubTexture name="brinde0004" x="1016" y="1593" width="504" height="383" frameX="-21" frameY="-37" frameWidth="545" frameHeight="423"/>
   <SubTexture name="brinde0005" x="1524" y="1593" width="504" height="383" frameX="-21" frameY="-37" frameWidth="545" frameHeight="423"/>
   <SubTexture name="brinde0006" x="2032" y="1593" width="504" height="383" frameX="-21" frameY="-37" frameWidth="545" frameHeight="423"/>
-  <SubTexture name="brinde0007" x="0" y="1981" width="504" height="383" frameX="-21" frameY="-37" frameWidth="545" frameHeight="423"/>
-  <SubTexture name="brinde0008" x="508" y="1981" width="504" height="383" frameX="-21" frameY="-37" frameWidth="545" frameHeight="423"/>
-  <SubTexture name="brinde0009" x="1016" y="1981" width="504" height="383" frameX="-21" frameY="-37" frameWidth="545" frameHeight="423"/>
-  <SubTexture name="brinde0010" x="1524" y="1981" width="461" height="394" frameX="-61" frameY="-27" frameWidth="545" frameHeight="423"/>
-  <SubTexture name="brinde0011" x="1989" y="1981" width="464" height="386" frameX="-59" frameY="-34" frameWidth="545" frameHeight="423"/>
-  <SubTexture name="brinde0012" x="2457" y="1981" width="460" height="395" frameX="-61" frameY="-26" frameWidth="545" frameHeight="423"/>
+  <SubTexture name="brinde0007" x="0" y="1981" width="461" height="394" frameX="-61" frameY="-27" frameWidth="545" frameHeight="423"/>
+  <SubTexture name="brinde0008" x="465" y="1981" width="464" height="386" frameX="-59" frameY="-34" frameWidth="545" frameHeight="423"/>
+  <SubTexture name="brinde0009" x="933" y="1981" width="460" height="395" frameX="-61" frameY="-26" frameWidth="545" frameHeight="423"/>
 </TextureAtlas>

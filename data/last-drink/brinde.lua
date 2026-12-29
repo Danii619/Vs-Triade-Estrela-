@@ -1,6 +1,6 @@
 -- Star Power ligou: o Danii e o Joao esticam o copo e brindam
 local DURA = 10 / 12            -- segundos do brinde
-local QUEM = {{'boyfriend', 'DaniiBar', 15, 12}, {'dad', 'JoaoBar', 12, 9}}    -- quem, sprite, quadros por segundo, ultimo quadro
+local QUEM = {{'boyfriend', 'DaniiBar', 12, 9}, {'dad', 'JoaoBar', 12, 9}}    -- quem, sprite, quadros por segundo, ultimo quadro
 local resta, ligado = 0, false
 
 local function brinda(q, quadro)
