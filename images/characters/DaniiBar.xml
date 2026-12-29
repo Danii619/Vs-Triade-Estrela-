@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="DaniiBar.png">
+  <SubTexture name="idle0000" x="1554" y="0" width="514" height="398" frameX="0" frameY="0" frameWidth="514" frameHeight="398"/>
+  <SubTexture name="idle0001" x="2072" y="0" width="514" height="398" frameX="0" frameY="0" frameWidth="514" frameHeight="398"/>
+  <SubTexture name="idle0002" x="0" y="402" width="514" height="398" frameX="0" frameY="0" frameWidth="514" frameHeight="398"/>
+  <SubTexture name="idle0003" x="0" y="0" width="514" height="398" frameX="0" frameY="0" frameWidth="514" frameHeight="398"/>
+  <SubTexture name="idle0004" x="518" y="0" width="514" height="398" frameX="0" frameY="0" frameWidth="514" frameHeight="398"/>
+  <SubTexture name="idle0005" x="1036" y="0" width="514" height="398" frameX="0" frameY="0" frameWidth="514" frameHeight="398"/>
+  <SubTexture name="direita0000" x="518" y="402" width="514" height="398" frameX="0" frameY="0" frameWidth="514" frameHeight="398"/>
+  <SubTexture name="direita0001" x="1036" y="402" width="514" height="398" frameX="0" frameY="0" frameWidth="514" frameHeight="398"/>
+  <SubTexture name="direita0002" x="1554" y="402" width="514" height="398" frameX="0" frameY="0" frameWidth="514" frameHeight="398"/>
+  <SubTexture name="direita0003" x="2072" y="402" width="514" height="398" frameX="0" frameY="0" frameWidth="514" frameHeight="398"/>
+  <SubTexture name="cima0000" x="0" y="804" width="514" height="398" frameX="0" frameY="0" frameWidth="514" frameHeight="398"/>
+  <SubTexture name="cima0001" x="518" y="804" width="514" height="398" frameX="0" frameY="0" frameWidth="514" frameHeight="398"/>
+  <SubTexture name="cima0002" x="1036" y="804" width="514" height="398" frameX="0" frameY="0" frameWidth="514" frameHeight="398"/>
+  <SubTexture name="cima0003" x="1554" y="804" width="514" height="398" frameX="0" frameY="0" frameWidth="514" frameHeight="398"/>
+  <SubTexture name="esquerda0000" x="2072" y="804" width="514" height="398" frameX="0" frameY="0" frameWidth="514" frameHeight="398"/>
+  <SubTexture name="esquerda0001" x="0" y="1206" width="514" height="398" frameX="0" frameY="0" frameWidth="514" frameHeight="398"/>
+  <SubTexture name="esquerda0002" x="518" y="1206" width="514" height="398" frameX="0" frameY="0" frameWidth="514" frameHeight="398"/>
+  <SubTexture name="esquerda0003" x="1036" y="1206" width="514" height="398" frameX="0" frameY="0" frameWidth="514" frameHeight="398"/>
+  <SubTexture name="baixo0000" x="1554" y="1206" width="514" height="398" frameX="0" frameY="0" frameWidth="514" frameHeight="398"/>
+  <SubTexture name="baixo0001" x="2072" y="1206" width="514" height="398" frameX="0" frameY="0" frameWidth="514" frameHeight="398"/>
+  <SubTexture name="baixo0002" x="0" y="1608" width="514" height="398" frameX="0" frameY="0" frameWidth="514" frameHeight="398"/>
+  <SubTexture name="baixo0003" x="518" y="1608" width="514" height="398" frameX="0" frameY="0" frameWidth="514" frameHeight="398"/>
+  <SubTexture name="brinde0000" x="1036" y="1608" width="514" height="398" frameX="0" frameY="0" frameWidth="514" frameHeight="398"/>
+  <SubTexture name="brinde0001" x="1554" y="1608" width="514" height="398" frameX="0" frameY="0" frameWidth="514" frameHeight="398"/>
+  <SubTexture name="brinde0002" x="2072" y="1608" width="514" height="398" frameX="0" frameY="0" frameWidth="514" frameHeight="398"/>
+  <SubTexture name="brinde0003" x="2072" y="1608" width="514" height="398" frameX="0" frameY="0" frameWidth="514" frameHeight="398"/>
+  <SubTexture name="brinde0004" x="2072" y="1608" width="514" height="398" frameX="0" frameY="0" frameWidth="514" frameHeight="398"/>
+  <SubTexture name="brinde0005" x="2072" y="1608" width="514" height="398" frameX="0" frameY="0" frameWidth="514" frameHeight="398"/>
+  <SubTexture name="brinde0006" x="2072" y="1608" width="514" height="398" frameX="0" frameY="0" frameWidth="514" frameHeight="398"/>
+  <SubTexture name="brinde0007" x="0" y="2010" width="514" height="398" frameX="0" frameY="0" frameWidth="514" frameHeight="398"/>
+  <SubTexture name="brinde0008" x="0" y="0" width="514" height="398" frameX="0" frameY="0" frameWidth="514" frameHeight="398"/>
+  <SubTexture name="brinde0009" x="518" y="0" width="514" height="398" frameX="0" frameY="0" frameWidth="514" frameHeight="398"/>
+</TextureAtlas>

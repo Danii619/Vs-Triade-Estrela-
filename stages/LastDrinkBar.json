@@ -1,0 +1,33 @@
+{
+	"defaultZoom": 1.0,
+	"objects": [
+		{
+			"type": "gf"
+		},
+		{
+			"type": "dad"
+		},
+		{
+			"type": "boyfriend"
+		}
+	],
+	"_editorMeta": {
+		"boyfriend": "DaniiBar",
+		"gf": "partners-jade",
+		"dad": "JoaoProvisorio"
+	},
+	"directory": "LastDrinkBar",
+	"opponent": [
+		270,
+		290
+	],
+	"boyfriend": [
+		1000,
+		270
+	],
+	"isPixelStage": false,
+	"girlfriend": [
+		300,
+		0
+	]
+}
