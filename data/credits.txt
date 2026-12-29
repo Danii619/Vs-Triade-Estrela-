@@ -5,7 +5,7 @@ JOÃO::joao::Roteirista Principal da Tríade, desenvolvimento da história, refe
 C.O.V.E::cove::Representa todos os tutoriais, pesquisas, artigos, como programar em .lua e tudo que ajudou o Danii a montar o mod.::::0xFF545A77
 VOZES
 DANII::criador::Voz do Danii nas cutscenes.::https://www.instagram.com/creator_danii619?igsh=MTluNHJoeTF0NDh4OQ==::0xFF78B170
-GHOULDUBS::ghoul::Voz do Kin nas cutscenes.::https://www.instagram.com/ghouldubs?stkn=a3pna2R1dTc1eXIx::0xFF313354
+GHOULDUBS::ghoul::Voz do Kin nas cutscenes e nas músicas.::https://www.instagram.com/ghouldubs?stkn=a3pna2R1dTc1eXIx::0xFF313354
 JU DUBS::ju::Voz da Jade nas cutscenes.::https://linktr.ee/Juliasantzzz?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAb21jcAUMJYBwZG9mAmV4dG4DYWVtAjExAHNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwABp111L4prj2HKBYsD2SoxAJaQUHuUlKQDc41hobxsSrbQRWEhbC7kXPXC6SNv_aem_bybUExKUYdx7hKsAgEMWjg::0xFFC74E7B
 OLEVI01::bigode::Voz do João nas cutscenes.::https://www.instagram.com/olevi01?stkn=MWhreHMwdDk3YmV5bg==::0xFFE99964
 ARTES
@@ -16,6 +16,7 @@ DANII::criador::Chromatics, chart das músicas e mixagem dos covers.::https://ww
 SLEEPLEES::sleep::Compositor da música autoral "Starmess".::https://youtube.com/@sleepyphatboi?si=4vVtYH0FKUqxPGqd::0xFF674B9F
 DISLAMP::lamp::Criador do "HIGH (Toby Fox mix)" cover usado no mod.::https://youtube.com/@dislampmusic?si=yjQ5ylXLp_OAqFm1::0xFFFFFFFF
 SOULTLEZZ::soul::Criador do "Dadbattle 2025" cover usado no mod.::https://youtube.com/@soultlezz?si=CrN-uM7XpVqOeHOf::0xFFFEFEFE
+ATSUOVER::atsu::Criadora do Garcello (Smoke 'Em Out Struggle). A voz que o Kin copiou na June Party é a dele.::https://www.youtube.com/c/atsuover::0xFF7FE0B3
 HISTÓRIA
 DANII::criador::Criador, diretor e escritor dos dialogos e acontecimentos do mod.::https://www.instagram.com/creator_danii619?igsh=MTluNHJoeTF0NDh4OQ==::0xFF78B170
 ANIVERSARIANTES:
