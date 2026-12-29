@@ -116,3 +116,8 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 - **Cabeça do Kin** (`cabeca.png` 28 alturas de água x 8 quadros, `cabeca_estranha.png` 24 quadros, 200x200 cada): enche de água como se afogasse; a cara estranha pisca antes de lotar e fica no Overthinking. Desenhos do Danii.
 - Placa do Kin (`placa.png`, `placa_over.png`): a mesma do Star Power, linha roxa que fica vermelha no Overthinking.
 - **Voz do Kin v3**: T, K e D tirados da fala do dublador antes das vogais; Garcello (voz de dentro) mais alto. Charts iguais.
+
+## Créditos do fim
+
+- `data/one-more-thing/creditos.lua`: tela de créditos por equipe, só no modo história, depois do diálogo final da One More Thing. Não aparece no Freeplay. O `scripts/dialogo.lua` avisa com `setVar('dialogoFim', 1)`.
+- Imagens em `images/creditos/` e lista em `data/creditos_tela.lua`, geradas do `data/credits.txt`. Mudou a lista: tem que gerar de novo. O botão CRÉDITOS do menu continua a lista normal da engine.
