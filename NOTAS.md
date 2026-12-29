@@ -120,5 +120,5 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 ## Créditos do fim
 
 - `data/one-more-thing/creditos.lua`: tela de créditos por equipe, só no modo história, depois do diálogo final da One More Thing. Não aparece no Freeplay. O `scripts/dialogo.lua` avisa com `setVar('dialogoFim', 1)`.
-- Música: `sounds/creditos.ogg` ("Last Lights", lofi original em loop, cita o refrão da One More Thing).
+- Música: `sounds/creditos.ogg` ("One More Lap", lofi feliz original em loop, 102 BPM).
 - Imagens em `images/creditos/` e lista em `data/creditos_tela.lua`, geradas do `data/credits.txt`. Mudou a lista: tem que gerar de novo. O botão CRÉDITOS do menu continua a lista normal da engine.
