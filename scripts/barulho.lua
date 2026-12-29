@@ -45,12 +45,17 @@ local jaFoi = false             -- o Overthinking da parte pesada ja aconteceu
 local alphaSetas = nil          -- transparencia original das setas da voz
 local SING = {'singLEFT', 'singDOWN', 'singUP', 'singRIGHT'}
 local MAX_FALSAS = 6
+local over = 0                  -- 0 a 1: o quanto o mundo ta roxo
+local NPENSA = 6               -- frases que sobem atras deles
+local pensa = {}
+local batida = 0
+local REDE = 2.35               -- tamanho do redemoinho
 
 local function limita(v, a, b) return math.max(a, math.min(b, v)) end
 local function chega(v, alvo, vel, dt) return v + (alvo - v) * limita(dt * vel, 0, 1) end
 
 local function desligar()
-    for _, f in ipairs({'goodNoteHit', 'opponentNoteHit', 'noteMiss', 'noteMissPress', 'onKeyPress', 'onUpdatePost'}) do
+    for _, f in ipairs({'goodNoteHit', 'opponentNoteHit', 'noteMiss', 'noteMissPress', 'onKeyPress', 'onUpdatePost', 'onBeatHit'}) do
         _G[f] = nil
     end
 end
@@ -75,18 +80,48 @@ function onCreatePost()
 
     -- luz do silencio: clareia o cenario de leve
     makeLuaSprite('barulhoCalma', nil, -400, -300)
-    makeGraphic('barulhoCalma', screenWidth + 800, screenHeight + 600, 'BFD0FF')
+    makeGraphic('barulhoCalma', screenWidth + 800, screenHeight + 600, '5F84FF')
     setScrollFactor('barulhoCalma', 0, 0)
     setBlendMode('barulhoCalma', 'add')
     setProperty('barulhoCalma.alpha', 0)
     addLuaSprite('barulhoCalma', true)
 
-    folha('barulhoBorda', 'borda', 640, 360, 2.04)
+    -- atras dos personagens: mundo roxo, redemoinho e os pensamentos subindo
+    makeLuaSprite('barulhoTom', nil, -400, -300)
+    makeGraphic('barulhoTom', screenWidth + 800, screenHeight + 600, '34126B')
+    makeLuaSprite('barulhoRede', nil, 0, 0)
+    loadGraphic('barulhoRede', PASTA .. 'redemoinho', 760, 620)
+    scaleObject('barulhoRede', REDE, REDE)
+    setProperty('barulhoRede.x', 640 - 760 * REDE / 2)
+    setProperty('barulhoRede.y', 350 - 620 * REDE / 2)
+    local fundo = {'barulhoTom', 'barulhoRede'}
+    for i = 1, NPENSA do
+        local tag = 'barulhoPensa' .. i
+        makeLuaSprite(tag, nil, 0, 0)
+        loadGraphic(tag, PASTA .. 'pensamentos', 340, 90)
+        setProperty(tag .. '.animation.frameIndex', i - 1)
+        pensa[i] = {x = ({60, 720, 380, 960, 200, 560})[i], y = 760 - i * 125, v = 46 + (i * 17) % 40}
+        fundo[#fundo + 1] = tag
+    end
+    for _, tag in ipairs(fundo) do
+        setScrollFactor(tag, 0, 0)
+        setProperty(tag .. '.alpha', 0)
+        addLuaSprite(tag, false)
+        setObjectOrder(tag, getObjectOrder('dadGroup'))
+    end
+
+    makeLuaSprite('barulhoClarao', nil, -50, -50)
+    makeGraphic('barulhoClarao', screenWidth + 100, screenHeight + 100, 'D9C2FF')
+    setObjectCamera('barulhoClarao', 'hud')
+    setProperty('barulhoClarao.alpha', 0)
+    addLuaSprite('barulhoClarao', false)
+
+    folha('barulhoBorda', 'borda', 960, 540, 1.36)
     setProperty('barulhoBorda.x', -13)
     setProperty('barulhoBorda.y', -7)
     setProperty('barulhoBorda.alpha', 0)
 
-    folha('barulhoTexto', 'texto', 640, 300, 1)
+    folha('barulhoTexto', 'texto', 720, 330, 1)
     setProperty('barulhoTexto.alpha', 0)
 
     for i = 1, MAX_FALSAS do
@@ -131,7 +166,19 @@ local function cabeAqui(t, lado)
     return true
 end
 
+local function clarao(forca)
+    if flashingLights == false then return end
+    setProperty('barulhoClarao.alpha', forca)
+    doTweenAlpha('barulhoClaraoT', 'barulhoClarao', 0, 0.45, 'quadOut')
+end
+
 local function comecaOver()
+    clarao(0.8)
+    setProperty('camGame.zoom', getProperty('camGame.zoom') + 0.09)
+    setProperty('dad.color', getColorFromHex('A77BFF'))
+    -- garante que o fundo roxo fica logo atras dos personagens
+    for _, tag in ipairs({'barulhoTom', 'barulhoRede'}) do setObjectOrder(tag, getObjectOrder('dadGroup')) end
+    for i = 1, NPENSA do setObjectOrder('barulhoPensa' .. i, getObjectOrder('dadGroup')) end
     estado, tempoEstado, errosOver, textoT, tremida = 'over', 0, 0, 0, 1
     local agora = getSongPosition() / 1000
     local passo = 60 / curBpm / 2
@@ -157,6 +204,8 @@ end
 
 local function acabaOver()
     tempoEstado = 0
+    clarao(errosOver < ERROS_MAX and 0.6 or 0.25)
+    setProperty('dad.color', getColorFromHex('6E7CD8'))
     if errosOver < ERROS_MAX then
         estado, barulho = 'calma', 0
     else
@@ -231,7 +280,7 @@ local function moveFalsas(agora, quadro)
                 setProperty(tag .. '.y', cy - 75 + falta * vel)
                 setProperty(tag .. '.animation.frameIndex', f.lado + 4 * (quadro % 2))
                 -- meio apagada, e some ao passar da seta
-                setProperty(tag .. '.alpha', 0.62 * limita(1 + falta * 6, 0, 1))
+                setProperty(tag .. '.alpha', 0.96 * limita(1 + falta * 6, 0, 1))
             end
         end
         if not f.fim and falta < -0.17 then soltaFalsa(f) end
@@ -283,9 +332,34 @@ function onUpdatePost(elapsed)
     end
     setProperty('barulho_rabisco.animation.frameIndex', math.floor(u * NIVEIS + 0.5) * 3 + quadro % 3)
 
+    -- mundo roxo: entra rapido, e quando ele aguenta o redemoinho abre e some
+    over = chega(over, estado == 'over' and 1 or 0, estado == 'over' and 9 or 2.6, elapsed)
+    batida = batida * math.exp(-elapsed * 6)
+    local some = estado == 'over' and 0 or 1 - over
+    setProperty('barulhoTom.alpha', over * 0.80)
+    setProperty('barulhoRede.alpha', over * 0.85)
+    setProperty('barulhoRede.animation.frameIndex', math.floor(tempo * 10) % 4)
+    setProperty('barulhoRede.scale.x', REDE * (1 + batida * 0.05 + some * 0.5))
+    setProperty('barulhoRede.scale.y', REDE * (1 + batida * 0.05 + some * 0.5))
+    for i, q in ipairs(pensa) do
+        q.y = q.y - q.v * elapsed
+        if q.y < -100 then
+            q.y = 740
+            q.x = (q.x + 430) % 1000
+        end
+        local tag = 'barulhoPensa' .. i
+        setProperty(tag .. '.x', q.x + math.sin(tempo * 0.9 + i) * 14)
+        setProperty(tag .. '.y', q.y)
+        setProperty(tag .. '.angle', math.sin(tempo * 0.7 + i * 2) * 6)
+        setProperty(tag .. '.alpha', over * 0.7 * limita(math.min(q.y + 60, 700 - q.y) / 160, 0, 1))
+    end
+
     -- borda, setas tremendo e a voz ficando mais nitida
-    setProperty('barulhoBorda.animation.frameIndex', math.floor(tempo * 6) % 3)
-    setProperty('barulhoBorda.alpha', limita((u - 0.25) / 0.75, 0, 1) * 0.92)
+    setProperty('barulhoBorda.animation.frameIndex', math.floor(tempo * 8) % 3)
+    setProperty('barulhoBorda.alpha', math.max(over, limita((u - 0.45) / 0.55, 0, 1) * 0.75))
+    local bs = 1.36 * (1.16 - 0.16 * math.max(over, u) - batida * 0.025)
+    setProperty('barulhoBorda.scale.x', bs)
+    setProperty('barulhoBorda.scale.y', bs)
     local tr = limita((u - 0.45) / 0.55, 0, 1) * (estado == 'over' and 4.5 or 2.5)
     for i = 0, 3 do
         setPropertyFromGroup('strumLineNotes', i + 4, 'x', _G['defaultPlayerStrumX' .. i] + math.sin(tempo * 31 + i * 1.9) * tr)
@@ -296,7 +370,7 @@ function onUpdatePost(elapsed)
     perto = chega(perto, estado == 'over' and 1 or 0, 2.5, elapsed)
     setProperty('dad.alpha', dadAlpha)
     setProperty('dad.x', dadX + perto * 175 + math.sin(tempo * 43) * perto * 3)
-    setProperty('barulhoCalma.alpha', calma * 0.17)
+    setProperty('barulhoCalma.alpha', calma * 0.24)
     if estado == 'calma' then
         if not alphaSetas then
             alphaSetas = {}
@@ -310,18 +384,23 @@ function onUpdatePost(elapsed)
 
     if estado == 'over' then moveFalsas(agora, quadro) end
 
-    -- texto: aparece grande tremendo, encolhe pra cima e some
+    -- texto: as letras batem uma atras da outra, treme um pouco, encolhe e some
     if textoT >= 0 then
         textoT = textoT + elapsed
-        local k = limita((textoT - 0.7) / 0.45, 0, 1)
+        local k = limita((textoT - 1.25) / 0.4, 0, 1)
         k = k * k * (3 - 2 * k)
-        local s = (0.92 + 0.35 * math.exp(-textoT * 14)) * (1 - k) + 0.36 * k
+        local s = (0.94 + batida * 0.05 + 0.22 * math.exp(-math.max(0, textoT - 0.24) * 11)) * (1 - k) + 0.34 * k
+        local treme = textoT < 0.3 and 0 or (1 - k)
         setProperty('barulhoTexto.scale.x', s)
         setProperty('barulhoTexto.scale.y', s)
-        setProperty('barulhoTexto.x', 320 + math.sin(tempo * 51) * 5 * (1 - k * 0.7))
-        setProperty('barulhoTexto.y', (210 * (1 - k) + (downscroll and 60 or 10) * k) + math.cos(tempo * 44) * 4 * (1 - k * 0.7))
-        setProperty('barulhoTexto.animation.frameIndex', quadro % 3)
-        setProperty('barulhoTexto.alpha', limita(math.min(textoT / 0.08, (TEXTO_FIM - textoT) / 0.35), 0, 1))
+        setProperty('barulhoTexto.x', 280 + math.sin(tempo * 51) * 3 * treme)
+        setProperty('barulhoTexto.y', (195 * (1 - k) + (downscroll and 40 or -5) * k) + math.cos(tempo * 44) * 2.5 * treme)
+        setProperty('barulhoTexto.animation.frameIndex', textoT < 0.30 and math.min(5, math.floor(textoT / 0.05)) or 6 + quadro % 3)
+        setProperty('barulhoTexto.alpha', limita((TEXTO_FIM - textoT) / 0.3, 0, 1))
         if textoT > TEXTO_FIM then textoT = -1 end
     end
+end
+
+function onBeatHit()
+    if estado == 'over' then batida = 1 end
 end

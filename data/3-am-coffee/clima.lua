@@ -3,7 +3,7 @@ local PARTES = {{0, 'calmo'}, {16, 'forte'}, {112, 'solo'}, {136, 'sobe'}, {144,
 local FIM = 224                -- batida onde a musica acaba
 local ESCURO = 0.62           -- o quanto o cenario escurece na parte calma
 local ESCURO_FORTE = 0.52
-local CORES = {'FFB366', 'C98A5A'}  -- luzes que trocam a cada batida
+local CORES = {'9B6BFF', '5C6CFF'}  -- luzes que trocam a cada batida
 local PULSO = .16
 local atual, parte, zoomExtra = 0, 'calmo', 0
 
@@ -39,7 +39,7 @@ local function muda(nova)
     cancelTween('climaEscuroT')
     if parte == 'forte' then
         doTweenAlpha('climaEscuroT', 'climaEscuro', ESCURO_FORTE, 0.25, 'quadOut')
-        cameraFlash('camGame', CORES[1], 0.35, true)
+        cameraFlash('camGame', '9B6BFF', 0.35, true)
         aproxima(0)
     elseif parte == 'solo' then
         doTweenAlpha('climaEscuroT', 'climaEscuro', ESCURO + 0.12, 0.8, 'quadOut')
