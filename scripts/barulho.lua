@@ -28,7 +28,9 @@ local FALSA_JANELA = 0.11      -- segundos
 local PASTA = 'barulho/'
 local CAB = 200                -- tamanho de cada quadro da cabeca
 local CAB_ESCALA = 0.95
-local CAB_X, CAB_Y = 96, 612
+local CAB_X, CAB_Y = 92, 618     -- mesmo lugar da cabeca do Star Power
+local CAB_GIRO = -6
+local PLACA_Y = 586             -- mesma plaquinha torta, com a linha na cor do Kin
 local NIVEIS = 28              -- alturas da agua na folha da cabeca, 8 quadros em loop cada
 local ESTRANHA = 24            -- quadros da cara estranha
 local BOIL = 8                 -- quadros por segundo do tremido
@@ -75,7 +77,7 @@ function onCreatePost()
     end
     cfg = MUSICAS[string.lower(songName)] or PADRAO
     DURACAO, CALMA, ERROS_MAX = cfg.dura or DURACAO, cfg.calma or CALMA, cfg.erros or ERROS_MAX
-    painelY = downscroll and -520 or 0
+    painelY = downscroll and -530 or 0
     dadX = getProperty('dad.x')
 
     -- luz do silencio: clareia o cenario de leve
@@ -125,6 +127,14 @@ function onCreatePost()
     end
 
     -- a cabeca dele enchendo de agua, e a cara estranha que fica no Overthinking (desenhos do Danii)
+    for _, p in ipairs({'placa', 'placa_over'}) do
+        makeLuaSprite('barulho_' .. p, PASTA .. p, 0, 0)
+        setGraphicSize('barulho_' .. p, 264, 140)
+        updateHitbox('barulho_' .. p)
+        setObjectCamera('barulho_' .. p, 'hud')
+        addLuaSprite('barulho_' .. p, false)
+    end
+    setProperty('barulho_placa_over.alpha', 0)
     folha('barulho_cabeca', 'cabeca', CAB, CAB, CAB_ESCALA)
     folha('barulho_estranha', 'cabeca_estranha', CAB, CAB, CAB_ESCALA)
     setProperty('barulho_estranha.visible', false)
@@ -306,9 +316,10 @@ function onUpdatePost(elapsed)
 
     -- cabeca
     if agora > (downscroll and 0 or 4.6) then entrada = math.min(1, entrada + elapsed / 0.5) end
-    local e = 1 - (1 - entrada) ^ 3
+    local e = entrada - 1               -- entra pulando pela esquerda, igual a do Danii
+    local fora = -280 + 280 * (1 + 2.7 * e * e * e + 1.7 * e * e)
     local sac = (estado == 'over' and 3 or 0) + tremida * 7 + math.max(0, u - 0.6) * 4
-    local hx = CAB_X - 260 * (1 - e) + math.sin(tempo * 47) * sac
+    local hx = CAB_X + fora + math.sin(tempo * 47) * sac
     local hy = CAB_Y + painelY + math.cos(tempo * 39) * sac * 0.7
     -- antes de lotar a cara estranha pisca por um instante
     local estranha = estado == 'over' or (estado == 'normal' and u > 0.72 and tempo % 1.35 < 0.09)
@@ -318,10 +329,15 @@ function onUpdatePost(elapsed)
     for _, tag in ipairs({'barulho_cabeca', 'barulho_estranha'}) do
         setProperty(tag .. '.x', hx - CAB * CAB_ESCALA / 2)
         setProperty(tag .. '.y', hy - CAB * CAB_ESCALA / 2)
-        setProperty(tag .. '.angle', math.sin(tempo * 1.3) * 2.5)
+        setProperty(tag .. '.angle', CAB_GIRO + math.sin(tempo * 1.3) * 1.5)
         setProperty(tag .. '.scale.x', tam)
         setProperty(tag .. '.scale.y', tam)
     end
+    for _, p in ipairs({'barulho_placa', 'barulho_placa_over'}) do
+        setProperty(p .. '.x', fora)
+        setProperty(p .. '.y', PLACA_Y + painelY)
+    end
+    setProperty('barulho_placa_over.alpha', over)
     local nivel = limita(math.floor(u * (NIVEIS - 1) + 0.5), 0, NIVEIS - 1)
     setProperty('barulho_cabeca.animation.frameIndex', nivel * 8 + math.floor(tempo * 9) % 8)
     setProperty('barulho_estranha.animation.frameIndex', math.floor(tempo * 11) % ESTRANHA)

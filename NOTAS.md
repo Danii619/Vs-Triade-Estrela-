@@ -114,3 +114,4 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 - **Overthinking** (`scripts/barulho.lua`): só tinta e rabisco. Casa em preto e roxo (`casa1/2.png`, mesmo tamanho e lugar do fundo da casa), riscos fechando os cantos, texto riscado à mão e nota falsa cinza rabiscada. Sem pensamentos e sem nada de papel.
 - Ícone: `images/icons/icon-kin.png`, 300x150, dois quadros de 150x150 (normal e perdendo).
 - **Cabeça do Kin** (`cabeca.png` 28 alturas de água x 8 quadros, `cabeca_estranha.png` 24 quadros, 200x200 cada): enche de água como se afogasse; a cara estranha pisca antes de lotar e fica no Overthinking. Desenhos do Danii.
+- Placa do Kin (`placa.png`, `placa_over.png`): a mesma do Star Power, linha roxa que fica vermelha no Overthinking.
