@@ -68,11 +68,14 @@ local function corte(tag, x, largura)
 end
 
 local ligada = false
+local soKin = false                    -- semana do Kin: um icone so, e o lado esquerdo e o barulho
+local riscoAntes = -1
 local quadrosLuz = {}                  -- qual desenho do vidro em cada quadro da luz
 
 function onCreatePost()
     if getPropertyFromClass('backend.ClientPrefs', 'data.hideHud') then return end
     ligada = true
+    soKin = string.find(string.lower(boyfriendName or ''), 'kin', 1, true) ~= nil
     runHaxeCode(CORTE)
 
     -- 1. Pega as coordenadas X e Y exatas da barra original do jogo
@@ -91,7 +94,12 @@ function onCreatePost()
     addLuaSprite('barraBG', true)
 
     -- 3. Cria o Preenchimento do Oponente (Esquerda)
-    makeLuaSprite('fillEnemy', 'minhaBarraPreenchimento', targetX, targetY)
+    if soKin then                      -- rabisco no lugar da cor do oponente
+        makeLuaSprite('fillEnemy', nil, targetX, targetY)
+        loadGraphic('fillEnemy', 'barulho/barra', barWidth, barHeight)
+    else
+        makeLuaSprite('fillEnemy', 'minhaBarraPreenchimento', targetX, targetY)
+    end
     setObjectCamera('fillEnemy', 'hud')
     addLuaSprite('fillEnemy', true)
 
@@ -107,7 +115,7 @@ function onCreatePost()
     local dadHex = string.format('%02x%02x%02x', dadColor[1], dadColor[2], dadColor[3])
     local bfHex = string.format('%02x%02x%02x', bfColor[1], bfColor[2], bfColor[3])
     
-    setProperty('fillEnemy.color', getColorFromHex(dadHex))
+    if not soKin then setProperty('fillEnemy.color', getColorFromHex(dadHex)) end
     setProperty('fillPlayer.color', getColorFromHex(bfHex))
 
     -- Copias douradas por cima, escondidas ate o Star Power
@@ -150,6 +158,7 @@ function onCreatePost()
     -- 7. Esconde a barra nativa do FNF
     setProperty('healthBar.visible', false)
     setProperty('healthBarBG.visible', false)
+    if soKin then setProperty('iconP2.visible', false) end
 end
 
 function onUpdatePost(elapsed)
@@ -159,6 +168,14 @@ function onUpdatePost(elapsed)
     if luz ~= luzAntes then
         luzAntes = luz
         setProperty('barraVidro.animation.frameIndex', quadrosLuz[luz + 1] or 0)
+    end
+
+    if soKin then                      -- o rabisco treme, 8 desenhos por segundo
+        local risco = math.floor(getSongPosition() / 125) % 3
+        if risco ~= riscoAntes then
+            riscoAntes = risco
+            setProperty('fillEnemy.animation.frameIndex', risco)
+        end
     end
 
     if pulsoTempo < PULSO_FIM then
@@ -237,6 +254,13 @@ function onUpdatePost(elapsed)
     -- Trava para os ícones não saírem pelas bordas da barra de 750px
     local minX = barX + iconOffset
     local maxX = barX + barWidth - iconOffset
+
+    if soKin then                      -- um icone so, bem no meio do encontro
+        local w = getProperty('iconP1.width')
+        setProperty('iconP1.x', math.max(barX + 121, math.min(barX + barWidth - 105, barX + splitPoint)) - w / 2)
+        setProperty('iconP1.y', barY + (barHeight / 2) - (getProperty('iconP1.height') / 2))
+        return
+    end
 
     -- Aplica as posições com as travas de segurança
     setProperty('iconP1.x', math.max(minX, math.min(maxX, iconXPosition - iconOffset)))
