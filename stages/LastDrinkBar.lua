@@ -82,8 +82,8 @@ end
 
 -- camera quase parada, so pende pro lado de quem canta
 function onMoveCamera(quem)
-    setProperty('camFollow.x', quem == 'boyfriend' and 1000 or 920)
-    setProperty('camFollow.y', 560)
+    setProperty('camFollow.x', quem == 'boyfriend' and 928 or 908)
+    setProperty('camFollow.y', 548)
 end
 
 function onBeatHit()
