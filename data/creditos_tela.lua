@@ -17,7 +17,7 @@ return {
         {txt = 'Criadora do cenário "June Party". Design original criado por Danii.', cor = '3A3A3A', w = 365, h = 340},
     }},
     {nome = 'MÚSICAS', gente = {
-        {txt = 'Chromatics, chart das músicas e mixagem dos covers.', cor = '78B170', w = 331, h = 340},
+        {txt = 'Compositor e diretor musical das músicas originais do mod. Também fez as chromatics, os charts e a mixagem dos covers.', cor = '78B170', w = 331, h = 340},
         {txt = 'Compositor da música autoral "Starmess".', cor = '674B9F', w = 331, h = 340},
         {txt = 'Criador do "2hot BF Mix" usado no mod.', cor = '72B9E6', w = 331, h = 340},
         {txt = 'Criador da "Silly Billy" (mod Hit Single Real), com Ironik0422, Duccly, Spacenautics e Honkish.', cor = '7B8FD6', w = 331, h = 340},
