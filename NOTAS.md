@@ -113,3 +113,4 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 - **Relógio** (`scripts/relogio.lua`): fica no lugar da barra de tempo. Mesma máquina do SICK (janelinhas e números que giram). Stopped Clock 1:00 a 2:59, 3 AM Coffee 3:00 a 4:29, Almost Morning 4:30 a 6:00. Pira no Overthinking.
 - **Overthinking** (`scripts/barulho.lua`): só tinta e rabisco. Casa em preto e roxo (`casa1/2.png`, mesmo tamanho e lugar do fundo da casa), riscos fechando os cantos, texto riscado à mão e nota falsa cinza rabiscada. Sem pensamentos e sem nada de papel.
 - Ícone: `images/icons/icon-kin.png`, 300x150, dois quadros de 150x150 (normal e perdendo).
+- **Cabeça do Kin** (`cabeca.png` 28 alturas de água x 8 quadros, `cabeca_estranha.png` 24 quadros, 200x200 cada): enche de água como se afogasse; a cara estranha pisca antes de lotar e fica no Overthinking. Desenhos do Danii.

@@ -26,10 +26,11 @@ local FALSA_ERRO = 9           -- apertar nota falsa
 local FALSA_JANELA = 0.11      -- segundos
 
 local PASTA = 'barulho/'
-local CAB_W, CAB_H = 300, 280
-local CAB_ESCALA = 0.80
+local CAB = 200                -- tamanho de cada quadro da cabeca
+local CAB_ESCALA = 0.95
 local CAB_X, CAB_Y = 96, 612
-local NIVEIS = 12              -- linhas da folha do rabisco: 0 a 12, 3 quadros cada
+local NIVEIS = 28              -- alturas da agua na folha da cabeca, 8 quadros em loop cada
+local ESTRANHA = 24            -- quadros da cara estranha
 local BOIL = 8                 -- quadros por segundo do tremido
 
 local cfg = PADRAO
@@ -123,15 +124,10 @@ function onCreatePost()
         livres[i] = i
     end
 
-    for _, p in ipairs({'fundo', 'linha'}) do
-        makeLuaSprite('barulho_' .. p, PASTA .. 'cabeca_' .. p, 0, 0)
-        setGraphicSize('barulho_' .. p, CAB_W * CAB_ESCALA, CAB_H * CAB_ESCALA)
-        updateHitbox('barulho_' .. p)
-        setObjectCamera('barulho_' .. p, 'hud')
-    end
-    addLuaSprite('barulho_fundo', false)
-    folha('barulho_rabisco', 'rabisco', CAB_W, CAB_H, CAB_ESCALA)
-    addLuaSprite('barulho_linha', false)
+    -- a cabeca dele enchendo de agua, e a cara estranha que fica no Overthinking (desenhos do Danii)
+    folha('barulho_cabeca', 'cabeca', CAB, CAB, CAB_ESCALA)
+    folha('barulho_estranha', 'cabeca_estranha', CAB, CAB, CAB_ESCALA)
+    setProperty('barulho_estranha.visible', false)
 
     -- guarda as notas do jogador, pra nota falsa nunca cair em cima de uma de verdade
     for i = 0, getProperty('unspawnNotes.length') - 1 do
@@ -303,28 +299,32 @@ function onUpdatePost(elapsed)
     end
     if estado == 'calma' and tempoEstado >= CALMA then estado = 'normal' end
 
-    -- no Overthinking a cabeca fica cheia e vai se desfazendo no fim
-    local alvo = estado == 'over' and (tempoEstado < DURACAO - 1 and 100 or 70) or barulho
-    mostrado = chega(mostrado, alvo, estado == 'calma' and 2.2 or 6, elapsed)
+    -- no Overthinking ele fica submerso; quando aguenta, a agua escorre rapido
+    local alvo = estado == 'over' and 100 or barulho
+    mostrado = chega(mostrado, alvo, estado == 'calma' and 5 or 6, elapsed)
     local u = mostrado / 100
 
     -- cabeca
     if agora > (downscroll and 0 or 4.6) then entrada = math.min(1, entrada + elapsed / 0.5) end
     local e = 1 - (1 - entrada) ^ 3
-    local sac = (estado == 'over' and 3.5 or 0) + tremida * 7 + math.max(0, u - 0.6) * 4
+    local sac = (estado == 'over' and 3 or 0) + tremida * 7 + math.max(0, u - 0.6) * 4
     local hx = CAB_X - 260 * (1 - e) + math.sin(tempo * 47) * sac
     local hy = CAB_Y + painelY + math.cos(tempo * 39) * sac * 0.7
-    local cheio = CAB_ESCALA * (1 + 0.10 * u)
-    for _, p in ipairs({'fundo', 'rabisco', 'linha'}) do
-        local tag = 'barulho_' .. p
-        setProperty(tag .. '.x', hx - getProperty(tag .. '.width') / 2)
-        setProperty(tag .. '.y', hy - getProperty(tag .. '.height') / 2)
-        setProperty(tag .. '.angle', -6 + math.sin(tempo * 1.3) * 2)
-        local base = p == 'rabisco' and cheio or cheio / 2      -- fundo e linha estao em dobro
-        setProperty(tag .. '.scale.x', base)
-        setProperty(tag .. '.scale.y', base)
+    -- antes de lotar a cara estranha pisca por um instante
+    local estranha = estado == 'over' or (estado == 'normal' and u > 0.72 and tempo % 1.35 < 0.09)
+    setProperty('barulho_cabeca.visible', not estranha)
+    setProperty('barulho_estranha.visible', estranha)
+    local tam = CAB_ESCALA * (1 + 0.08 * u + (estado == 'over' and 0.22 * math.exp(-tempoEstado * 7) + batida * 0.03 or 0))
+    for _, tag in ipairs({'barulho_cabeca', 'barulho_estranha'}) do
+        setProperty(tag .. '.x', hx - CAB * CAB_ESCALA / 2)
+        setProperty(tag .. '.y', hy - CAB * CAB_ESCALA / 2)
+        setProperty(tag .. '.angle', math.sin(tempo * 1.3) * 2.5)
+        setProperty(tag .. '.scale.x', tam)
+        setProperty(tag .. '.scale.y', tam)
     end
-    setProperty('barulho_rabisco.animation.frameIndex', math.floor(u * NIVEIS + 0.5) * 3 + quadro % 3)
+    local nivel = limita(math.floor(u * (NIVEIS - 1) + 0.5), 0, NIVEIS - 1)
+    setProperty('barulho_cabeca.animation.frameIndex', nivel * 8 + math.floor(tempo * 9) % 8)
+    setProperty('barulho_estranha.animation.frameIndex', math.floor(tempo * 11) % ESTRANHA)
 
     -- casa em tinta: entra rapido, e quando ele aguenta o rabisco abre e some
     over = chega(over, estado == 'over' and 1 or 0, estado == 'over' and 9 or 2.6, elapsed)
