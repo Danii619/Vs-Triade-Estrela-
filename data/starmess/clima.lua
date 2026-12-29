@@ -1,0 +1,68 @@
+-- Clima da musica: escurece nas partes calmas, acende e pulsa nas fortes
+local PARTES = {{0, 'calmo'}, {16, 'sobe'}, {32, 'forte'}, {128, 'calmo'}, {152, 'sobe'}, {160, 'forte'}, {216, 'calmo'}, {224, 'solo'}, {232, 'sobe'}, {240, 'forte'}}
+local FIM = 304                -- batida onde a musica acaba
+local ESCURO = 0.3           -- o quanto o cenario escurece na parte calma
+local ESCURO_FORTE = 0.14
+local CORES = {'A97BFF', 'FF8A5C'}  -- luzes que trocam a cada batida
+local PULSO = .24
+local atual, parte, zoomExtra = 0, 'calmo', 0
+
+local function camada(tag, cor, alpha)
+    makeLuaSprite(tag, nil, -400, -400)
+    makeGraphic(tag, screenWidth + 800, screenHeight + 800, cor)
+    setScrollFactor(tag, 0, 0)
+    setObjectCamera(tag, 'camGame')
+    setProperty(tag .. '.alpha', alpha)
+    addLuaSprite(tag, false)
+    -- fica atras dos personagens
+    setObjectOrder(tag, getObjectOrder('dadGroup'))
+end
+
+function onCreatePost()
+    camada('climaEscuro', '1A1030', ESCURO)
+    camada('climaLuz1', CORES[1], 0)
+    camada('climaLuz2', CORES[2], 0)
+    setBlendMode('climaLuz1', 'add')
+    setBlendMode('climaLuz2', 'add')
+end
+
+local function aproxima(v)
+    setProperty('defaultCamZoom', getProperty('defaultCamZoom') + v - zoomExtra)
+    zoomExtra = v
+end
+
+local function muda(nova)
+    parte = nova
+    cancelTween('climaEscuroT')
+    if parte == 'forte' then
+        doTweenAlpha('climaEscuroT', 'climaEscuro', ESCURO_FORTE, 0.25, 'quadOut')
+        cameraFlash('camGame', CORES[1], 0.35, true)
+        aproxima(0)
+    elseif parte == 'solo' then
+        doTweenAlpha('climaEscuroT', 'climaEscuro', ESCURO + 0.12, 0.8, 'quadOut')
+        aproxima(0.12)
+    elseif parte == 'sobe' then
+        doTweenAlpha('climaEscuroT', 'climaEscuro', ESCURO, 0.6, 'quadOut')
+        aproxima(0.06)
+    else
+        doTweenAlpha('climaEscuroT', 'climaEscuro', ESCURO, 0.8, 'quadOut')
+        aproxima(0)
+    end
+end
+
+function onBeatHit()
+    while atual < #PARTES and curBeat >= PARTES[atual + 1][1] do
+        atual = atual + 1
+        if PARTES[atual][2] ~= parte then muda(PARTES[atual][2]) end
+    end
+    if curBeat >= FIM then return end
+    if parte == 'forte' then
+        local luz = 'climaLuz' .. (curBeat % 2 + 1)
+        cancelTween(luz .. 'T')
+        setProperty(luz .. '.alpha', PULSO)
+        doTweenAlpha(luz .. 'T', luz, 0, 60 / curBpm * 1.6, 'quadOut')
+        triggerEvent('Add Camera Zoom', '0.018', '0.022')
+    elseif parte == 'sobe' then
+        triggerEvent('Add Camera Zoom', '0.01', '0.012')
+    end
+end
