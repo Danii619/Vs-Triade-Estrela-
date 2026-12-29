@@ -16,17 +16,9 @@ function onCreate()
     -- -------------------------------------------------------------
     -- CONFIGURAÇÃO DAS SUAS 5 MÚSICAS ENVIADAS
     -- -------------------------------------------------------------
-    if currentSong == 'gohigh' then
-        tituloManual = 'High: Toby Fox MIX'
-        criadorManual = 'Dislamp'
-
-    elseif currentSong == '2hot-danii' then
+    if currentSong == '2hot-danii' then
         tituloManual = '2hot: BF MIX'
         criadorManual = 'RixFX'
-
-    elseif currentSong == 'daniibattle' then
-        tituloManual = 'Dadbattle: 2025 REMIX'
-        criadorManual = 'Sonnah'
 
     elseif currentSong == 'starmess' then
         tituloManual = 'STARMESS'

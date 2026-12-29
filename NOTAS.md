@@ -56,7 +56,7 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 - Menu da historia: `menu_fest.png` + `menucharacters/danii_fest` (o danii_menu e a hand do Danii, animados).
 - Resultado: `registry/players/bf.json` troca o BF pelo Danii no fim da semana (`images/resultScreen/results-danii`). No freeplay continua o BF. Refazer com os sprites novos.
 - Stickers: o pacote se chamava "alt" e o script pede "all"; faltava o jade.png (feito com o icone dela).
-- Loading: a barra segue o carregamento de verdade. Creditos: links "error" abriam pagina invalida. Falta o icone `soul`.
+- Loading: a barra segue o carregamento de verdade. Creditos: links "error" abriam pagina invalida.
 - `data/<musica>/metadata.json`: nota de dificuldade e previa no freeplay.
 
 ## Decisao do Danii (27/12/2026)
@@ -97,7 +97,7 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 ## Semanas (decisao do Danii, 28/12/2026) - vale por cima do que ta escrito antes
 - Fest Day: TutorialDanii, Two Left Feet, Rain Check, Last Drink, Little Flag, One More Thing.
 - Late Night (`weeks/latenight.json`): Stopped Clock (era Relogio Parado), 3 AM Coffee (era Cafe das Tres), Almost Morning (era Quase Manha). So aparece depois de zerar a Fest Day no modo historia (sem botplay nem practice). Nome da semana ainda provisorio.
-- Extras (so freeplay): StarMess, GoHigh, 2Hot-Danii, DaniiBattle.
+- Extras (so freeplay): StarMess, 2Hot-Danii (GoHigh e DaniiBattle sairam em 29/12, com os creditos do Dislamp e do Soultlezz).
 - `weeks/weekList.txt` da a ordem. Dialogos: carro1, carro2, estrada e chegada agora abrem a Two Left Feet; o final fecha a One More Thing.
 - `stages/Danii House.lua`: com o Kin de jogador, os dois Kins ficam do mesmo tamanho e dentro da tela.
 
