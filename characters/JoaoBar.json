@@ -1,0 +1,91 @@
+{
+	"animations": [
+		{
+			"anim": "idle",
+			"name": "idle",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0,
+				0
+			]
+		},
+		{
+			"anim": "singLEFT",
+			"name": "esquerda",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0,
+				0
+			]
+		},
+		{
+			"anim": "singDOWN",
+			"name": "baixo",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0,
+				0
+			]
+		},
+		{
+			"anim": "singUP",
+			"name": "cima",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0,
+				0
+			]
+		},
+		{
+			"anim": "singRIGHT",
+			"name": "direita",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0,
+				0
+			]
+		},
+		{
+			"anim": "brinde",
+			"name": "brinde",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0,
+				0
+			]
+		}
+	],
+	"image": "characters/JoaoBar",
+	"scale": 0.9,
+	"position": [
+		-61,
+		-67
+	],
+	"camera_position": [
+		0,
+		0
+	],
+	"healthicon": "joao",
+	"flip_x": false,
+	"no_antialiasing": false,
+	"healthbar_colors": [
+		107,
+		142,
+		35
+	],
+	"sing_duration": 4,
+	"vocals_file": "",
+	"_editor_isPlayer": false
+}

@@ -404,6 +404,7 @@ function onCreate()
     -- so no modo historia; no freeplay a musica comeca direto
     if not isStoryMode or not (pegarSequencia('inicio') or pegarSequencia('fim')) then return end
     FALAS = carregarFalas()
+    if not FALAS then setVar('dialogoFim', 1) end
 end
 
 function onStartCountdown()
@@ -523,6 +524,7 @@ function onTweenCompleted(tag)
         if fase == 'inicio' then
             startCountdown()
         else
+            setVar('dialogoFim', 1)       -- libera os creditos (data/one-more-thing/creditos.lua)
             endSong()
         end
     end

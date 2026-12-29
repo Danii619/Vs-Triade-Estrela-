@@ -56,7 +56,7 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 - Menu da historia: `menu_fest.png` + `menucharacters/danii_fest` (o danii_menu e a hand do Danii, animados).
 - Resultado: `registry/players/bf.json` troca o BF pelo Danii no fim da semana (`images/resultScreen/results-danii`). No freeplay continua o BF. Refazer com os sprites novos.
 - Stickers: o pacote se chamava "alt" e o script pede "all"; faltava o jade.png (feito com o icone dela).
-- Loading: a barra segue o carregamento de verdade. Creditos: links "error" abriam pagina invalida. Falta o icone `soul`.
+- Loading: a barra segue o carregamento de verdade. Creditos: links "error" abriam pagina invalida.
 - `data/<musica>/metadata.json`: nota de dificuldade e previa no freeplay.
 
 ## Decisao do Danii (27/12/2026)
@@ -97,7 +97,7 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 ## Semanas (decisao do Danii, 28/12/2026) - vale por cima do que ta escrito antes
 - Fest Day: TutorialDanii, Two Left Feet, Rain Check, Last Drink, Little Flag, One More Thing.
 - Late Night (`weeks/latenight.json`): Stopped Clock (era Relogio Parado), 3 AM Coffee (era Cafe das Tres), Almost Morning (era Quase Manha). So aparece depois de zerar a Fest Day no modo historia (sem botplay nem practice). Nome da semana ainda provisorio.
-- Extras (so freeplay): StarMess, GoHigh, 2Hot-Danii, DaniiBattle.
+- Extras (so freeplay): StarMess, 2Hot-Danii (GoHigh e DaniiBattle sairam em 29/12, com os creditos do Dislamp e do Soultlezz).
 - `weeks/weekList.txt` da a ordem. Dialogos: carro1, carro2, estrada e chegada agora abrem a Two Left Feet; o final fecha a One More Thing.
 - `stages/Danii House.lua`: com o Kin de jogador, os dois Kins ficam do mesmo tamanho e dentro da tela.
 
@@ -120,4 +120,11 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 ## Last Drink no bar (branch last-drink)
 
 - Danii do bar (`characters/DaniiBar.json`, atlas `images/characters/DaniiBar.png`): sprite do Danii, com o guaraná simulado em cima do rosa. Poses: idle, singX e `brinde`.
-- `data/last-drink/brinde.lua`: quando o Star Power liga ele estica o copo. Cenário `LastDrinkBar`, com a mesa de frente (`mesa.png`), no estilo da mureta do cenário. Kin e Jade na mesa são provisórios (`LUGARES` no lua do cenário).
+- João do bar (`characters/JoaoBar.json`): sprite do Danii com o mesmo guaraná e as entradas das poses mais bruscas (estica e volta, base presa na mesa).
+- `data/last-drink/brinde.lua`: quando o Star Power liga os dois esticam o copo e brindam. Cenário `LastDrinkBar`, com a mesa de frente (`mesa.png`), no estilo da mureta do cenário. Kin e Jade na mesa são provisórios (`LUGARES` no lua do cenário).
+
+## Créditos do fim
+
+- `data/one-more-thing/creditos.lua`: tela de créditos por equipe, só no modo história, depois do diálogo final da One More Thing. Não aparece no Freeplay. O `scripts/dialogo.lua` avisa com `setVar('dialogoFim', 1)`.
+- Música: `sounds/creditos.ogg` ("One More Lap", lofi feliz original em loop, 102 BPM).
+- Imagens em `images/creditos/` e lista em `data/creditos_tela.lua`, geradas do `data/credits.txt`. Mudou a lista: tem que gerar de novo. O botão CRÉDITOS do menu continua a lista normal da engine.

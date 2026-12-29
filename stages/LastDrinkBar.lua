@@ -40,7 +40,8 @@ end
 
 function onCreatePost()
     for _, c in ipairs({'boyfriend', 'dad'}) do
-        if c == 'dad' or boyfriendName ~= 'DaniiBar' then      -- o Danii do bar ja vem no tamanho certo
+        local nome = c == 'dad' and dadName or boyfriendName
+        if nome ~= 'DaniiBar' and nome ~= 'JoaoBar' then      -- os do bar ja vem no tamanho certo
             setProperty(c .. '.scale.x', 0.54)
             setProperty(c .. '.scale.y', 0.54)
         end
@@ -51,7 +52,9 @@ function onCreatePost()
     setGraphicSize('mesa', 1920, 346)
     updateHitbox('mesa')
     addLuaSprite('mesa', false)
-    setObjectOrder('mesa', getObjectOrder('boyfriendGroup'))
+    local doBar = dadName == 'JoaoBar'
+    setObjectOrder('mesa', getObjectOrder(doBar and 'dadGroup' or 'boyfriendGroup'))   -- os copos apoiam em cima dela
+    if doBar then setProperty('dad.danceEveryNumBeats', 1) end
     if boyfriendName == 'DaniiBar' then setProperty('boyfriend.danceEveryNumBeats', 1) end   -- bate o copo em toda batida
     setProperty('gfGroup.visible', false)
     -- a camera nao passa da borda do desenho
