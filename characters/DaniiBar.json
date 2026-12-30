@@ -65,6 +65,17 @@
 				0,
 				0
 			]
+		},
+		{
+			"anim": "brindeCanta",
+			"name": "cantabrinde",
+			"fps": 12,
+			"loop": false,
+			"indices": [],
+			"offsets": [
+				0,
+				0
+			]
 		}
 	],
 	"vocals_file": "",

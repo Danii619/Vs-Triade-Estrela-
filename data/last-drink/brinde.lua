@@ -1,10 +1,12 @@
 -- Star Power ligou: o Danii e o Joao esticam o copo e brindam
 local DURA = 10 / 12            -- segundos do brinde
-local QUEM = {{'boyfriend', 'DaniiBar', 12, 9}, {'dad', 'JoaoBar', 12, 9}}    -- quem, sprite, quadros por segundo, ultimo quadro
-local resta, ligado = 0, false
+-- quem, sprite, quadros por segundo, ultimo quadro, brinde de boca aberta (se tiver)
+local QUEM = {{'boyfriend', 'DaniiBar', 12, 9, 'brindeCanta'}, {'dad', 'JoaoBar', 12, 9}}
+local BOCA = 0.17               -- quanto a boca fica aberta depois de cada nota (mais que uma semicolcheia, pra nao piscar)
+local resta, ligado, boca = 0, false, 0
 
-local function brinda(q, quadro)
-    playAnim(q[1], 'brinde', true, false, quadro)
+local function brinda(q, anim, quadro)
+    playAnim(q[1], anim, true, false, quadro)
     setProperty(q[1] .. '.specialAnim', true)
 end
 
@@ -12,19 +14,29 @@ local function doBar(q)
     return (q[1] == 'dad' and dadName or boyfriendName) == q[2]
 end
 
+function goodNoteHit(id, lado, tipo, segurada)
+    boca = BOCA
+end
+
+function noteMiss() boca = 0 end
+
 function onUpdatePost(elapsed)
     local star = getVar('starPowerLigado') == 1
-    if star and not ligado then
-        resta = DURA
-        for _, q in ipairs(QUEM) do if doBar(q) then brinda(q, 0) end end
-    end
+    local comecou = star and not ligado
     ligado = star
-    if resta <= 0 then return end
-    resta = resta - elapsed
-    -- se uma nota trocar a pose no meio, volta pro brinde de onde parou
-    for _, q in ipairs(QUEM) do
-        if doBar(q) and getProperty(q[1] .. '.animation.curAnim.name') ~= 'brinde' then
-            brinda(q, math.min(q[4], math.floor((DURA - resta) * q[3])))
+    if comecou then resta = DURA end
+    if resta > 0 then
+        local quadro = math.floor((DURA - resta) * 12 + 0.001)
+        -- troca entre boca aberta e fechada no mesmo quadro; se uma nota trocar a pose, volta de onde parou
+        for _, q in ipairs(QUEM) do
+            if doBar(q) then
+                local anim = (q[5] and boca > 0) and q[5] or 'brinde'
+                if comecou or getProperty(q[1] .. '.animation.curAnim.name') ~= anim then
+                    brinda(q, anim, math.min(q[4], quadro))
+                end
+            end
         end
+        resta = resta - elapsed
     end
+    boca = math.max(0, boca - elapsed)
 end
