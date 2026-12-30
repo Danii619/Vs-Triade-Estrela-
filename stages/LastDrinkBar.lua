@@ -16,9 +16,8 @@ local LUGARES = {
 }
 
 -- Jade: fica na frente da mesa (a mao dela passa da beirada) e atras do Danii.
--- idleA joga a cabeca pra um lado, idleB pro outro; o quadro 0 e o copo batendo na mesa
-local JADE = {x = 1138, y = 358, tam = 0.512, fps = 13}
-local lado = false
+-- animacao do Danii, 8 fps; o quadro 0 e o copo batendo na mesa
+local JADE = {x = 1133, y = 191, tam = 0.4522, fps = 8}
 
 local function poe(tag, x, y)
     makeLuaSprite(tag, P .. tag, x, y)
@@ -61,13 +60,12 @@ function onCreatePost()
     local grupo = doBar and 'dadGroup' or 'boyfriendGroup'
     setObjectOrder('mesa', getObjectOrder(grupo) - 1)   -- os copos apoiam em cima dela
     makeAnimatedLuaSprite('jadeMesa', 'characters/JadeBar', JADE.x, JADE.y)
-    addAnimationByPrefix('jadeMesa', 'idleA', 'idleA', JADE.fps, false)
-    addAnimationByPrefix('jadeMesa', 'idleB', 'idleB', JADE.fps, false)
+    addAnimationByPrefix('jadeMesa', 'idle', 'idle', JADE.fps, false)
     scaleObject('jadeMesa', JADE.tam, JADE.tam)
     setProperty('jadeMesa.color', getColorFromHex(LUZ))
     addLuaSprite('jadeMesa', false)
     setObjectOrder('jadeMesa', getObjectOrder(grupo) - 1)
-    playAnim('jadeMesa', 'idleA', true)
+    playAnim('jadeMesa', 'idle', true)
     if doBar then setProperty('dad.danceEveryNumBeats', 1) end
     if boyfriendName == 'DaniiBar' then setProperty('boyfriend.danceEveryNumBeats', 1) end   -- bate o copo em toda batida
     setProperty('gfGroup.visible', false)
@@ -101,8 +99,7 @@ function onMoveCamera(quem)
 end
 
 local function jadeDanca()
-    lado = not lado
-    playAnim('jadeMesa', lado and 'idleA' or 'idleB', true)
+    playAnim('jadeMesa', 'idle', true)
 end
 
 function onCountdownTick() jadeDanca() end
