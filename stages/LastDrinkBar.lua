@@ -10,15 +10,13 @@ local NUVENS = {
     {'nuvem3', 1210, 65, .35, 18},
 }
 
--- nome, folha, x, y, tamanho, animacao
-local LUGARES = {
-    {'kinMesa', 'characters/NewKin', 206, 246, 0.56, 'idle'}
-}
-
 -- Jade: fica na frente da mesa (a mao dela passa da beirada) e atras do Danii.
 -- animacao do Danii, 11 fps; o quadro 0 e o copo batendo na mesa.
 -- 'idle' normal; 'star' durante o Star Power inteiro (mao no rosto)
 local JADE = {x = 1133, y = 191, tam = 0.4522, fps = 11}
+-- Kin: na outra ponta, atras do Joao, com os bracos na mesa (quadros 1-5 do desenho = idle, 6-9 = Star Power)
+local KIN = {x = 256, y = 155, tam = 0.4522, fps = 11}
+local NA_MESA = {{'jadeMesa', 'characters/JadeBar', JADE}, {'kinMesa', 'characters/KinBar', KIN}}
 
 -- nome, x, y, ponto onde prende (x, y)
 local BANDEIRAS = {
@@ -157,14 +155,6 @@ function onCreate()
     poe('balao', 0, 0)
     setProperty('balao.origin.x', 178)      -- balanca presa na ponta do barbante
     setProperty('balao.origin.y', 770)
-    -- Kin provisorio, so pra guardar o lugar dele na mesa
-    for _, q in ipairs(LUGARES) do
-        makeAnimatedLuaSprite(q[1], q[2], q[3], q[4])
-        addAnimationByPrefix(q[1], 'idle', q[6], 12, false)
-        scaleObject(q[1], q[5], q[5])
-        setProperty(q[1] .. '.color', getColorFromHex(LUZ))
-        addLuaSprite(q[1], false)
-    end
 end
 
 function onCreatePost()
@@ -185,14 +175,17 @@ function onCreatePost()
     -- o -1 e porque tirar o sprite da lista puxa os personagens uma casa pra tras
     local grupo = doBar and 'dadGroup' or 'boyfriendGroup'
     setObjectOrder('mesa', getObjectOrder(grupo) - 1)   -- os copos apoiam em cima dela
-    makeAnimatedLuaSprite('jadeMesa', 'characters/JadeBar', JADE.x, JADE.y)
-    addAnimationByPrefix('jadeMesa', 'idle', 'idle', JADE.fps, false)
-    addAnimationByPrefix('jadeMesa', 'star', 'star', JADE.fps, false)
-    scaleObject('jadeMesa', JADE.tam, JADE.tam)
-    setProperty('jadeMesa.color', getColorFromHex(LUZ))
-    addLuaSprite('jadeMesa', false)
-    setObjectOrder('jadeMesa', getObjectOrder(grupo) - 1)
-    playAnim('jadeMesa', 'idle', true)
+    for _, q in ipairs(NA_MESA) do
+        local tag, c = q[1], q[3]
+        makeAnimatedLuaSprite(tag, q[2], c.x, c.y)
+        addAnimationByPrefix(tag, 'idle', 'idle', c.fps, false)
+        addAnimationByPrefix(tag, 'star', 'star', c.fps, false)
+        scaleObject(tag, c.tam, c.tam)
+        setProperty(tag .. '.color', getColorFromHex(LUZ))
+        addLuaSprite(tag, false)
+        setObjectOrder(tag, getObjectOrder(grupo) - 1)
+        playAnim(tag, 'idle', true)
+    end
     if doBar then setProperty('dad.danceEveryNumBeats', 1) end
     if boyfriendName == 'DaniiBar' then setProperty('boyfriend.danceEveryNumBeats', 1) end   -- bate o copo em toda batida
     setProperty('gfGroup.visible', false)
@@ -214,24 +207,24 @@ function onUpdate(elapsed)
     cenarioVivo()
 end
 
-local jadeStar = false
+local mesaStar = false          -- Jade e Kin: pose de Star Power enquanto ele durar
 
-local function jadeDanca()
-    playAnim('jadeMesa', jadeStar and 'star' or 'idle', true)
+local function mesaDanca()
+    for _, q in ipairs(NA_MESA) do playAnim(q[1], mesaStar and 'star' or 'idle', true) end
 end
 
 -- ligou ou desligou no meio da batida: troca na hora, ja no quadro parado (3), e segue na proxima
-local function jadeOlhaStar()
+local function mesaOlhaStar()
     local star = getVar('starPowerLigado') == 1
-    if star == jadeStar then return end
-    jadeStar = star
-    playAnim('jadeMesa', star and 'star' or 'idle', true, false, 3)
+    if star == mesaStar then return end
+    mesaStar = star
+    for _, q in ipairs(NA_MESA) do playAnim(q[1], star and 'star' or 'idle', true, false, 3) end
 end
 
 -- o Star Power afasta a camera; aqui ela para antes de aparecer a beirada
 local ZOOM_MIN = .74
 function onUpdatePost(elapsed)
-    jadeOlhaStar()
+    mesaOlhaStar()
     if getProperty('camGame.zoom') < ZOOM_MIN then setProperty('camGame.zoom', ZOOM_MIN) end
 end
 
@@ -241,15 +234,12 @@ function onMoveCamera(quem)
     setProperty('camFollow.y', 548)
 end
 
-function onCountdownTick() jadeDanca() end
+function onCountdownTick() mesaDanca() end
 
 function onBeatHit()
-    jadeDanca()
+    mesaDanca()
     tremeu = tempo
     for i = 1, 4 do
         if curBeat >= ACENDE + i - 1 then setProperty('luz' .. i .. '.alpha', 1) end
-    end
-    if curBeat % 2 == 0 then
-        for _, q in ipairs(LUGARES) do playAnim(q[1], 'idle', true) end
     end
 end

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="KinBar.png">
+  <SubTexture name="idle0000" x="0" y="0" width="771" height="800" frameX="-68" frameY="-517" frameWidth="972" frameHeight="1728"/>
+  <SubTexture name="idle0001" x="775" y="0" width="746" height="843" frameX="-78" frameY="-474" frameWidth="972" frameHeight="1728"/>
+  <SubTexture name="idle0002" x="1525" y="0" width="740" height="836" frameX="-82" frameY="-481" frameWidth="972" frameHeight="1728"/>
+  <SubTexture name="idle0003" x="2269" y="0" width="738" height="838" frameX="-83" frameY="-479" frameWidth="972" frameHeight="1728"/>
+  <SubTexture name="idle0004" x="3011" y="0" width="734" height="849" frameX="-85" frameY="-468" frameWidth="972" frameHeight="1728"/>
+  <SubTexture name="star0000" x="0" y="853" width="771" height="800" frameX="-68" frameY="-517" frameWidth="972" frameHeight="1728"/>
+  <SubTexture name="star0001" x="775" y="853" width="746" height="843" frameX="-78" frameY="-474" frameWidth="972" frameHeight="1728"/>
+  <SubTexture name="star0002" x="1525" y="853" width="738" height="838" frameX="-83" frameY="-479" frameWidth="972" frameHeight="1728"/>
+  <SubTexture name="star0003" x="2267" y="853" width="734" height="849" frameX="-85" frameY="-468" frameWidth="972" frameHeight="1728"/>
+</TextureAtlas>
