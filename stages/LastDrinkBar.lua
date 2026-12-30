@@ -16,8 +16,8 @@ local LUGARES = {
 }
 
 -- Jade: fica na frente da mesa (a mao dela passa da beirada) e atras do Danii.
--- animacao do Danii, 8 fps; o quadro 0 e o copo batendo na mesa
-local JADE = {x = 1133, y = 191, tam = 0.4522, fps = 8}
+-- animacao do Danii, 11 fps; o quadro 0 e o copo batendo na mesa
+local JADE = {x = 1133, y = 191, tam = 0.4522, fps = 11}
 
 local function poe(tag, x, y)
     makeLuaSprite(tag, P .. tag, x, y)

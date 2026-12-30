@@ -131,6 +131,6 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 
 ## Last Drink: musica nova e Jade (29/12/2026, branch last-drink, so testado em simulacao)
 - 106 BPM, banda nova. Danii: so os sons que ele renderizou, volume e nada mais (as frases agudas usam as notas graves dele). Joao sem eco e sem dobra. Charts com as mesmas notas, no tempo novo.
-- `images/characters/JadeBar`: os 5 desenhos do Danii (GIF dele), 8 fps, `idle` uma vez por batida, quadro 0 = copo na mesa. O dela e quentao (roxo), os outros tomam guarana. Posicao no `JADE` do `stages/LastDrinkBar.lua`. Falta a pose de Star Power dela e o Kin.
+- `images/characters/JadeBar`: os 5 desenhos do Danii (GIF dele), 11 fps com o mesmo tranco de 25% do Danii, `idle` uma vez por batida, quadro 0 = copo na mesa. O dela e quentao (roxo), os outros tomam guarana. Posicao no `JADE` do `stages/LastDrinkBar.lua`. Falta a pose de Star Power dela e o Kin.
 - Camadas: `getObjectOrder('dadGroup')` direto no `setObjectOrder` deixa o sprite NA FRENTE do oponente, porque tirar da lista puxa os outros. Usar a funcao `logoAtras(tag, alvo)`. Corrigido em 30/12 em todos os `clima.lua`, no `barulho.lua` (casa e redemoinho) e no `starpower.lua` (luz). Ordem conferida simulando a lista da engine, falta ver no jogo.
 - Camera na vez do Danii (x 1000, abre pro lado da Jade): aprovada em 30/12.
