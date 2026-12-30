@@ -14,7 +14,7 @@
 		{
 			"anim": "singLEFT",
 			"name": "esquerda",
-			"fps": 12,
+			"fps": 10,
 			"loop": false,
 			"indices": [],
 			"offsets": [
@@ -25,7 +25,7 @@
 		{
 			"anim": "singDOWN",
 			"name": "baixo",
-			"fps": 12,
+			"fps": 10,
 			"loop": false,
 			"indices": [],
 			"offsets": [
@@ -36,7 +36,7 @@
 		{
 			"anim": "singUP",
 			"name": "cima",
-			"fps": 12,
+			"fps": 10,
 			"loop": false,
 			"indices": [],
 			"offsets": [
@@ -47,7 +47,7 @@
 		{
 			"anim": "singRIGHT",
 			"name": "direita",
-			"fps": 12,
+			"fps": 10,
 			"loop": false,
 			"indices": [],
 			"offsets": [
