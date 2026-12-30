@@ -138,4 +138,4 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 
 ## Last Drink: cenario vivo (30/12, ainda nao subiu)
 Bandeirinhas, balao verde, confete, 4 varais que acendem na batida 136 e tremor de 4 px na mesa (stages/LastDrinkBar.lua). corredor.png sem as bandeirinhas (original no historico do git). Sem por do sol.
-Lampadas agora sao o desenho do Danii. Ele vai desenhar pessoas paradas e o atendente; sem cachorro e sem gente andando.
+Lampadas sao as facetadas do Claude (Danii preferiu essas). Ele vai desenhar pessoas paradas e o atendente; sem cachorro e sem gente andando.
