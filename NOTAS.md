@@ -142,3 +142,4 @@ Lampadas sao as facetadas do Claude (Danii preferiu essas). Ele vai desenhar pes
 
 ## Last Drink: Kin no bar (30/12, ainda nao subiu)
 images/characters/KinBar.png/.xml: desenhos 1-5 = idle, 6-9 = star. KIN = {x 256, y 155} em stages/LastDrinkBar.lua (substitui o Kin provisorio). Video completo com os quatro enviado; falta o Danii aprovar pra subir.
+Sem GF nessa musica (hide_girlfriend no stage, gfVersion vazio). Icone cansado do Joao: no jogo aparece com a vida do jogador acima de 80%; o simulador que nao mostrava. Aprovado e no GitHub (30/12).
