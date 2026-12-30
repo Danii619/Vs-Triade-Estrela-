@@ -3,7 +3,8 @@ local DURA = 10 / 12            -- segundos do brinde
 -- quem, sprite, quadros por segundo, ultimo quadro, brinde de boca aberta (se tiver)
 local QUEM = {{'boyfriend', 'DaniiBar', 12, 9, 'brindeCanta'}, {'dad', 'JoaoBar', 12, 9}}
 local BOCA = 0.17               -- quanto a boca fica aberta depois de cada nota (mais que uma semicolcheia, pra nao piscar)
-local resta, ligado, boca = 0, false, 0
+local TINIR = 0.08              -- quando os copos chegam la na frente: toca o tim-tim
+local resta, ligado, boca, tiniu = 0, false, 0, true
 
 local function brinda(q, anim, quadro)
     playAnim(q[1], anim, true, false, quadro)
@@ -24,7 +25,7 @@ function onUpdatePost(elapsed)
     local star = getVar('starPowerLigado') == 1
     local comecou = star and not ligado
     ligado = star
-    if comecou then resta = DURA end
+    if comecou then resta, tiniu = DURA, false end
     if resta > 0 then
         local quadro = math.floor((DURA - resta) * 12 + 0.001)
         -- troca entre boca aberta e fechada no mesmo quadro; se uma nota trocar a pose, volta de onde parou
@@ -35,6 +36,10 @@ function onUpdatePost(elapsed)
                     brinda(q, anim, math.min(q[4], quadro))
                 end
             end
+        end
+        if not tiniu and DURA - resta >= TINIR then
+            tiniu = true
+            if doBar(QUEM[1]) or doBar(QUEM[2]) then playSound('brinde', 1) end
         end
         resta = resta - elapsed
     end
