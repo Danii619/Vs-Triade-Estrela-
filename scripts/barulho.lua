@@ -53,6 +53,13 @@ local over = 0                  -- 0 a 1: o quanto o mundo ta roxo
 local batida = 0
 local REDE = 2.0                -- tamanho do rabisco
 
+-- poe a camada logo atras do alvo. Se ela ja vem antes na lista, tirar ela puxa o alvo uma casa pra tras
+local function logoAtras(tag, alvo)
+    local a, t = getObjectOrder(alvo), getObjectOrder(tag)
+    if a < 0 or t < 0 then return end
+    setObjectOrder(tag, t < a and a - 1 or a)
+end
+
 local function limita(v, a, b) return math.max(a, math.min(b, v)) end
 local function chega(v, alvo, vel, dt) return v + (alvo - v) * limita(dt * vel, 0, 1) end
 
@@ -102,7 +109,7 @@ function onCreatePost()
         if not string.find(tag, 'Casa', 1, true) then setScrollFactor(tag, 0, 0) end
         setProperty(tag .. '.alpha', 0)
         addLuaSprite(tag, false)
-        setObjectOrder(tag, getObjectOrder('dadGroup'))
+        logoAtras(tag, 'dadGroup')
     end
 
     makeLuaSprite('barulhoClarao', nil, -50, -50)
@@ -176,7 +183,7 @@ local function comecaOver()
     setProperty('camGame.zoom', getProperty('camGame.zoom') + 0.09)
     setProperty('dad.color', getColorFromHex('A77BFF'))
     -- garante que a casa fica logo atras dos personagens
-    for _, tag in ipairs({'barulhoCasa1', 'barulhoCasa2', 'barulhoRede'}) do setObjectOrder(tag, getObjectOrder('dadGroup')) end
+    for _, tag in ipairs({'barulhoCasa1', 'barulhoCasa2', 'barulhoRede'}) do logoAtras(tag, 'dadGroup') end
     estado, tempoEstado, errosOver, textoT, tremida = 'over', 0, 0, 0, 1
     setVar('kinOver', 1)               -- o relogio pira junto (scripts/relogio.lua)
     local agora = getSongPosition() / 1000

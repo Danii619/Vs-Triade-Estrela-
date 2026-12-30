@@ -7,6 +7,13 @@ local CORES = {'A97BFF', 'FF8A5C'}  -- luzes que trocam a cada batida
 local PULSO = .24
 local atual, parte, zoomExtra = 0, 'calmo', 0
 
+-- poe a camada logo atras do alvo. Se ela ja vem antes na lista, tirar ela puxa o alvo uma casa pra tras
+local function logoAtras(tag, alvo)
+    local a, t = getObjectOrder(alvo), getObjectOrder(tag)
+    if a < 0 or t < 0 then return end
+    setObjectOrder(tag, t < a and a - 1 or a)
+end
+
 local function camada(tag, cor, alpha)
     makeLuaSprite(tag, nil, -400, -400)
     makeGraphic(tag, screenWidth + 800, screenHeight + 800, cor)
@@ -15,7 +22,7 @@ local function camada(tag, cor, alpha)
     setProperty(tag .. '.alpha', alpha)
     addLuaSprite(tag, false)
     -- fica atras dos personagens
-    setObjectOrder(tag, getObjectOrder('dadGroup'))
+    logoAtras(tag, 'dadGroup')
 end
 
 function onCreatePost()

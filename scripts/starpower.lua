@@ -99,6 +99,13 @@ local TUT_ATIVA = 50250   -- liga o Star Power
 local TUT_FIM = 94200     -- a barra zera junto com o fim da música
 
 -- O Star Power e do Danii: jogando com outro personagem ele nem carrega
+-- poe a camada logo atras do alvo. Se ela ja vem antes na lista, tirar ela puxa o alvo uma casa pra tras
+local function logoAtras(tag, alvo)
+    local a, t = getObjectOrder(alvo), getObjectOrder(tag)
+    if a < 0 or t < 0 then return end
+    setObjectOrder(tag, t < a and a - 1 or a)
+end
+
 local function desligar()
     for _, f in ipairs({'onBeatHit', 'goodNoteHit', 'noteMiss', 'onUpdate', 'onUpdatePost', 'onTweenCompleted', 'onTimerCompleted'}) do
         _G[f] = nil
@@ -207,13 +214,13 @@ function onCreatePost()
     setBlendMode('luzTom', 'add')
     setProperty('luzTom.alpha', 0)
     addLuaSprite('luzTom', false)
-    setObjectOrder('luzTom', getObjectOrder(naFrenteDaLuz))
+    logoAtras('luzTom', naFrenteDaLuz)
     if temFaixas then
         for i = 1, 2 do
             makeLuaSprite('luzFaixas' .. i, 'starpower/luz_faixas' .. i, -100, -100)
             setProperty('luzFaixas' .. i .. '.alpha', 0)
             addLuaSprite('luzFaixas' .. i, false)
-            setObjectOrder('luzFaixas' .. i, getObjectOrder(naFrenteDaLuz))
+            logoAtras('luzFaixas' .. i, naFrenteDaLuz)
         end
     end
 
