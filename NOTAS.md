@@ -137,5 +137,5 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 - Brinde: o Danii tem duas versoes, `brinde` e `brindeCanta` (boca aberta, desenho dele de 30/12). O `brinde.lua` abre a boca quando ele acerta nota e fecha na pausa. Falta gravar com o Kin.
 
 ## Last Drink: cenario vivo (30/12, ainda nao subiu)
-Bandeirinhas, balao verde, confete, 4 varais que acendem na batida 136 e tremor de 4 px na mesa (stages/LastDrinkBar.lua). corredor.png sem as bandeirinhas (original no historico do git). Sem por do sol.
+Bandeirinhas, balao verde, confete parado (Danii nao gostou dele voando), 4 varais que acendem na batida 136 e tremor de 4 px na mesa (stages/LastDrinkBar.lua). corredor.png sem as bandeirinhas (original no historico do git). Sem por do sol.
 Lampadas sao as facetadas do Claude (Danii preferiu essas). Ele vai desenhar pessoas paradas e o atendente; sem cachorro e sem gente andando.

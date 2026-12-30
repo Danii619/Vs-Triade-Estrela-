@@ -102,10 +102,9 @@ local CONFETES = {
     {2, 0.364, 599, 0.47, 0.62, 5.49},
 }
 
--- cenario vivo: vento, lampadas, confete e a mesa tremendo na batida
+-- cenario vivo: vento, lampadas, confete parado e a mesa tremendo na batida
 local VENTO_A_CADA = 9          -- segundos entre as rajadas
 local ACENDE = 136              -- batida do ultimo refrao: as lampadas acendem do fundo pra frente
-local andado = 0                -- quanto o vento ja empurrou o confete
 local tremeu = -9               -- hora da ultima batida
 
 local function rajada(t)
@@ -113,7 +112,7 @@ local function rajada(t)
     return math.max(0, math.sin(t * 2 * math.pi / VENTO_A_CADA)) ^ 6
 end
 
-local function cenarioVivo(elapsed)
+local function cenarioVivo()
     for i, f in ipairs(BANDEIRAS) do
         local g = rajada(tempo - math.abs(f[2] - 40) / 1400)      -- a rajada corre pelo corredor
         local a = 4 * math.sin(tempo * 2.6 + i * 1.7) + g * (10 + 9 * math.sin(tempo * 11 + i))
@@ -121,16 +120,6 @@ local function cenarioVivo(elapsed)
     end
     local g = rajada(tempo - .7)
     setProperty('balaoVerde.angle', 2.2 * math.sin(tempo * 1.4 + 1) + 4 * g)
-    andado = andado + elapsed * (4 + 190 * rajada(tempo))
-    for i, c in ipairs(CONFETES) do
-        local y = c[3]
-        local meia = 55 + (y - 565) * 2.9                          -- largura do chao nessa altura
-        local u = (c[2] + andado * c[5] / 900) % 1
-        local voa = rajada(tempo) * math.abs(math.sin(tempo * 7 + c[6])) * 22 * c[4]
-        setProperty('confete' .. i .. '.x', 960 - meia + u * meia * 2)
-        setProperty('confete' .. i .. '.y', y - voa)
-        setProperty('confete' .. i .. '.angle', math.deg(c[6]) + andado * c[5] * 1.5)
-    end
     local k = math.max(0, 1 - (tempo - tremeu) / 0.14)
     setProperty('mesa.y', 742 - 4 * k)
 end
@@ -146,8 +135,10 @@ function onCreate()
     poe('corredor', 0, 0)
     for i, c in ipairs(CONFETES) do
         local tag = 'confete' .. i
-        makeLuaSprite(tag, P .. 'confete' .. c[1], -50, c[3])
+        local meia = 55 + (c[3] - 565) * 2.9                      -- largura do chao nessa altura
+        makeLuaSprite(tag, P .. 'confete' .. c[1], 960 - meia + c[2] * meia * 2, c[3])
         scaleObject(tag, c[4], c[4])
+        setProperty(tag .. '.angle', math.deg(c[6]))
         addLuaSprite(tag, false)
     end
     poe('balaoVerde', 1081, 469)
@@ -220,7 +211,7 @@ function onUpdate(elapsed)
         local anda = math.min(tempo * math.abs(n[4]), n[5])
         setProperty(n[1] .. '.x', n[2] + (n[4] < 0 and -anda or anda))
     end
-    cenarioVivo(elapsed)
+    cenarioVivo()
 end
 
 local jadeStar = false
