@@ -21,7 +21,37 @@ end
 
 function noteMiss() boca = 0 end
 
+-- acabou a ultima nota: um brinde de despedida e os dois viram o copo ate a musica acabar
+local FIM, GOLE = 96600, 0.9    -- quando comeca o brinde final (ms) e quanto depois eles comecam a beber
+local CAMERA = 916              -- no meio, pra aparecer os dois
+local final, t, tim, bebe = false, 0, false, false
+
+local function osDois(anim)
+    for _, q in ipairs(QUEM) do
+        if doBar(q) then brinda(q, anim, 0) end
+    end
+end
+
+local function despedida(elapsed)
+    if not final then
+        final, resta = true, 0
+        setProperty('isCameraOnForcedPos', true)
+        setProperty('camFollow.x', CAMERA)
+        osDois('brinde')
+    end
+    t = t + elapsed
+    if not tim and t >= TINIR then
+        tim = true
+        playSound('brinde', 1); playSound('brinde', 1)
+    end
+    if not bebe and t >= GOLE then
+        bebe = true
+        osDois('gole')
+    end
+end
+
 function onUpdatePost(elapsed)
+    if getSongPosition() >= FIM then despedida(elapsed) return end
     local star = getVar('starPowerLigado') == 1
     local comecou = star and not ligado
     ligado = star

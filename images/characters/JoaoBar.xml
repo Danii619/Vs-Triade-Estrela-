@@ -31,4 +31,20 @@
   <SubTexture name="brinde0007" x="3236" y="904" width="395" height="428" frameX="-61" frameY="-56" frameWidth="550" frameHeight="512"/>
   <SubTexture name="brinde0008" x="0" y="1339" width="399" height="436" frameX="-57" frameY="-61" frameWidth="550" frameHeight="512"/>
   <SubTexture name="brinde0009" x="403" y="1339" width="395" height="441" frameX="-61" frameY="-56" frameWidth="550" frameHeight="512"/>
+  <SubTexture name="gole0000" x="0" y="1788" width="363" height="415" frameX="-61" frameY="-69" frameWidth="550" frameHeight="512"/>
+  <SubTexture name="gole0001" x="367" y="1788" width="364" height="422" frameX="-61" frameY="-62" frameWidth="550" frameHeight="512"/>
+  <SubTexture name="gole0002" x="735" y="1788" width="363" height="428" frameX="-61" frameY="-56" frameWidth="550" frameHeight="512"/>
+  <SubTexture name="gole0003" x="1102" y="1788" width="363" height="428" frameX="-61" frameY="-56" frameWidth="550" frameHeight="512"/>
+  <SubTexture name="gole0004" x="1469" y="1788" width="363" height="428" frameX="-61" frameY="-56" frameWidth="550" frameHeight="512"/>
+  <SubTexture name="gole0005" x="1836" y="1788" width="363" height="428" frameX="-61" frameY="-56" frameWidth="550" frameHeight="512"/>
+  <SubTexture name="gole0006" x="2203" y="1788" width="363" height="428" frameX="-61" frameY="-56" frameWidth="550" frameHeight="512"/>
+  <SubTexture name="gole0007" x="2570" y="1788" width="363" height="428" frameX="-61" frameY="-56" frameWidth="550" frameHeight="512"/>
+  <SubTexture name="gole0008" x="2937" y="1788" width="363" height="428" frameX="-61" frameY="-56" frameWidth="550" frameHeight="512"/>
+  <SubTexture name="gole0009" x="3304" y="1788" width="363" height="428" frameX="-61" frameY="-56" frameWidth="550" frameHeight="512"/>
+  <SubTexture name="gole0010" x="3671" y="1788" width="363" height="428" frameX="-61" frameY="-56" frameWidth="550" frameHeight="512"/>
+  <SubTexture name="gole0011" x="0" y="2220" width="363" height="428" frameX="-61" frameY="-56" frameWidth="550" frameHeight="512"/>
+  <SubTexture name="gole0012" x="367" y="2220" width="363" height="428" frameX="-61" frameY="-56" frameWidth="550" frameHeight="512"/>
+  <SubTexture name="gole0013" x="734" y="2220" width="363" height="428" frameX="-61" frameY="-56" frameWidth="550" frameHeight="512"/>
+  <SubTexture name="gole0014" x="1101" y="2220" width="363" height="428" frameX="-61" frameY="-56" frameWidth="550" frameHeight="512"/>
+  <SubTexture name="gole0015" x="1468" y="2220" width="363" height="428" frameX="-61" frameY="-56" frameWidth="550" frameHeight="512"/>
 </TextureAtlas>
