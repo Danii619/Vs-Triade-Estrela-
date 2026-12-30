@@ -39,7 +39,7 @@ function onUpdatePost(elapsed)
         end
         if not tiniu and DURA - resta >= TINIR then
             tiniu = true
-            if doBar(QUEM[1]) or doBar(QUEM[2]) then playSound('brinde', 1) end
+            if doBar(QUEM[1]) or doBar(QUEM[2]) then playSound('brinde', 1); playSound('brinde', 1) end
         end
         resta = resta - elapsed
     end
