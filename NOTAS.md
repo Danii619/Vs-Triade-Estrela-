@@ -135,3 +135,7 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 - Camadas: `getObjectOrder('dadGroup')` direto no `setObjectOrder` deixa o sprite NA FRENTE do oponente, porque tirar da lista puxa os outros. Usar a funcao `logoAtras(tag, alvo)`. Corrigido em 30/12 em todos os `clima.lua`, no `barulho.lua` (casa e redemoinho) e no `starpower.lua` (luz). Ordem conferida simulando a lista da engine, falta ver no jogo.
 - Camera na vez do Danii (x 1000, abre pro lado da Jade): aprovada em 30/12.
 - Brinde: o Danii tem duas versoes, `brinde` e `brindeCanta` (boca aberta, desenho dele de 30/12). O `brinde.lua` abre a boca quando ele acerta nota e fecha na pausa. Falta gravar com o Kin.
+
+## Last Drink: cenario vivo (30/12, ainda nao subiu)
+Bandeirinhas, balao verde, confete, 4 varais que acendem na batida 136 e tremor de 4 px na mesa (stages/LastDrinkBar.lua). corredor.png sem as bandeirinhas (original no historico do git). Sem por do sol.
+Falta o Danii desenhar: gente passando, barraca com atendente, cachorro caramelo.
