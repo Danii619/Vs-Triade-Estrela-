@@ -22,7 +22,7 @@ end
 function noteMiss() boca = 0 end
 
 -- acabou a ultima nota: um brinde de despedida e os dois viram o copo ate a musica acabar
-local FIM, GOLE = 96600, 0.9    -- quando comeca o brinde final (ms) e quanto depois eles comecam a beber
+local FIM, GOLE = 96600, 1.75   -- quando comeca o brinde final (ms) e quanto depois eles bebem (copo na boca no acorde final)
 local CAMERA = 916              -- no meio, pra aparecer os dois
 local final, t, tim, bebe = false, 0, false, false
 
