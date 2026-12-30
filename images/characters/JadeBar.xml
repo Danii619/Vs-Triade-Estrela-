@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <TextureAtlas imagePath="JadeBar.png">
-  <SubTexture name="idle0000" x="0" y="0" width="752" height="781" frameX="-142" frameY="-541" frameWidth="972" frameHeight="1728"/>
-  <SubTexture name="idle0001" x="756" y="0" width="731" height="812" frameX="-158" frameY="-513" frameWidth="972" frameHeight="1728"/>
-  <SubTexture name="idle0002" x="1491" y="0" width="724" height="808" frameX="-167" frameY="-516" frameWidth="972" frameHeight="1728"/>
-  <SubTexture name="idle0003" x="2219" y="0" width="723" height="809" frameX="-167" frameY="-515" frameWidth="972" frameHeight="1728"/>
-  <SubTexture name="idle0004" x="2946" y="0" width="718" height="819" frameX="-170" frameY="-506" frameWidth="972" frameHeight="1728"/>
+  <SubTexture name="idle0000" x="0" y="0" width="754" height="783" frameX="-141" frameY="-540" frameWidth="972" frameHeight="1728"/>
+  <SubTexture name="idle0001" x="758" y="0" width="733" height="814" frameX="-157" frameY="-512" frameWidth="972" frameHeight="1728"/>
+  <SubTexture name="idle0002" x="1495" y="0" width="726" height="810" frameX="-166" frameY="-515" frameWidth="972" frameHeight="1728"/>
+  <SubTexture name="idle0003" x="2225" y="0" width="725" height="811" frameX="-166" frameY="-514" frameWidth="972" frameHeight="1728"/>
+  <SubTexture name="idle0004" x="2954" y="0" width="720" height="821" frameX="-169" frameY="-505" frameWidth="972" frameHeight="1728"/>
 </TextureAtlas>
