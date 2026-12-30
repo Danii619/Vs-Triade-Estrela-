@@ -12,9 +12,13 @@ local NUVENS = {
 
 -- nome, folha, x, y, tamanho, animacao
 local LUGARES = {
-    {'kinMesa', 'characters/NewKin', 206, 246, 0.56, 'idle'},
-    {'jadeMesa', 'characters/car-jade', 1118, 337, 0.55, 'idle'}
+    {'kinMesa', 'characters/NewKin', 206, 246, 0.56, 'idle'}
 }
+
+-- Jade: fica na frente da mesa (a mao dela passa da beirada) e atras do Danii.
+-- idleA joga a cabeca pra um lado, idleB pro outro; o quadro 0 e o copo batendo na mesa
+local JADE = {x = 1138, y = 358, tam = 0.512, fps = 13}
+local lado = false
 
 local function poe(tag, x, y)
     makeLuaSprite(tag, P .. tag, x, y)
@@ -28,7 +32,7 @@ function onCreate()
     poe('balao', 0, 0)
     setProperty('balao.origin.x', 178)      -- balanca presa na ponta do barbante
     setProperty('balao.origin.y', 770)
-    -- Kin e Jade provisorios, so pra guardar o lugar deles na mesa
+    -- Kin provisorio, so pra guardar o lugar dele na mesa
     for _, q in ipairs(LUGARES) do
         makeAnimatedLuaSprite(q[1], q[2], q[3], q[4])
         addAnimationByPrefix(q[1], 'idle', q[6], 12, false)
@@ -53,7 +57,17 @@ function onCreatePost()
     updateHitbox('mesa')
     addLuaSprite('mesa', false)
     local doBar = dadName == 'JoaoBar'
-    setObjectOrder('mesa', getObjectOrder(doBar and 'dadGroup' or 'boyfriendGroup'))   -- os copos apoiam em cima dela
+    -- o -1 e porque tirar o sprite da lista puxa os personagens uma casa pra tras
+    local grupo = doBar and 'dadGroup' or 'boyfriendGroup'
+    setObjectOrder('mesa', getObjectOrder(grupo) - 1)   -- os copos apoiam em cima dela
+    makeAnimatedLuaSprite('jadeMesa', 'characters/JadeBar', JADE.x, JADE.y)
+    addAnimationByPrefix('jadeMesa', 'idleA', 'idleA', JADE.fps, false)
+    addAnimationByPrefix('jadeMesa', 'idleB', 'idleB', JADE.fps, false)
+    scaleObject('jadeMesa', JADE.tam, JADE.tam)
+    setProperty('jadeMesa.color', getColorFromHex(LUZ))
+    addLuaSprite('jadeMesa', false)
+    setObjectOrder('jadeMesa', getObjectOrder(grupo) - 1)
+    playAnim('jadeMesa', 'idleA', true)
     if doBar then setProperty('dad.danceEveryNumBeats', 1) end
     if boyfriendName == 'DaniiBar' then setProperty('boyfriend.danceEveryNumBeats', 1) end   -- bate o copo em toda batida
     setProperty('gfGroup.visible', false)
@@ -80,13 +94,21 @@ function onUpdatePost(elapsed)
     if getProperty('camGame.zoom') < ZOOM_MIN then setProperty('camGame.zoom', ZOOM_MIN) end
 end
 
--- na vez do Joao ela abre pro lado do Kin; na do Danii fica no meio
+-- na vez do Joao ela abre pro lado do Kin; na do Danii, pro lado da Jade
 function onMoveCamera(quem)
-    setProperty('camFollow.x', quem == 'boyfriend' and 922 or 832)
+    setProperty('camFollow.x', quem == 'boyfriend' and 1000 or 832)
     setProperty('camFollow.y', 548)
 end
 
+local function jadeDanca()
+    lado = not lado
+    playAnim('jadeMesa', lado and 'idleA' or 'idleB', true)
+end
+
+function onCountdownTick() jadeDanca() end
+
 function onBeatHit()
+    jadeDanca()
     if curBeat % 2 == 0 then
         for _, q in ipairs(LUGARES) do playAnim(q[1], 'idle', true) end
     end

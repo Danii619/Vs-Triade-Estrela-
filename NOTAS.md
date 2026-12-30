@@ -70,7 +70,7 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 - Respingo do Sick: lascas angulares em `images/noteSplashes/noteSplashes` (troca o padrao da engine). Pega a cor da seta e doura no Star Power.
 - Tocando Agora: `scripts/songCredit.lua` usa `images/tocandoAgora/<pasta da musica>.png` com o disco girando. Musica nova sem placa cai na caixinha com texto.
 - Camera: `scripts/camera.lua` limita a vista pra nao aparecer borda.
-- Last Drink (94 BPM, Re menor) no lugar da Saideira. A GF dela e `partners-jade`: a Jade recortada do `partners`, porque o Joao e o oponente.
+- Last Drink (106 BPM desde 29/12, Re menor) no lugar da Saideira. A GF dela e `partners-jade`: a Jade recortada do `partners`, porque o Joao e o oponente.
 
 ## Cuidados com a engine (P-Slice 3.4.2)
 - `addAnimation` NAO funciona em folha de quadros aberta com `loadGraphic(tag, img, w, h)`: ela chama `addByIndices` sem prefixo, a animacao nao e criada e pode dar erro. Usar `setProperty(tag .. '.animation.frameIndex', n)`.
@@ -128,3 +128,8 @@ Engine: P-Slice (fork do Psych 1.0). Danii = BF, Kin = Dad, irmãos.
 - `data/one-more-thing/creditos.lua`: tela de créditos por equipe, só no modo história, depois do diálogo final da One More Thing. Não aparece no Freeplay. O `scripts/dialogo.lua` avisa com `setVar('dialogoFim', 1)`.
 - Música: `sounds/creditos.ogg` ("One More Lap", lofi feliz original em loop, 102 BPM).
 - Imagens em `images/creditos/` e lista em `data/creditos_tela.lua`, geradas do `data/credits.txt`. Mudou a lista: tem que gerar de novo. O botão CRÉDITOS do menu continua a lista normal da engine.
+
+## Last Drink: musica nova e Jade (29/12/2026, branch last-drink, so testado em simulacao)
+- 106 BPM, banda nova. Danii: so os sons que ele renderizou, volume e nada mais (as frases agudas usam as notas graves dele). Joao sem eco e sem dobra. Charts com as mesmas notas, no tempo novo.
+- `images/characters/JadeBar`: desenho do Danii em 14 quadros. `idleA`/`idleB` alternam por batida, 13 fps, quadro 0 = copo na mesa. Posicao no `JADE` do `stages/LastDrinkBar.lua`. Falta a pose de Star Power dela e o Kin.
+- Camadas: `getObjectOrder('dadGroup')` direto no `setObjectOrder` deixa o sprite NA FRENTE do oponente, porque tirar da lista puxa os outros. Usar `- 1`. Corrigido na Last Drink; conferir os outros `clima.lua`.

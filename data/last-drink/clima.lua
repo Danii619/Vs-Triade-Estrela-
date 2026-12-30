@@ -14,8 +14,8 @@ local function camada(tag, cor, alpha)
     setObjectCamera(tag, 'camGame')
     setProperty(tag .. '.alpha', alpha)
     addLuaSprite(tag, false)
-    -- fica atras dos personagens
-    setObjectOrder(tag, getObjectOrder('dadGroup'))
+    -- fica atras de todo mundo da mesa (o Kin e o primeiro da fila)
+    setObjectOrder(tag, getObjectOrder('kinMesa'))
 end
 
 function onCreatePost()
