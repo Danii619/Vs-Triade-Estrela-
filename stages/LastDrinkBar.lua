@@ -16,7 +16,8 @@ local LUGARES = {
 }
 
 -- Jade: fica na frente da mesa (a mao dela passa da beirada) e atras do Danii.
--- animacao do Danii, 11 fps; o quadro 0 e o copo batendo na mesa
+-- animacao do Danii, 11 fps; o quadro 0 e o copo batendo na mesa.
+-- 'idle' normal; 'star' durante o Star Power inteiro (mao no rosto)
 local JADE = {x = 1133, y = 191, tam = 0.4522, fps = 11}
 
 local function poe(tag, x, y)
@@ -61,6 +62,7 @@ function onCreatePost()
     setObjectOrder('mesa', getObjectOrder(grupo) - 1)   -- os copos apoiam em cima dela
     makeAnimatedLuaSprite('jadeMesa', 'characters/JadeBar', JADE.x, JADE.y)
     addAnimationByPrefix('jadeMesa', 'idle', 'idle', JADE.fps, false)
+    addAnimationByPrefix('jadeMesa', 'star', 'star', JADE.fps, false)
     scaleObject('jadeMesa', JADE.tam, JADE.tam)
     setProperty('jadeMesa.color', getColorFromHex(LUZ))
     addLuaSprite('jadeMesa', false)
@@ -86,9 +88,24 @@ function onUpdate(elapsed)
     end
 end
 
+local jadeStar = false
+
+local function jadeDanca()
+    playAnim('jadeMesa', jadeStar and 'star' or 'idle', true)
+end
+
+-- ligou ou desligou no meio da batida: troca na hora, ja no quadro parado (3), e segue na proxima
+local function jadeOlhaStar()
+    local star = getVar('starPowerLigado') == 1
+    if star == jadeStar then return end
+    jadeStar = star
+    playAnim('jadeMesa', star and 'star' or 'idle', true, false, 3)
+end
+
 -- o Star Power afasta a camera; aqui ela para antes de aparecer a beirada
 local ZOOM_MIN = .74
 function onUpdatePost(elapsed)
+    jadeOlhaStar()
     if getProperty('camGame.zoom') < ZOOM_MIN then setProperty('camGame.zoom', ZOOM_MIN) end
 end
 
@@ -96,10 +113,6 @@ end
 function onMoveCamera(quem)
     setProperty('camFollow.x', quem == 'boyfriend' and 1000 or 832)
     setProperty('camFollow.y', 548)
-end
-
-local function jadeDanca()
-    playAnim('jadeMesa', 'idle', true)
 end
 
 function onCountdownTick() jadeDanca() end
