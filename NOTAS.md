@@ -146,7 +146,7 @@ Sem GF nessa musica (hide_girlfriend no stage, gfVersion vazio). Icone cansado d
 - Last Drink tem game over proprio: `characters/DaniiBarMorte.json` (16 fps; `firstDeath` com 60 quadros = 3,75 s dos gritos; `deathLoop` com 20 = 2 batidas de 96 BPM).
 
 ## Back Seat e os 3 blocos (31/12/2026, branch back-seat, falta testar no jogo)
-- Semanas: Fest Morning (`weeks/morning.json`: TutorialDanii, Back Seat), Fest Day (Two Left Feet, Rain Check, Last Drink, Little Flag, One More Thing) e Late Night. Fest Morning e Fest Day ja abrem liberadas; a Late Night segue pedindo a Fest Day.
+- Semanas: Early Morning (`weeks/morning.json`: TutorialDanii, Back Seat), Fest Day (Two Left Feet, Rain Check, Last Drink, Little Flag, One More Thing) e Late Night. Early Morning e Fest Day ja abrem liberadas; a Late Night segue pedindo a Fest Day.
 - Back Seat (124 BPM, Sol maior, 1:43): Danii x Joao, Jade e Kin dentro da Meriva. Voz do Danii ainda provisoria (ele vai renderizar do FLM) e sprites provisorios (os da Last Drink).
 - `stages/Meriva.lua`: camadas em `images/Meriva` (1920x1080), paisagem andando em perspectiva, volante e retrovisor. `data/back-seat/carro.lua`: quem canta (lista VOZES), camera, cor da barra e a bronca da Jade em 1:13. As notas dos oponentes sao "No Animation": quem mexe os tres e a lista VOZES, em ms.
 - A gravacao da Jade (bronca) ja vem dentro do `Voices-Opponent.ogg`.
