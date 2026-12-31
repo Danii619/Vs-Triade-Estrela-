@@ -243,7 +243,8 @@ function onCreatePost()
         setProperty('tutEscuro.alpha', 0)
         addLuaSprite('tutEscuro', false)          -- atras das setas e da cabeca: as duas ficam acesas
         local celular = buildTarget == 'android' or buildTarget == 'ios'
-        makeLuaSprite('tutTexto', PASTA_CABECA .. (celular and 'tutorial_cel' or 'tutorial_pc'), 0, 0)
+        makeLuaSprite('tutTexto', nil, 0, 0)
+        loadGraphic('tutTexto', PASTA_CABECA .. (celular and 'tutorial_cel' or 'tutorial_pc'), 736, 232)   -- 4 quadros, um por batida
         setObjectCamera('tutTexto', 'hud')
         screenCenter('tutTexto', 'x')
         setProperty('tutTexto.alpha', 0)
@@ -587,8 +588,9 @@ function rodarTutorial(elapsed)
         local suave = tutTela * tutTela * (3 - 2 * tutTela)
         setProperty('tutEscuro.alpha', TUT_ESCURO * suave)
         setProperty('tutTexto.alpha', suave)
-        setProperty('tutTexto.y', 300 + 24 * (1 - suave))
+        setProperty('tutTexto.y', 244 + 24 * (1 - suave))
     end
+    if tutTela > 0 then setProperty('tutTexto.animation.frameIndex', math.floor(pos / crochet) % 4) end
 end
 
 function onUpdate(elapsed)

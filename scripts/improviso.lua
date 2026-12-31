@@ -10,10 +10,6 @@ local POSES = {[0] = 'singLEFT', 'singDOWN', 'singUP', 'singRIGHT'}
 local IMA = 45                  -- apertou ate isto (ms) antes da batida: espera ela
 -- e sai no maximo uma nota por semicolcheia, entao metralhar tecla vira arpejo
 
--- FREESTYLE! embaixo das setas do jogador (images/starpower/freestyle)
-local FREE_LARGURA = 330
-local FREE_GRANDE = 1.7         -- entra maior e assenta
-
 -- as 4 setas em cada acorde, da mais grave pra mais aguda
 local ACORDES = {
     C = {55, 60, 64, 67}, Cm = {55, 60, 63, 67}, ['C#sus'] = {56, 61, 63, 68}, ['C#'] = {56, 61, 65, 68},
@@ -57,8 +53,6 @@ local musica = nil
 local ultimo = -1               -- ultima semicolcheia que ja teve voz
 local fila = nil                -- nota esperando a batida: {seta, semicolcheia, soltou}
 local soltaEm = {}              -- soltou antes de soar: canta curtinho e some
-local livre = -1                -- tempo do FREESTYLE! na tela (-1 = fora)
-local freeEscala = 1
 
 function onCreatePost()
     musica = MUSICAS[songPath]
@@ -78,14 +72,6 @@ function onCreatePost()
     end
     runHaxeCode(ACENDE)
     setVar('improvisoTem', 1)       -- scripts/starpower.lua espera o jogador ligar
-
-    makeLuaSprite('freestyle', 'starpower/freestyle', 0, 0)
-    setObjectCamera('freestyle', 'hud')
-    setGraphicSize('freestyle', FREE_LARGURA)
-    updateHitbox('freestyle')
-    freeEscala = getProperty('freestyle.scale.x')
-    setProperty('freestyle.alpha', 0)
-    addLuaSprite('freestyle', false)                                     -- atras das notas
 end
 
 local function ligado() return harmonia and getVar('starPowerLigado') == 1 end
@@ -108,33 +94,6 @@ local function ghost(liga)
     end
 end
 
--- segue o balanco das setas, entra grande e pulsa na batida
-local function animarFreestyle(dt)
-    if ligado() then
-        livre = math.max(livre, 0) + dt
-    elseif livre >= 0 then
-        local a = getProperty('freestyle.alpha') - dt / 0.2
-        setProperty('freestyle.alpha', math.max(a, 0))
-        if a <= 0 then livre = -1 end
-        return
-    else
-        return
-    end
-    local k = math.min(livre / 0.30, 1) - 1
-    local escala = 1 + (FREE_GRANDE - 1) * k * k
-    local batida = (getSongPosition() / crochet) % 1
-    if livre > 0.30 then escala = 1 + 0.05 * math.exp(-batida * 6) end
-    local x = 0
-    for i = 4, 7 do x = x + getPropertyFromGroup('strumLineNotes', i, 'x') / 4 end
-    local y = getPropertyFromGroup('strumLineNotes', 4, 'y')
-    y = downscroll and y - getProperty('freestyle.height') - 14 or y + (middlescroll and 164 or 124)
-    setProperty('freestyle.x', x + 56 - FREE_LARGURA / 2)
-    setProperty('freestyle.y', y)
-    setProperty('freestyle.alpha', math.min(livre / 0.12, 1))
-    setProperty('freestyle.scale.x', freeEscala * escala)
-    setProperty('freestyle.scale.y', freeEscala * escala)
-end
-
 local function passoMs() return crochet / 4 end
 
 -- canta a seta no acorde daquela semicolcheia
@@ -151,10 +110,9 @@ local function cantar(seta, passo, soltou)
     ultimo = passo
 end
 
-function onUpdatePost(elapsed)
+function onUpdatePost()
     if not harmonia then return end
     ghost(ligado())
-    animarFreestyle(elapsed)
     if not ligado() then
         fila = nil
         ultimo = -1
