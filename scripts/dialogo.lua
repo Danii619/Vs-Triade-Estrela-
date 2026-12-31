@@ -15,11 +15,17 @@ local ARTES = {
     joao  = 'dialogue/joao-dialogue',
     jade  = 'dialogue/jade-dialogue',
 }
+-- expressoes dos retratos novos. A primeira e a normal; na fala: exp = "zoando".
+-- quem nao ta aqui ainda usa o retrato antigo, com uma animacao so ('idle')
+local EXPRESSOES = {
+    joao = {'serio', 'indignado', 'zoando'},
+}
+local FPS_EXPRESSAO = 8
 local PERSONAGENS       = {'danii', 'joao', 'jade'}
 local ESCALA_PERSONAGEM = 0.5
 local POSICOES = {
     danii = {x = 60,  y = -200},
-    joao  = {x = 680, y = -200},
+    joao  = {x = 635, y = -200},
     jade  = {x = 660, y = -200},
 }
 
@@ -175,7 +181,11 @@ local function criarPersonagens()
         local tag = 'dlgPers_' .. nome
         local pos = POSICOES[nome]
         makeAnimatedLuaSprite(tag, ARTES[nome], pos.x, pos.y)
-        addAnimationByPrefix(tag, 'idle', 'idle', 24, true)
+        if EXPRESSOES[nome] then
+            for _, e in ipairs(EXPRESSOES[nome]) do addAnimationByPrefix(tag, e, e, FPS_EXPRESSAO, true) end
+        else
+            addAnimationByPrefix(tag, 'idle', 'idle', 24, true)
+        end
         scaleObject(tag, ESCALA_PERSONAGEM, ESCALA_PERSONAGEM)
         setObjectCamera(tag, 'camOther')
         setProperty(tag .. '.alpha', 0)
@@ -211,7 +221,16 @@ local function mostrarPersonagem(nome)
     personagemAtivo = nome
 end
 
--- os retratos so tem a animacao 'idle': mexe enquanto fala, para quando termina
+local function expressao(l)
+    local lista = EXPRESSOES[l.quem]
+    if not lista then return 'idle' end
+    for _, e in ipairs(lista) do
+        if e == l.exp then return e end
+    end
+    return lista[1]
+end
+
+-- mexe enquanto fala, para quando termina
 local function atualizarAnimacao()
     if not personagemAtivo or not linhaAtual then return end
     local anim = digitando and 'fala' or 'para'
@@ -219,7 +238,7 @@ local function atualizarAnimacao()
     animAtiva = anim
     local tag = 'dlgPers_' .. personagemAtivo
     if digitando then
-        playAnim(tag, 'idle', true)
+        playAnim(tag, expressao(linhaAtual), true)
     else
         setProperty(tag .. '.animation.curAnim.paused', true)
     end
@@ -296,6 +315,7 @@ local function mostrarLinha(i)
 
     linhaAtual = l
     mostrarPersonagem(l.quem)
+    if personagemAtivo then playAnim('dlgPers_' .. personagemAtivo, expressao(l), true) end
     animAtiva = nil
 
     stopSound('dlgVoz')

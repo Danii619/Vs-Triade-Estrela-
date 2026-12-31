@@ -4,6 +4,7 @@
 -- gravar = true -> fala nova do Danii, ainda não gravada (sem áudio)
 -- cond = true   -> só entra se o final for no fim da festa
 -- opc = true    -> opcional
+-- exp = cara do retrato (lista em scripts/dialogo.lua); sem exp usa a normal
 
 local falas = {
 
@@ -40,21 +41,21 @@ local falas = {
     tipo = "dialogo", caixa = "carro",
     linhas = {
       {t=31.0, d=3.7, nome="Kin",   quem="kin",   audio="dialogo/linhas/linha_16", txt="Cara, o Modernão fala tanto que ele parece o burro do Shrek."},
-      {t=34.7, d=5.2, nome="João",  quem="joao",  audio="dialogo/linhas/linha_17", txt="Bom, pelo menos eu não fiquei cantando essa idiotice de Capitão Modernão a viagem inteira."},
+      {t=34.7, d=5.2, nome="João",  quem="joao", exp="indignado",  audio="dialogo/linhas/linha_17", txt="Bom, pelo menos eu não fiquei cantando essa idiotice de Capitão Modernão a viagem inteira."},
       {t=39.9, d=1.0, nome="Danii", quem="danii", audio="dialogo/linhas/linha_18", txt="Tudo certo aí no fundo?"},
       {t=40.9, d=1.2, nome="Danii", quem="danii", audio="dialogo/linhas/linha_19", txt="Ô Kin, tá aí?"},
       {t=42.1, d=3.1, nome="Kin",   quem="kin",   audio="dialogo/linhas/linha_20", txt="Moderno, eu conseguiria responder numa boa, cara, mas eu prefiro ficar quieto."},
       {t=45.2, d=1.8, nome="Kin",   quem="kin",   audio="dialogo/linhas/linha_21", txt="Na hora de rir, vocês me excluem."},
-      {t=47.0, d=1.3, nome="João",  quem="joao",  audio="dialogo/linhas/linha_22", txt="Excluir nada, Walker."},
-      {t=48.3, d=2.6, nome="João",  quem="joao",  audio="dialogo/linhas/linha_23", txt="Tu não aguenta dois minutos de resenha e se isola."},
-      {t=50.9, d=5.0, nome="João",  quem="joao",  audio="dialogo/linhas/linha_24", txt="Aí, no meu tempo de quartel, ih, neguin com essa tua marra caía no primeiro atacante."},
+      {t=47.0, d=1.3, nome="João",  quem="joao", exp="zoando",  audio="dialogo/linhas/linha_22", txt="Excluir nada, Walker."},
+      {t=48.3, d=2.6, nome="João",  quem="joao", exp="zoando",  audio="dialogo/linhas/linha_23", txt="Tu não aguenta dois minutos de resenha e se isola."},
+      {t=50.9, d=5.0, nome="João",  quem="joao", exp="zoando",  audio="dialogo/linhas/linha_24", txt="Aí, no meu tempo de quartel, ih, neguin com essa tua marra caía no primeiro atacante."},
       {t=55.9, d=2.4, nome="Kin",   quem="kin",   audio="dialogo/linhas/linha_25", txt="Eu vou te derrubar!", grito=true},
       {d=2.0, nome="Danii", quem="danii", txt="Ei, ei, sem briga no meu carro!", gravar=true, opc=true},
       {t=58.3, d=1.5, nome="Jade",  quem="jade",  audio="dialogo/linhas/linha_26", txt="João, para de provocar o Kin."},
       {t=59.8, d=2.1, nome="Jade",  quem="jade",  audio="dialogo/linhas/linha_27", txt="Kin, para de cair na provocação."},
       {t=61.9, d=1.5, nome="Jade",  quem="jade",  audio="dialogo/linhas/linha_28", txt="Vocês são dois idiotas."},
-      {t=63.4, d=0.9, nome="João",  quem="joao",  audio="dialogo/linhas/linha_29", txt="Ô, olha o respeito, hein?"},
-      {t=64.3, d=4.9, nome="João",  quem="joao",  audio="dialogo/linhas/linha_30", txt="Eu posso ter sido expulso do exército, sim, mas eu ainda sou o chefe por ser o mais velho."},
+      {t=63.4, d=0.9, nome="João",  quem="joao", exp="indignado",  audio="dialogo/linhas/linha_29", txt="Ô, olha o respeito, hein?"},
+      {t=64.3, d=4.9, nome="João",  quem="joao", exp="indignado",  audio="dialogo/linhas/linha_30", txt="Eu posso ter sido expulso do exército, sim, mas eu ainda sou o chefe por ser o mais velho."},
       {t=69.2, d=4.6, nome="Jade",  quem="jade",  audio="dialogo/linhas/linha_31", txt="Vocês dois conseguem passar cinco minutos no mesmo banco sem começar uma guerra?"},
       {t=73.8, d=1.0, nome="João",  quem="joao",  audio="dialogo/linhas/linha_32", txt="Aí, eu tô quietinho."},
     }
@@ -63,9 +64,9 @@ local falas = {
   carro2 = {
     tipo = "dialogo", caixa = "carro",
     linhas = {
-      {t=75.5, d=2.8, nome="João",  quem="joao",  audio="dialogo/linhas/linha_33", txt="Falô, esse moleque que é frouxo e fica retrucando."},
+      {t=75.5, d=2.8, nome="João",  quem="joao", exp="zoando",  audio="dialogo/linhas/linha_33", txt="Falô, esse moleque que é frouxo e fica retrucando."},
       {t=78.3, d=0.9, nome="Kin",   quem="kin",   audio="dialogo/linhas/linha_34", txt="Ai, olha pra mim, eu sou Modernão."},
-      {t=79.2, d=1.1, nome="João",  quem="joao",  audio="dialogo/linhas/linha_35", txt="Parece mais o Pica-Pau."},
+      {t=79.2, d=1.1, nome="João",  quem="joao", exp="zoando",  audio="dialogo/linhas/linha_35", txt="Parece mais o Pica-Pau."},
       {d=1.0, nome="Danii", quem="danii", txt="(risada)", gravar=true, opc=true},
       {t=80.3, d=1.7, nome="Kin",   quem="kin",   audio="dialogo/linhas/linha_36", txt="Aí, eu sou bem Moderno."},
     }
@@ -92,12 +93,12 @@ local falas = {
   bar = {
     tipo = "dialogo", caixa = "june_party",
     linhas = {
-      {d=2.2, nome="João",  quem="joao",  txt="Ô Danii, chega mais! Guardei um lugar pra tu.", gravar=true},
+      {d=2.2, nome="João",  quem="joao", exp="zoando",  txt="Ô Danii, chega mais! Guardei um lugar pra tu.", gravar=true},
       {d=1.4, nome="Danii", quem="danii", txt="Opa! Tem o quê aí?", gravar=true},
       {d=2.6, nome="João",  quem="joao",  txt="Guaraná. Tu tá dirigindo, não bebe outra coisa.", gravar=true},
       {d=2.4, nome="Kin",   quem="kin",   txt="Depois de hoje, nem dirigir ele devia.", gravar=true},
       {d=1.4, nome="Jade",  quem="jade",  txt="Nem me lembra.", gravar=true},
-      {d=2.2, nome="João",  quem="joao",  txt="Bora fazer assim: quem cantar pior paga a conta.", gravar=true},
+      {d=2.2, nome="João",  quem="joao", exp="zoando",  txt="Bora fazer assim: quem cantar pior paga a conta.", gravar=true},
       {d=2.2, nome="Danii", quem="danii", txt="Então já vai abrindo a carteira, Modernão.", gravar=true},
     }
   },

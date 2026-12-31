@@ -1,17 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<TextureAtlas imagePath="dialogue-joao.png">
-	<!-- Created using the Spritesheet and XML generator -->
-	<!-- https://uncertainprod.github.io/FNF-Spritesheet-XML-generator-Web -->
-	<SubTexture name="idle010000" x="0" y="0" width="749" height="1006" frameX="-114" frameY="-445" frameWidth="1080" frameHeight="1920"/>
-	<SubTexture name="idle020000" x="0" y="0" width="749" height="1006" frameX="-114" frameY="-445" frameWidth="1080" frameHeight="1920"/>
-	<SubTexture name="idle030000" x="0" y="2007" width="763" height="934" frameX="-107" frameY="-517" frameWidth="1080" frameHeight="1920"/>
-	<SubTexture name="idle040000" x="2247" y="0" width="753" height="954" frameX="-112" frameY="-497" frameWidth="1080" frameHeight="1920"/>
-	<SubTexture name="idle050000" x="749" y="1006" width="749" height="992" frameX="-114" frameY="-459" frameWidth="1080" frameHeight="1920"/>
-	<SubTexture name="idle060000" x="0" y="1006" width="749" height="1001" frameX="-114" frameY="-450" frameWidth="1080" frameHeight="1920"/>
-	<SubTexture name="idle070000" x="1498" y="0" width="749" height="1004" frameX="-114" frameY="-447" frameWidth="1080" frameHeight="1920"/>
-	<SubTexture name="idle080000" x="749" y="0" width="749" height="1006" frameX="-114" frameY="-445" frameWidth="1080" frameHeight="1920"/>
-	<SubTexture name="idle090000" x="0" y="0" width="749" height="1006" frameX="-114" frameY="-445" frameWidth="1080" frameHeight="1920"/>
-	<SubTexture name="idle100000" x="0" y="0" width="749" height="1006" frameX="-114" frameY="-445" frameWidth="1080" frameHeight="1920"/>
-	<SubTexture name="idle110000" x="0" y="0" width="749" height="1006" frameX="-114" frameY="-445" frameWidth="1080" frameHeight="1920"/>
-	<SubTexture name="idle120000" x="0" y="0" width="749" height="1006" frameX="-114" frameY="-445" frameWidth="1080" frameHeight="1920"/>
+<TextureAtlas imagePath="joao-dialogue.png">
+	<SubTexture name="serio0000" x="0" y="0" width="866" height="1131" frameX="-101" frameY="-502" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="serio0001" x="0" y="0" width="866" height="1131" frameX="-101" frameY="-502" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="serio0002" x="870" y="0" width="908" height="1102" frameX="-80" frameY="-531" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="serio0003" x="1782" y="0" width="882" height="1120" frameX="-93" frameY="-513" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="serio0004" x="0" y="0" width="866" height="1131" frameX="-101" frameY="-502" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="serio0005" x="0" y="0" width="866" height="1131" frameX="-101" frameY="-502" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="indignado0000" x="2668" y="0" width="866" height="1140" frameX="-101" frameY="-493" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="indignado0001" x="2668" y="0" width="866" height="1140" frameX="-101" frameY="-493" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="indignado0002" x="0" y="1144" width="902" height="1121" frameX="-83" frameY="-512" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="indignado0003" x="906" y="1144" width="878" height="1123" frameX="-95" frameY="-510" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="indignado0004" x="2668" y="0" width="866" height="1140" frameX="-101" frameY="-493" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="indignado0005" x="2668" y="0" width="866" height="1140" frameX="-101" frameY="-493" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="zoando0000" x="1788" y="1144" width="866" height="1126" frameX="-101" frameY="-507" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="zoando0001" x="1788" y="1144" width="866" height="1126" frameX="-101" frameY="-507" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="zoando0002" x="2658" y="1144" width="908" height="1100" frameX="-80" frameY="-533" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="zoando0003" x="0" y="2274" width="892" height="1105" frameX="-88" frameY="-528" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="zoando0004" x="1788" y="1144" width="866" height="1126" frameX="-101" frameY="-507" frameWidth="1080" frameHeight="1920"/>
+	<SubTexture name="zoando0005" x="1788" y="1144" width="866" height="1126" frameX="-101" frameY="-507" frameWidth="1080" frameHeight="1920"/>
 </TextureAtlas>
