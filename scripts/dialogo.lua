@@ -37,25 +37,31 @@ local FINAL_NO_FIM_DA_FESTA = true
 local SFX_INTERVALO         = 1.2
 local PAUSA_MINIMA_ESCONDER = 0.25
 
-local june = {img = PASTA .. 'caixa2_june', corTexto = '5A3C14'}
+-- silhueta de cada lugar, no canto da caixa: images/dialogo/lugar_<nome>.png (branca, pintada na cor de quem fala)
+-- x, y e quanto balanca (graus); a bandeirinha balanca presa em cima
+local june = {img = 'lugar_june', x = 1046, y = 461, balanca = 3, presa = true}
 local CAIXAS = {
-    casa       = {img = PASTA .. 'caixa2_casa',    corTexto = '33422F'},
+    casa       = {img = 'lugar_casa',    x = 1038, y = 483, balanca = 0},
     june       = june,
     june_party = june,
-    carro      = {img = PASTA .. 'caixa2_carro',   corTexto = '213650'},
-    varanda    = {img = PASTA .. 'caixa2_varanda', corTexto = '5E2E26'},
+    carro      = {img = 'lugar_carro',   x = 1041, y = 478, balanca = 1.5},
+    varanda    = {img = 'lugar_varanda', x = 1029, y = 473, balanca = 0},
 }
 
--- plaquinha do nome: cor de cada um (Danii na esquerda, o resto na direita)
+-- quem fala: caixa_<nome>, nome_<nome> e seta_<nome>. cor = a da silhueta; x, y = onde fica o nome
 local PLACAS = {
-    danii = {img = PASTA .. 'placa_danii', corNome = '17210A', x = 150},
-    kin   = {img = PASTA .. 'placa_kin',   corNome = 'FFFFFF', x = 150},
-    joao  = {img = PASTA .. 'placa_joao',  corNome = 'FFFFFF', x = 150},
-    jade  = {img = PASTA .. 'placa_jade',  corNome = '10202C', x = 150},
+    danii = {cor = 'A98FFF', x = 162, y = 418},
+    kin   = {cor = '86C95A', x = 162, y = 418},
+    joao  = {cor = 'B9D85A', x = 161, y = 400},
+    jade  = {cor = '8FD0FF', x = 161, y = 418},
 }
+local COR_TEXTO = 'F6F3FB'
+local ESCURO = 0.42                    -- quanto o fundo escurece na conversa
 
 -- posições da interface (tela 1280x720)
-local CAIXA_Y, PLACA_Y, NOME_Y, TEXTO_Y, BOTAO_X, BOTAO_Y = 440, 418, 437, 506, 1055, 618
+local CAIXA_X, CAIXA_Y = 124, 438
+local TEXTO_X, TEXTO_Y, TEXTO_LARGURA = 206, 516, 810
+local BOTAO_X, BOTAO_Y = 1076, 619
 
 -- Quais seções tocam em qual música (nome da pasta da música, minúsculo).
 -- 'inicio' = antes da contagem | 'fim' = depois da música
@@ -81,10 +87,6 @@ local EVENTOS = {
     estrada = function() cameraShake('camGame', 0.01, 0.5) end,
 }
 
--- LAYOUT (caixa de 1000x240)
-local LARGURA_CAIXA, ALTURA_CAIXA = 1000, 240
-local BX, BY = 0, 0
-
 -- ESTADO
 local FALAS = nil
 local seq, secaoIdx, fase = {}, 0, 'inicio'
@@ -99,7 +101,8 @@ local linhaAtual = nil
 local personagemAtivo, animAtiva = nil, nil
 local esperandoA, esperaDesde = false, 0
 
-local TAGS = {'dlgCaixa', 'dlgPlaca', 'dlgNome', 'dlgTexto', 'dlgBtn'}
+local TAGS = {'dlgFundo', 'dlgCaixa', 'dlgLugar', 'dlgNome', 'dlgTexto', 'dlgBtn'}
+local lugarAtual = CAIXAS.casa
 
 -- UTIL
 local function quebrarUtf8(s)
@@ -245,32 +248,31 @@ local function atualizarAnimacao()
 end
 
 local function criarUI()
-    BX = (screenWidth - LARGURA_CAIXA) / 2
-    BY = screenHeight - ALTURA_CAIXA - 10
+    lugarAtual = CAIXAS.casa
+    makeLuaSprite('dlgFundo', nil, 0, 0)
+    makeGraphic('dlgFundo', screenWidth, screenHeight, '0B0913')
+    setObjectCamera('dlgFundo', 'camOther')
+    setProperty('dlgFundo.alpha', 0)
+    addLuaSprite('dlgFundo', true)
 
     criarPersonagens()
 
-    makeLuaSprite('dlgCaixa', CAIXAS.casa.img, BX - 20, CAIXA_Y)
-    setObjectCamera('dlgCaixa', 'camOther')
-    setProperty('dlgCaixa.alpha', 0)
-    addLuaSprite('dlgCaixa', true)
+    for _, t in ipairs({
+        {'dlgCaixa', 'caixa_danii', CAIXA_X, CAIXA_Y},
+        {'dlgLugar', CAIXAS.casa.img, CAIXAS.casa.x, CAIXAS.casa.y},
+        {'dlgNome', 'nome_danii', PLACAS.danii.x, PLACAS.danii.y},
+        {'dlgBtn', 'seta_danii', BOTAO_X, BOTAO_Y},
+    }) do
+        makeLuaSprite(t[1], PASTA .. t[2], t[3], t[4])
+        setObjectCamera(t[1], 'camOther')
+        setProperty(t[1] .. '.alpha', 0)
+        addLuaSprite(t[1], true)
+    end
 
-    makeLuaSprite('dlgPlaca', PLACAS.danii.img, PLACAS.danii.x, PLACA_Y)
-    setObjectCamera('dlgPlaca', 'camOther')
-    setProperty('dlgPlaca.alpha', 0)
-    addLuaSprite('dlgPlaca', true)
-
-    makeLuaText('dlgNome', '', 264, PLACAS.danii.x + 14, NOME_Y)
-    configurarTexto('dlgNome', 42, 'center')
-    addLuaText('dlgNome')
-
-    makeLuaText('dlgTexto', '', 850, BX + 60, TEXTO_Y)
+    makeLuaText('dlgTexto', '', TEXTO_LARGURA, TEXTO_X, TEXTO_Y)
     configurarTexto('dlgTexto', 32, 'left')
+    setTextColor('dlgTexto', COR_TEXTO)
     addLuaText('dlgTexto')
-
-    makeLuaSprite('dlgBtn', PASTA .. 'btn_a', BOTAO_X, BOTAO_Y)
-    setObjectCamera('dlgBtn', 'camOther')
-    addLuaSprite('dlgBtn', true)
 end
 
 local function apertouA()
@@ -279,7 +281,7 @@ end
 
 local function setVisivel(v)
     setProperty('dlgCaixa.visible', v)
-    setProperty('dlgPlaca.visible', v)
+    setProperty('dlgLugar.visible', v)
     setProperty('dlgNome.visible', v)
     setProperty('dlgTexto.visible', v)
     if not v then
@@ -294,22 +296,27 @@ local function mostrarLinha(i)
     local cfg = CAIXAS[l.caixa or caixaSecao] or CAIXAS.casa
 
     setVisivel(true)
-    loadGraphic('dlgCaixa', cfg.img)
-    setTextString('dlgNome', l.nome or '')
-    setTextColor('dlgTexto', cfg.corTexto)
+    local quem = PLACAS[l.quem] and l.quem or 'danii'
+    local placa = PLACAS[quem]
+    loadGraphic('dlgCaixa', PASTA .. 'caixa_' .. quem)
+    loadGraphic('dlgNome', PASTA .. 'nome_' .. quem)
+    loadGraphic('dlgBtn', PASTA .. 'seta_' .. quem)
+    setProperty('dlgNome.x', placa.x)
+    if cfg ~= lugarAtual then
+        lugarAtual = cfg
+        loadGraphic('dlgLugar', PASTA .. cfg.img)
+        setProperty('dlgLugar.x', cfg.x)
+        setProperty('dlgLugar.y', cfg.y)
+        setProperty('dlgLugar.angle', 0)
+        setProperty('dlgLugar.origin.x', getProperty('dlgLugar.width') / 2)
+        setProperty('dlgLugar.origin.y', cfg.presa and 0 or getProperty('dlgLugar.height') / 2)
+    end
+    setProperty('dlgLugar.color', getColorFromHex(placa.cor))
 
-    local placa = PLACAS[l.quem] or PLACAS.danii
-    loadGraphic('dlgPlaca', placa.img)
-    setProperty('dlgPlaca.x', placa.x)
-    setProperty('dlgNome.x', placa.x + 14)
-    setTextColor('dlgNome', placa.corNome)
-
-    -- quem começa a falar dá um pulinho (retrato e plaquinha)
+    -- quem começa a falar dá um pulinho (retrato e nome)
     if l.quem ~= personagemAtivo then
-        setProperty('dlgPlaca.y', PLACA_Y + 16)
-        doTweenY('dlgPulaPlaca', 'dlgPlaca', PLACA_Y, 0.2, 'backOut')
-        setProperty('dlgNome.y', NOME_Y + 16)
-        doTweenY('dlgPulaNome', 'dlgNome', NOME_Y, 0.2, 'backOut')
+        setProperty('dlgNome.y', placa.y + 16)
+        doTweenY('dlgPulaNome', 'dlgNome', placa.y, 0.2, 'backOut')
     end
     if l.grito then cameraShake('camOther', 0.012, 0.35) end
 
@@ -404,11 +411,15 @@ local function comecarDialogo()
     doTweenAlpha('dlgEntradaCaixa', 'dlgCaixa', 1, 0.25, 'linear')
     doTweenAlpha('dlgEntradaNome',  'dlgNome',  1, 0.25, 'linear')
     doTweenAlpha('dlgEntradaTexto', 'dlgTexto', 1, 0.25, 'linear')
-    doTweenAlpha('dlgEntradaPlaca', 'dlgPlaca', 1, 0.25, 'linear')
+    doTweenAlpha('dlgEntradaLugar', 'dlgLugar', 1, 0.25, 'linear')
+    doTweenAlpha('dlgEntradaBtn',   'dlgBtn',   1, 0.25, 'linear')
+    doTweenAlpha('dlgEntradaFundo', 'dlgFundo', ESCURO, 0.25, 'linear')
 
     -- a caixa entra pulando
     setProperty('dlgCaixa.y', CAIXA_Y + 70)
     doTweenY('dlgSobeCaixa', 'dlgCaixa', CAIXA_Y, 0.3, 'backOut')
+    setProperty('dlgLugar.y', lugarAtual.y + 70)
+    doTweenY('dlgSobeLugar', 'dlgLugar', lugarAtual.y, 0.3, 'backOut')
 end
 
 local function iniciarDialogo(qual)
@@ -500,6 +511,7 @@ function onUpdate(elapsed)
     end
 
     atualizarAnimacao()
+    setProperty('dlgLugar.angle', lugarAtual.balanca * math.sin(tempo * 2.4))
 
     if modoAuto then
         -- anda sozinho pelos tempos
@@ -538,9 +550,10 @@ end
 function onTweenCompleted(tag)
     if tag == 'dlgSaida_dlgCaixa' then
         removeLuaSprite('dlgCaixa', true)
-        removeLuaText('dlgNome', true)
+        removeLuaSprite('dlgNome', true)
+        removeLuaSprite('dlgFundo', true)
         removeLuaText('dlgTexto', true)
-        removeLuaSprite('dlgPlaca', true)
+        removeLuaSprite('dlgLugar', true)
         removeLuaSprite('dlgBtn', true)
         removerPersonagens()
         ativo = false

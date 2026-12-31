@@ -154,3 +154,7 @@ Sem GF nessa musica (hide_girlfriend no stage, gfVersion vazio). Icone cansado d
 - `scripts/julgamento.lua`: tabela TAMANHO encolhe o placar por musica (Back Seat 0.68). `scripts/starpower.lua`: `setVar('cortaStarPower', 1)` apaga o Star Power na hora.
 - Dialogos: carro1 e carro2 antes da Back Seat, chegada depois dela. A secao 'estrada' nao toca mais: virou a bronca no meio da musica. Secao nova 'bar' antes da Last Drink (sem audio, falas pra aprovar/gravar).
 - Last Drink: voz do Joao refeita, a boca fechava tempo demais nas notas rapidas (91 notas com buraco, agora 0).
+
+## Dialogos com caixa nova (31/12/2026, falta testar no jogo)
+- `images/dialogo`: `caixa_<quem>`, `nome_<quem>`, `seta_<quem>` (danii, kin, joao, jade) e `lugar_<casa|carro|june|varanda>` (silhueta branca, pintada na cor de quem fala). O fundo escurece na conversa. O Danii quer minimalista: uma silhueta so por lugar.
+- Retratos novos: 1080x1920, um GIF com 6 quadros por expressao. Joao pronto (serio, indignado, zoando). Na fala: `exp = "zoando"`. Lista em EXPRESSOES, em `scripts/dialogo.lua`. Faltam Danii, Jade e Kin (o Kin nunca teve retrato).
