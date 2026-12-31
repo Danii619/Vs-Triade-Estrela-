@@ -159,7 +159,7 @@ Sem GF nessa musica (hide_girlfriend no stage, gfVersion vazio). Icone cansado d
 - `images/dialogo`: `caixa_<quem>`, `nome_<quem>`, `seta_<quem>` (danii, kin, joao, jade) e `lugar_<casa|carro|june|varanda>` (silhueta branca, pintada na cor de quem fala). O fundo escurece na conversa. O Danii quer minimalista: uma silhueta so por lugar.
 - Retratos novos: 1080x1920, um GIF com 6 quadros por expressao. Joao pronto (serio, indignado, zoando). Na fala: `exp = "zoando"`. Lista em EXPRESSOES, em `scripts/dialogo.lua`. Faltam Danii, Jade e Kin (o Kin nunca teve retrato).
 
-## Star Power improviso (31/12/2026, falta aprovar e testar no jogo)
+## Star Power improviso (aprovado em 31/12/2026, falta testar no jogo)
 - O Danii quer que o Star Power mude a experiencia, nao que ajude o jogador. `scripts/improviso.lua`: com ele ligado, apertar seta sem nota faz o Danii cantar no tom do acorde (`sounds/improviso/danii_<midi>.ogg`). Sem ponto, vida ou erro.
 - Liga sempre sozinho (ele nao quer botao). Nas musicas com improviso, se encher na vez do Danii, espera a vez do oponente (no maximo 32 batidas), pra sobrar espaco pra improvisar. Pra por numa musica nova: acordes dela na tabela MUSICAS.
 - Vale em todas as musicas em que o jogador e o Danii, menos a 2hot (sem acordes ainda: la liga sozinho). StarMess toca com `tom = 1.0157` porque a gravacao e 27 centesimos mais alta.
