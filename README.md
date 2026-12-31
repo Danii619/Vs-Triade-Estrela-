@@ -1,51 +1,56 @@
-# VS Tríade Estrela!
+# Vs Tríade Estrela
 
-Mod de **Friday Night Funkin'** para **Psych Engine** (v0.6.3 ou superior), baseado no universo original de Tríade Estrela.
+Mod de **Friday Night Funkin'** baseado no universo original de Tríade Estrela, feito pra **P-Slice Engine**.
 
-> **Versão Beta v0.5**
+> **Em desenvolvimento.** Tem desenhos e vozes provisórios, e bugs podem aparecer.
 
-Durante uma noite na June Party, Danii, Kin, Jade e João se reúnem para curtir a festa. O que começa como uma simples noite de diversão acaba virando uma sequência de músicas, desafios e situações cada vez mais caóticas. O mod apresenta personagens originais, músicas remixadas e inéditas, novos cenários, animações e a mecânica especial de **Star Power**.
+Danii, Kin, Jade e João saem de casa, pegam a estrada e passam a noite na June Party. O mod tem músicas originais, cenários e personagens próprios, diálogos e o **Star Power**.
 
 ## Como instalar
 
-O mod já vem com tudo pronto. Você pode jogar de dois jeitos:
+1. Baixe a [P-Slice Engine](https://github.com/Psych-Slice/P-Slice) (o mod é feito na versão 3.4.2).
+2. Baixe este repositório em **Code > Download ZIP** e extraia.
+3. Coloque a pasta do mod dentro da pasta `mods/` da engine. Exemplo: `mods/vs-triade-estrela`
+4. Abra o jogo e ligue o mod no menu **Mods**.
 
-### Se você tem o Psych Engine (ou Pslice)
+O mod usa recursos que só existem na P-Slice. Na Psych Engine comum, ele pode não funcionar direito.
 
-1. Baixe este repositório (botão verde **Code → Download ZIP**) ou clone com Git
-2. Copie a pasta do mod para dentro da pasta `mods/` do seu Psych Engine
-   - Exemplo: `PsychEngine/mods/vs-triade-estrela`
-3. Abra o jogo e selecione a week da Tríade Estrela!
+## Semanas
 
-### Se você não tem Psych Engine
+**Early Morning** (a ida pra festa)
+- Tutorial Danii Mix
+- Back Seat
 
-1. Baixe o [Psych Engine](https://github.com/ShadowMario/FNF-PsychEngine/releases) (v0.6.3 ou superior)
-2. Instale normalmente
-3. Siga os passos acima para colar o mod na pasta `mods/`
+**Fest Day** (a June Party)
+- Two Left Feet
+- Rain Check
+- Last Drink
+- Little Flag
+- One More Thing
 
-## Como jogar
+**Late Night** (o Kin sozinho em casa)
+- Stopped Clock
+- 3 AM Coffee
+- Almost Morning
 
-1. Acesse o menu **Story Mode**
-2. Selecione a week **FEST DAY**
-3. Prepare-se para cantar:
+A Late Night abre depois que você termina a Fest Day no modo história.
 
-- HIGH
-- Rain Check (autoral!)
-- DADBATTLE 2025
-- STARMESS (autoral!)
+**Só no Freeplay**
+- StarMess
+- 2Hot (Danii)
 
-## Avisos
+Todas as músicas têm Easy, Normal e Hard.
 
-- Mod compatível com PC/Windows (Android não otimizado)
-- Essa é a versão Beta — bugs podem aparecer!
-- Diálogos completos e mais conteúdo virão na v1.0
+## Star Power
+
+Acertar notas enche a cabeça do Danii no canto da tela. Quando enche, o Star Power liga sozinho. Enquanto ele dura, aperte as setas quando não tiver nota: o Danii canta o que você quiser, no tom da música. Não dá pontos e não conta erro.
+
+Na Late Night quem canta é o Kin, e o medidor dele funciona ao contrário: enche com os erros e com a voz de dentro.
 
 ## Créditos
 
-Veja `data/credits.txt` dentro do mod para a lista completa de créditos.
+A lista completa está em `data/credits.txt` e no menu de créditos do jogo.
 
----
+Obrigado por jogar! Nos vemos no próximo chart.
 
-Obrigado por jogar o Mod da Tríade Estrela! Nos vemos no próximo chart.
-
-— Danii
+Danii

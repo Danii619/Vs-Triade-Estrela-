@@ -9,8 +9,8 @@ return {
     {nome = 'VOZES', gente = {
         {txt = 'Voz do Danii nas cutscenes.', cor = '78B170', w = 365, h = 340},
         {txt = 'Voz do Kin nas cutscenes e nas músicas.', cor = '313354', w = 365, h = 340},
-        {txt = 'Voz da Jade nas cutscenes.', cor = 'C74E7B', w = 365, h = 340},
-        {txt = 'Voz do João nas cutscenes.', cor = 'E99964', w = 365, h = 340},
+        {txt = 'Voz da Jade nas cutscenes e nas músicas.', cor = 'C74E7B', w = 365, h = 340},
+        {txt = 'Voz do João nas cutscenes e nas músicas.', cor = 'E99964', w = 365, h = 340},
     }},
     {nome = 'ARTES', gente = {
         {txt = 'Ilustrador dos personagens, bgs, menus, etc e animador do mod.', cor = '78B170', w = 365, h = 340},

@@ -6,8 +6,8 @@ C.O.V.E::cove::Representa todos os tutoriais, pesquisas, artigos, como programar
 VOZES
 DANII::criador::Voz do Danii nas cutscenes.::https://www.instagram.com/creator_danii619?igsh=MTluNHJoeTF0NDh4OQ==::0xFF78B170
 GHOULDUBS::ghoul::Voz do Kin nas cutscenes e nas músicas.::https://www.instagram.com/ghouldubs?stkn=a3pna2R1dTc1eXIx::0xFF313354
-JU DUBS::ju::Voz da Jade nas cutscenes.::https://linktr.ee/Juliasantzzz?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAb21jcAUMJYBwZG9mAmV4dG4DYWVtAjExAHNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwABp111L4prj2HKBYsD2SoxAJaQUHuUlKQDc41hobxsSrbQRWEhbC7kXPXC6SNv_aem_bybUExKUYdx7hKsAgEMWjg::0xFFC74E7B
-OLEVI01::bigode::Voz do João nas cutscenes.::https://www.instagram.com/olevi01?stkn=MWhreHMwdDk3YmV5bg==::0xFFE99964
+JU DUBS::ju::Voz da Jade nas cutscenes e nas músicas.::https://linktr.ee/Juliasantzzz?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAb21jcAUMJYBwZG9mAmV4dG4DYWVtAjExAHNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwABp111L4prj2HKBYsD2SoxAJaQUHuUlKQDc41hobxsSrbQRWEhbC7kXPXC6SNv_aem_bybUExKUYdx7hKsAgEMWjg::0xFFC74E7B
+DUBLA SOZINHO (LEVI)::bigode::Voz do João nas cutscenes e nas músicas.::https://www.instagram.com/olevi01?stkn=MWhreHMwdDk3YmV5bg==::0xFFE99964
 ARTES
 DANII::criador::Ilustrador dos personagens, bgs, menus, etc e animador do mod.::https://www.instagram.com/creator_danii619?igsh=MTluNHJoeTF0NDh4OQ==::0xFF78B170
 HERMOINE BEYOND::herm::Criadora do cenário "June Party". Design original criado por Danii.::https://www.instagram.com/hermoine_b.everywhere?stkn=MjlpeGQzdDB6dm1m::0xFF3A3A3A

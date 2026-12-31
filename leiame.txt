@@ -1,100 +1,56 @@
-TRÍADE ESTRELA - BETA v0.5
+Vs Tríade Estrela
 
+Mod de Friday Night Funkin' baseado no universo original de Tríade Estrela, feito pra P-Slice Engine.
 
----
+Em desenvolvimento. Tem desenhos e vozes provisórios, e bugs podem aparecer.
 
-📥 COMO BAIXAR:
+Danii, Kin, Jade e João saem de casa, pegam a estrada e passam a noite na June Party. O mod tem músicas originais, cenários e personagens próprios, diálogos e o Star Power.
 
-1. Clique no botão "Download" no topo da página do GameBanana.
+Como instalar
 
+1. Baixe a P-Slice Engine: https://github.com/Psych-Slice/P-Slice (o mod é feito na versão 3.4.2).
+2. Baixe este repositório em Code > Download ZIP e extraia.
+3. Coloque a pasta do mod dentro da pasta mods/ da engine. Exemplo: mods/vs-triade-estrela
+4. Abra o jogo e ligue o mod no menu Mods.
 
-2. Salve o .zip em qualquer pasta do seu PC.
+O mod usa recursos que só existem na P-Slice. Na Psych Engine comum, ele pode não funcionar direito.
 
+Semanas
 
-3. Extraia o arquivo usando WinRAR, 7-Zip ou outro programa.
+Early Morning (a ida pra festa)
+- Tutorial Danii Mix
+- Back Seat
 
+Fest Day (a June Party)
+- Two Left Feet
+- Rain Check
+- Last Drink
+- Little Flag
+- One More Thing
 
+Late Night (o Kin sozinho em casa)
+- Stopped Clock
+- 3 AM Coffee
+- Almost Morning
 
+A Late Night abre depois que você termina a Fest Day no modo história.
 
----
+Só no Freeplay
+- StarMess
+- 2Hot (Danii)
 
-📁 COMO INSTALAR:
+Todas as músicas têm Easy, Normal e Hard.
 
-✅ O mod já vem com tudo pronto!
-Você pode jogar de dois jeitos:
+Star Power
 
+Acertar notas enche a cabeça do Danii no canto da tela. Quando enche, o Star Power liga sozinho. Enquanto ele dura, aperte as setas quando não tiver nota: o Danii canta o que você quiser, no tom da música. Não dá pontos e não conta erro.
 
----
+Na Late Night quem canta é o Kin, e o medidor dele funciona ao contrário: enche com os erros e com a voz de dentro.
 
-🔸 Se você tem o Psych Engine (ou Pslice):
+Créditos
 
-1. Copie a pasta TríadeEstrela que veio no .zip
+A lista completa está em data/credits.txt e no menu de créditos do jogo.
 
+Obrigado por jogar! Nos vemos no próximo chart.
 
-2. Cole ela dentro da pasta mods/ do seu Psych Engine
-
-> Exemplo: PsychEngine/mods/TríadeEstrela
-
-
-
-
-3. Abra o jogo e selecione a Week da Tríade Estrela!
-
-
-
-
----
-
-🔸 Se você não tem Psych Engine:
-
-1. Baixe o Psych Engine (v0.6.3 ou superior)
-👉 https://github.com/ShadowMario/FNF-PsychEngine/releases
-
-
-2. Instale normalmente
-
-
-3. Siga os passos acima pra colar o mod na pasta mods/
-
-
-
-
----
-
-🕹️ COMO JOGAR:
-
-Acesse o menu "Story Mode"
-
-Selecione a week "FEST DAY"
-
-Prepare-se pra cantar com:
-
-HIGH
-
-Rain Check (autoral!)
-
-DADBATTLE 2025
-
-STARMESS (autoral!)
-
-
-
-
----
-
-❗ AVISOS:
-
-Mod compatível com PC/Windows (Android não otimizado)
-
-Essa é a versão Beta — bugs podem aparecer!
-
-Diálogos completos e mais conteúdo virão na v1.0
-
-
-
----
-
-✨ Obrigado por jogar o Mod da Tríade Estrela!
-Nos vemos no próximo chart.
-
-— Danii.
+Danii
