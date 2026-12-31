@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <TextureAtlas imagePath="JadeBar.png">
-  <SubTexture name="idle0000" x="0" y="0" width="754" height="783" frameX="-141" frameY="-540" frameWidth="972" frameHeight="1728"/>
-  <SubTexture name="idle0001" x="758" y="0" width="733" height="814" frameX="-157" frameY="-512" frameWidth="972" frameHeight="1728"/>
-  <SubTexture name="idle0002" x="1495" y="0" width="726" height="810" frameX="-166" frameY="-515" frameWidth="972" frameHeight="1728"/>
-  <SubTexture name="idle0003" x="2225" y="0" width="725" height="811" frameX="-166" frameY="-514" frameWidth="972" frameHeight="1728"/>
-  <SubTexture name="idle0004" x="2954" y="0" width="720" height="821" frameX="-169" frameY="-505" frameWidth="972" frameHeight="1728"/>
-  <SubTexture name="star0000" x="0" y="825" width="754" height="752" frameX="-141" frameY="-544" frameWidth="972" frameHeight="1728"/>
-  <SubTexture name="star0001" x="758" y="825" width="732" height="786" frameX="-158" frameY="-512" frameWidth="972" frameHeight="1728"/>
+  <SubTexture name="idle0000" x="736" y="825" width="754" height="783" frameX="-141" frameY="-540" frameWidth="972" frameHeight="1728"/>
+  <SubTexture name="idle0001" x="724" y="0" width="733" height="814" frameX="-157" frameY="-512" frameWidth="972" frameHeight="1728"/>
+  <SubTexture name="idle0002" x="2190" y="0" width="726" height="810" frameX="-166" frameY="-515" frameWidth="972" frameHeight="1728"/>
+  <SubTexture name="idle0003" x="1461" y="0" width="725" height="811" frameX="-166" frameY="-514" frameWidth="972" frameHeight="1728"/>
+  <SubTexture name="idle0004" x="0" y="0" width="720" height="821" frameX="-169" frameY="-505" frameWidth="972" frameHeight="1728"/>
+  <SubTexture name="star0000" x="2223" y="825" width="754" height="752" frameX="-141" frameY="-544" frameWidth="972" frameHeight="1728"/>
+  <SubTexture name="star0001" x="0" y="825" width="732" height="786" frameX="-158" frameY="-512" frameWidth="972" frameHeight="1728"/>
   <SubTexture name="star0002" x="1494" y="825" width="725" height="782" frameX="-166" frameY="-514" frameWidth="972" frameHeight="1728"/>
-  <SubTexture name="star0003" x="2223" y="825" width="720" height="792" frameX="-169" frameY="-505" frameWidth="972" frameHeight="1728"/>
+  <SubTexture name="star0003" x="2920" y="0" width="720" height="792" frameX="-169" frameY="-505" frameWidth="972" frameHeight="1728"/>
 </TextureAtlas>
