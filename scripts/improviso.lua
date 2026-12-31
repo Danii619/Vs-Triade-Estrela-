@@ -71,7 +71,7 @@ function onCreatePost()
         harmonia[#harmonia + 1] = partes
     end
     runHaxeCode(ACENDE)
-    setVar('improvisoTem', 1)       -- scripts/starpower.lua espera o jogador ligar
+    setVar('improvisoTem', 1)       -- scripts/starpower.lua espera a vez do oponente pra ligar
 end
 
 local function ligado() return harmonia and getVar('starPowerLigado') == 1 end

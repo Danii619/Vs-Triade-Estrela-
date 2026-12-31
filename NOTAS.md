@@ -161,7 +161,7 @@ Sem GF nessa musica (hide_girlfriend no stage, gfVersion vazio). Icone cansado d
 
 ## Star Power improviso (31/12/2026, falta aprovar e testar no jogo)
 - O Danii quer que o Star Power mude a experiencia, nao que ajude o jogador. `scripts/improviso.lua`: com ele ligado, apertar seta sem nota faz o Danii cantar no tom do acorde (`sounds/improviso/danii_<midi>.ogg`). Sem ponto, vida ou erro.
-- Musica com improviso: o Star Power enche e espera; liga com Espaco ou tocando na cabeca. As outras seguem ligando sozinhas. Pra por numa musica nova: acordes dela na tabela MUSICAS.
+- Liga sempre sozinho (ele nao quer botao). Nas musicas com improviso, se encher na vez do Danii, espera a vez do oponente (no maximo 32 batidas), pra sobrar espaco pra improvisar. Pra por numa musica nova: acordes dela na tabela MUSICAS.
 - Vale em todas as musicas em que o jogador e o Danii, menos a 2hot (sem acordes ainda: la liga sozinho). StarMess toca com `tom = 1.0157` porque a gravacao e 27 centesimos mais alta.
 - Ritmo: a voz encaixa na semicolcheia (IMA = 45 ms) e sai no maximo uma nota por semicolcheia.
-- Tutorial: enche no rebobinar, a tela escurece e uma plaquinha explica com a tecla e as setas (`tutorial_pc.png` / `tutorial_cel.png`, 4 quadros de 736x232, um por batida). O letreiro grande e o FREESTYLE! ele reprovou, liga com Espaco ou toque; quem nao apertar liga sozinho em 52,8 s. Tempos nas constantes TUT_ do `scripts/starpower.lua`.
+- Tutorial: enche no rebobinar, a tela escurece e uma plaquinha mostra as setas com CANTA LIVRE (`images/starpower/tutorial.png`, 4 quadros de 480x232, um por batida), liga sozinho em 50,25 s. Letreiro grande, FREESTYLE! e botao foram reprovados.

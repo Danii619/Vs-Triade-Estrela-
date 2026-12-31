@@ -5,7 +5,9 @@ local starGain = 2
 local starMissLoss = 3
 
 local starActive = false
-local pronto = false           -- cheio, esperando o jogador ligar (so nas musicas com improviso, scripts/improviso.lua)
+local pronto = false           -- cheio, esperando a vez do oponente: ai sobra espaco pro Danii improvisar (scripts/improviso.lua)
+local prontoDesde = 0
+local ESPERA_MAX = 32          -- batidas. Passou disso, liga de qualquer jeito
 local starDrain = 10
 
 -- Cabeça do Danii que enche de líquido (images/starpower/)
@@ -96,10 +98,10 @@ local textoTempo = -1          -- tempo da entrada (-1 = já terminou)
 local tutorial = false
 local tutorialUsado = false
 local TUT_ENCHE = 46600   -- a barra começa a encher (durante o rebobinar)
-local TUT_CHEIA = 47800   -- cheia: ja da pra ligar
-local TUT_TELA = 47000    -- a tela escurece e explica (images/starpower/tutorial_pc e tutorial_cel)
-local TUT_SAI = 50000     -- a explicacao sai antes da voz do Danii voltar
-local TUT_ATIVA = 52800   -- quem nao apertou ate aqui: liga sozinho
+local TUT_CHEIA = 47800
+local TUT_TELA = 47000    -- a tela escurece e explica (images/starpower/tutorial)
+local TUT_SAI = 49850     -- a explicacao sai antes da voz do Danii voltar
+local TUT_ATIVA = 50250   -- liga o Star Power
 local TUT_ESCURO = 0.55
 local tutTela = 0         -- 0 = fora, 1 = na tela
 local TUT_FIM = 94200     -- a barra zera junto com o fim da música
@@ -242,9 +244,8 @@ function onCreatePost()
         setObjectCamera('tutEscuro', 'hud')
         setProperty('tutEscuro.alpha', 0)
         addLuaSprite('tutEscuro', false)          -- atras das setas e da cabeca: as duas ficam acesas
-        local celular = buildTarget == 'android' or buildTarget == 'ios'
         makeLuaSprite('tutTexto', nil, 0, 0)
-        loadGraphic('tutTexto', PASTA_CABECA .. (celular and 'tutorial_cel' or 'tutorial_pc'), 736, 232)   -- 4 quadros, um por batida
+        loadGraphic('tutTexto', PASTA_CABECA .. 'tutorial', 480, 232)   -- 4 quadros, um por batida
         setObjectCamera('tutTexto', 'hud')
         screenCenter('tutTexto', 'x')
         setProperty('tutTexto.alpha', 0)
@@ -328,7 +329,12 @@ function goodNoteHit(id, direction, noteType, isSustainNote)
 
 
         if starPower >= starMax and not starActive then
-            if getVar('improvisoTem') == 1 then pronto = true else activateStarPower() end
+            if getVar('improvisoTem') == 1 and mustHitSection then
+                pronto = true
+                prontoDesde = currentBeat
+            else
+                activateStarPower()
+            end
         end
     end
 
@@ -412,14 +418,6 @@ local function restaurarNotas()
         end
     end
     coresNotas = {}
-end
-
--- cheio: Espaco liga; no celular, um toque na cabeca do Danii
-local function pediuStarPower()
-    if keyboardJustPressed('SPACE') then return true end
-    if not mouseClicked('left') then return false end
-    local x, y = getMouseX('hud'), getMouseY('hud')
-    return math.abs(x - CABECA_X) < 95 and math.abs(y - (CABECA_Y + painelY)) < 95
 end
 
 function activateStarPower()
@@ -574,16 +572,16 @@ function rodarTutorial(elapsed)
             ligarNoTutorial()
         elseif pos >= TUT_CHEIA then
             starPower = starMax
-            pronto = true
+            puloCabeca = math.max(puloCabeca, currentBeat % 1 < 0.12 and 0.15 or 0)
         elseif pos >= TUT_ENCHE then
             starPower = starMax * (pos - TUT_ENCHE) / (TUT_CHEIA - TUT_ENCHE)
         end
     end
 
-    -- a explicacao: escurece, o texto sobe um pouquinho, e sai se o jogador ja ligou
+    -- a explicacao: escurece, o texto sobe um pouquinho
     local alvo = (not tutorialUsado and pos >= TUT_TELA and pos < TUT_SAI) and 1 or 0
     if tutTela ~= alvo then
-        local passo = elapsed / (tutorialUsado and 0.12 or 0.35)      -- ligou: some rapido
+        local passo = elapsed / 0.35
         tutTela = alvo > tutTela and math.min(1, tutTela + passo) or math.max(0, tutTela - passo)
         local suave = tutTela * tutTela * (3 - 2 * tutTela)
         setProperty('tutEscuro.alpha', TUT_ESCURO * suave)
@@ -600,9 +598,7 @@ function onUpdate(elapsed)
 
     if pronto then
         if currentBeat % 1 < 0.12 then puloCabeca = 0.15 end      -- pula na batida: ta pronto
-        if pediuStarPower() then
-            if tutorial then ligarNoTutorial() else activateStarPower() end
-        end
+        if not mustHitSection or currentBeat - prontoDesde >= ESPERA_MAX then activateStarPower() end
     end
 
     animarCabeca(elapsed)
