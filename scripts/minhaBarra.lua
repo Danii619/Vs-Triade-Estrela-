@@ -29,6 +29,54 @@ local ONDA_TEMPO = 0.32
 local ondaTempo = 9
 local OURO_DO_ICONE = {danii = 'danii', kin = 'kin', bf = 'bf', jade = 'bf', joao = 'joao'}
 
+-- Musica com mais de um oponente: o script dela faz setVar('barraOponente', 'jade') e a cor troca.
+-- 'trio' = os tres cantando juntos, dourado bem claro
+local COR_OPONENTE = {joao = {107, 142, 35}, jade = {92, 178, 255}, kin = {28, 88, 0}, trio = {255, 236, 168}}
+local COR_TEMPO = 0.22
+local oponente, corDe, corPara, corAgora, corTempo = nil, nil, nil, nil, 9
+
+-- os tres icones juntos: Jade na frente, Kin e Joao atras. ordem de desenho = ordem da lista
+local TRIO = {{'kin', -70, 2}, {'joao', 0, 2}, {'jade', -35, -44}}
+local TRIO_TAM = 0.68
+local trioFeito, trioTempo, puloIcone = false, 0, 0
+
+local function mostrarTrio(sim)
+    if sim and not trioFeito then
+        trioFeito = true
+        for _, q in ipairs(TRIO) do
+            local tag = 'iconeTrio_' .. q[1]
+            makeLuaSprite(tag, nil, 0, 0)
+            loadGraphic(tag, 'icons/icon-' .. q[1], 150, 150)
+            setObjectCamera(tag, 'hud')
+            addLuaSprite(tag, true)
+            setObjectOrder(tag, getObjectOrder('uiGroup'))
+        end
+    end
+    if trioFeito then
+        for _, q in ipairs(TRIO) do setProperty('iconeTrio_' .. q[1] .. '.visible', sim) end
+    end
+    setProperty('iconP2.visible', not sim)
+end
+
+local function trocarOponente(elapsed)
+    local novo = getVar('barraOponente')
+    if novo and novo ~= oponente and COR_OPONENTE[novo] then
+        oponente = novo
+        corDe, corPara, corTempo = corAgora, COR_OPONENTE[novo], 0
+        trioTempo, puloIcone = 0, 0.22
+        mostrarTrio(novo == 'trio')
+        if novo ~= 'trio' then callMethod('iconP2.changeIcon', {novo}) end
+        if novo ~= 'trio' then loadGraphic('ouroEnemy', 'minhaBarraOuro_' .. (OURO_DO_ICONE[novo] or 'danii')) end
+    end
+    if corPara and corTempo < COR_TEMPO then
+        corTempo = corTempo + elapsed
+        local k = math.min(1, corTempo / COR_TEMPO)
+        corAgora = {}
+        for i = 1, 3 do corAgora[i] = math.floor(corDe[i] + (corPara[i] - corDe[i]) * k + 0.5) end
+        setProperty('fillEnemy.color', getColorFromHex(string.format('%02x%02x%02x', corAgora[1], corAgora[2], corAgora[3])))
+    end
+end
+
 local function ouroDe(personagem)
     local icone = string.lower(tostring(getProperty(personagem .. '.healthIcon')))
     return OURO_DO_ICONE[icone] or 'danii'
@@ -112,6 +160,7 @@ function onCreatePost()
     local dadColor = getProperty('dad.healthColorArray')
     local bfColor = getProperty('boyfriend.healthColorArray')
     
+    corAgora = {dadColor[1], dadColor[2], dadColor[3]}
     local dadHex = string.format('%02x%02x%02x', dadColor[1], dadColor[2], dadColor[3])
     local bfHex = string.format('%02x%02x%02x', bfColor[1], bfColor[2], bfColor[3])
     
@@ -178,6 +227,8 @@ function onUpdatePost(elapsed)
         end
     end
 
+    trocarOponente(elapsed)
+
     if pulsoTempo < PULSO_FIM then
         pulsoTempo = pulsoTempo + elapsed
         local sx, sy = 1, 1
@@ -206,6 +257,8 @@ function onUpdatePost(elapsed)
         setProperty('ouroPlayer.visible', ouro > 0)
         ondaTempo = 9
     end
+    -- com os tres juntos o lado deles fica no dourado claro, sem o do Star Power por cima
+    if oponente then setProperty('ouroEnemy.visible', ouro > 0 and oponente ~= 'trio') end
     ondaTempo = ondaTempo + elapsed
 
     -- Lógica de porcentagem de vida baseada nos 750 pixels
@@ -269,4 +322,24 @@ function onUpdatePost(elapsed)
     -- Mantém os ícones centralizados verticalmente na altura de 117px
     setProperty('iconP1.y', barY + (barHeight / 2) - (getProperty('iconP1.height') / 2))
     setProperty('iconP2.y', barY + (barHeight / 2) - (getProperty('iconP2.height') / 2))
+
+    if oponente == 'trio' then
+        trioTempo = trioTempo + elapsed
+        puloIcone = puloIcone * math.exp(-elapsed * 9)
+        local w = getProperty('iconP2.width')
+        local e = TRIO_TAM * w / 150 * (1 + puloIcone)
+        -- com a vida cheia os tres nao passam por cima da cabeca do Star Power
+        local x = math.max(getProperty('iconP2.x') + w - 2, 372) - 51
+        local y = barY + barHeight / 2 + 9
+        local perdendo = healthPercent > 0.8 and 1 or 0
+        for i, q in ipairs(TRIO) do
+            local tag = 'iconeTrio_' .. q[1]
+            local k = math.max(0, math.min(1, (trioTempo - 0.05 * i) / 0.16))
+            setProperty(tag .. '.animation.frameIndex', perdendo)
+            setProperty(tag .. '.scale.x', e)
+            setProperty(tag .. '.scale.y', e)
+            setProperty(tag .. '.x', x + q[2] * k - 75)
+            setProperty(tag .. '.y', y + q[3] * k - 75)
+        end
+    end
 end

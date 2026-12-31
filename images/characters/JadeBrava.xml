@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="JadeBrava.png">
+	<SubTexture name="brava00000" x="0" y="0" width="604" height="585" frameX="0" frameY="-31" frameWidth="636" frameHeight="617"/>
+	<SubTexture name="brava00001" x="608" y="0" width="614" height="594" frameX="0" frameY="-22" frameWidth="636" frameHeight="617"/>
+	<SubTexture name="brava10000" x="1226" y="0" width="615" height="597" frameX="0" frameY="-19" frameWidth="636" frameHeight="617"/>
+	<SubTexture name="brava10001" x="1845" y="0" width="625" height="605" frameX="0" frameY="-11" frameWidth="636" frameHeight="617"/>
+	<SubTexture name="brava20000" x="2474" y="0" width="626" height="608" frameX="0" frameY="-8" frameWidth="636" frameHeight="617"/>
+	<SubTexture name="brava20001" x="3104" y="0" width="636" height="616" frameX="0" frameY="0" frameWidth="636" frameHeight="617"/>
+</TextureAtlas>

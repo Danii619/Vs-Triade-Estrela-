@@ -144,3 +144,13 @@ Lampadas sao as facetadas do Claude (Danii preferiu essas). Ele vai desenhar pes
 images/characters/KinBar.png/.xml: desenhos 1-5 = idle, 6-9 = star. KIN = {x 256, y 155} em stages/LastDrinkBar.lua (substitui o Kin provisorio). Video completo com os quatro enviado; falta o Danii aprovar pra subir.
 Sem GF nessa musica (hide_girlfriend no stage, gfVersion vazio). Icone cansado do Joao: no jogo aparece com a vida do jogador acima de 80%; o simulador que nao mostrava. Aprovado e no GitHub (30/12).
 - Last Drink tem game over proprio: `characters/DaniiBarMorte.json` (16 fps; `firstDeath` com 60 quadros = 3,75 s dos gritos; `deathLoop` com 20 = 2 batidas de 96 BPM).
+
+## Back Seat e os 3 blocos (31/12/2026, branch back-seat, falta testar no jogo)
+- Semanas: Fest Morning (`weeks/morning.json`: TutorialDanii, Back Seat), Fest Day (Two Left Feet, Rain Check, Last Drink, Little Flag, One More Thing) e Late Night. Fest Morning e Fest Day ja abrem liberadas; a Late Night segue pedindo a Fest Day.
+- Back Seat (124 BPM, Sol maior, 1:43): Danii x Joao, Jade e Kin dentro da Meriva. Voz do Danii ainda provisoria (ele vai renderizar do FLM) e sprites provisorios (os da Last Drink).
+- `stages/Meriva.lua`: camadas em `images/Meriva` (1920x1080), paisagem andando em perspectiva, volante e retrovisor. `data/back-seat/carro.lua`: quem canta (lista VOZES), camera, cor da barra e a bronca da Jade em 1:13. As notas dos oponentes sao "No Animation": quem mexe os tres e a lista VOZES, em ms.
+- A gravacao da Jade (bronca) ja vem dentro do `Voices-Opponent.ogg`.
+- `scripts/minhaBarra.lua`: `setVar('barraOponente', 'joao'|'jade'|'kin'|'trio')` troca a cor e o icone do lado esquerdo. Sem essa variavel nada muda.
+- `scripts/julgamento.lua`: tabela TAMANHO encolhe o placar por musica (Back Seat 0.68). `scripts/starpower.lua`: `setVar('cortaStarPower', 1)` apaga o Star Power na hora.
+- Dialogos: carro1 e carro2 antes da Back Seat, chegada depois dela. A secao 'estrada' nao toca mais: virou a bronca no meio da musica. Secao nova 'bar' antes da Last Drink (sem audio, falas pra aprovar/gravar).
+- Last Drink: voz do Joao refeita, a boca fechava tempo demais nas notas rapidas (91 notas com buraco, agora 0).

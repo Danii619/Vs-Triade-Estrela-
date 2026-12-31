@@ -58,8 +58,12 @@ local SEQUENCIAS = {
         inicio = {'casa'},
         fim = {'saida'},
     },
-    ['two-left-feet'] = {               -- no carro, ate chegar na festa
-        inicio = {'carro1', 'carro2', 'estrada', 'chegada'},
+    ['back-seat'] = {                   -- no carro, ate chegar na festa ('estrada' virou a bronca no meio da musica)
+        inicio = {'carro1', 'carro2'},
+        fim = {'chegada'},
+    },
+    ['last-drink'] = {                  -- o Joao chama o Danii pra mesa
+        inicio = {'bar'},
     },
     ['one-more-thing'] = {              -- fim da festa
         fim = {'final'},

@@ -89,6 +89,19 @@ local falas = {
     }
   },
 
+  bar = {
+    tipo = "dialogo", caixa = "june_party",
+    linhas = {
+      {d=2.2, nome="João",  quem="joao",  txt="Ô Danii, chega mais! Guardei um lugar pra tu.", gravar=true},
+      {d=1.4, nome="Danii", quem="danii", txt="Opa! Tem o quê aí?", gravar=true},
+      {d=2.6, nome="João",  quem="joao",  txt="Guaraná. Tu tá dirigindo, não bebe outra coisa.", gravar=true},
+      {d=2.4, nome="Kin",   quem="kin",   txt="Depois de hoje, nem dirigir ele devia.", gravar=true},
+      {d=1.4, nome="Jade",  quem="jade",  txt="Nem me lembra.", gravar=true},
+      {d=2.2, nome="João",  quem="joao",  txt="Bora fazer assim: quem cantar pior paga a conta.", gravar=true},
+      {d=2.2, nome="Danii", quem="danii", txt="Então já vai abrindo a carteira, Modernão.", gravar=true},
+    }
+  },
+
   final = {
     tipo = "dialogo", caixa = "june_party",
     linhas = {

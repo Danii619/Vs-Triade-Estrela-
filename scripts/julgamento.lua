@@ -15,6 +15,10 @@ local PLACAR = {{116.00, 159.33}, {138.67, 161.33}, {161.33, 163.33}, {185.33, 1
 local PLACAR_W, PLACAR_H = 39, 45
 local mostrado = {}
 
+-- musica em que o placar tampa alguem: ele encolhe pro canto
+local TAMANHO = {['back-seat'] = 0.68}
+local ESC = 1
+
 -- quadros de cada palavra: 0 vazia, 1 a 10 girando, 11 parada, 12 parada e branca
 local QUADROS, PARADA, BRANCA = 13, 11, 12
 local GIRO_FPS = 40                    -- velocidade dos rolos
@@ -38,7 +42,7 @@ local ouro = 0                         -- 0 = cinza, 1 = dourado (Star Power)
 local function folha1(tag, img, w, h)
     makeLuaSprite(tag, nil, 0, 0)
     loadGraphic(tag, PASTA .. img, w, h)
-    setGraphicSize(tag, w / 1.5, h / 1.5)
+    setGraphicSize(tag, w / 1.5 * ESC, h / 1.5 * ESC)
     updateHitbox(tag)
     setObjectCamera(tag, 'hud')
     addLuaSprite(tag, false)           -- atras das notas
@@ -100,16 +104,22 @@ function onCreatePost()
     setProperty('showCombo', false)
     setProperty('showComboNum', false)
 
-    painelX = screenWidth - 296
+    ESC = TAMANHO[songPath] or 1
+    PLACA_H, LETRAS_X, LETRAS_Y = PLACA_H * ESC, LETRAS_X * ESC, LETRAS_Y * ESC
+    for _, lista in ipairs({NUM, PLACAR}) do
+        for _, q in ipairs(lista) do q[1], q[2] = q[1] * ESC, q[2] * ESC end
+    end
+
+    painelX = screenWidth - 296 * ESC
     painelY = downscroll and 8 or screenHeight - PLACA_H + 4
 
     makeLuaSprite('julgaPlaca', PASTA .. 'placa', 0, painelY)
-    setGraphicSize('julgaPlaca', 296, PLACA_H)
+    setGraphicSize('julgaPlaca', 296 * ESC, PLACA_H)
     updateHitbox('julgaPlaca')
     setObjectCamera('julgaPlaca', 'hud')
     addLuaSprite('julgaPlaca', false)
     makeLuaSprite('julgaPlacaOuro', PASTA .. 'placa_ouro', 0, painelY)
-    setGraphicSize('julgaPlacaOuro', 296, PLACA_H)
+    setGraphicSize('julgaPlacaOuro', 296 * ESC, PLACA_H)
     updateHitbox('julgaPlacaOuro')
     setObjectCamera('julgaPlacaOuro', 'hud')
     addLuaSprite('julgaPlacaOuro', false)

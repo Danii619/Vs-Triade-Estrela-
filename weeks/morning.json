@@ -1,0 +1,36 @@
+{
+	"songs": [
+		[
+			"TutorialDanii",
+			"car-jade",
+			[
+				135,
+				206,
+				250
+			]
+		],
+		[
+			"Back Seat",
+			"JoaoProvisorio",
+			[
+				107,
+				142,
+				35
+			]
+		]
+	],
+	"hiddenUntilUnlocked": false,
+	"hideFreeplay": false,
+	"weekBackground": "morning",
+	"weekCharacters": [
+		"",
+		"danii_fest",
+		""
+	],
+	"storyName": "on the way to the june party",
+	"weekName": "Fest Morning",
+	"hideStoryMode": false,
+	"weekBefore": "tutorial",
+	"startUnlocked": true,
+	"difficulties": "Easy, Normal, Hard"
+}

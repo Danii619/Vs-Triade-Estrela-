@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="JadeCarro.png">
+	<SubTexture name="idle0000" x="0" y="0" width="594" height="558" frameX="-19" frameY="-68" frameWidth="613" frameHeight="626"/>
+	<SubTexture name="idle0001" x="598" y="0" width="577" height="580" frameX="-32" frameY="-46" frameWidth="613" frameHeight="626"/>
+	<SubTexture name="idle0002" x="1179" y="0" width="572" height="577" frameX="-39" frameY="-48" frameWidth="613" frameHeight="626"/>
+	<SubTexture name="idle0003" x="1755" y="0" width="571" height="578" frameX="-39" frameY="-47" frameWidth="613" frameHeight="626"/>
+	<SubTexture name="idle0004" x="2330" y="0" width="567" height="585" frameX="-41" frameY="-40" frameWidth="613" frameHeight="626"/>
+	<SubTexture name="singDOWN0000" x="2901" y="0" width="567" height="535" frameX="-41" frameY="-91" frameWidth="613" frameHeight="626"/>
+	<SubTexture name="singDOWN0001" x="3472" y="0" width="567" height="552" frameX="-41" frameY="-73" frameWidth="613" frameHeight="626"/>
+	<SubTexture name="singDOWN0002" x="0" y="589" width="567" height="547" frameX="-41" frameY="-79" frameWidth="613" frameHeight="626"/>
+	<SubTexture name="singLEFT0000" x="571" y="589" width="608" height="585" frameX="0" frameY="-40" frameWidth="613" frameHeight="626"/>
+	<SubTexture name="singLEFT0001" x="1183" y="589" width="594" height="585" frameX="-14" frameY="-40" frameWidth="613" frameHeight="626"/>
+	<SubTexture name="singLEFT0002" x="1781" y="589" width="599" height="585" frameX="-9" frameY="-40" frameWidth="613" frameHeight="626"/>
+	<SubTexture name="singRIGHT0000" x="2384" y="589" width="547" height="585" frameX="-62" frameY="-40" frameWidth="613" frameHeight="626"/>
+	<SubTexture name="singRIGHT0001" x="2935" y="589" width="547" height="585" frameX="-62" frameY="-40" frameWidth="613" frameHeight="626"/>
+	<SubTexture name="singRIGHT0002" x="3486" y="589" width="547" height="585" frameX="-62" frameY="-40" frameWidth="613" frameHeight="626"/>
+	<SubTexture name="singUP0000" x="0" y="1178" width="567" height="625" frameX="-41" frameY="0" frameWidth="613" frameHeight="626"/>
+	<SubTexture name="singUP0001" x="571" y="1178" width="567" height="612" frameX="-41" frameY="-13" frameWidth="613" frameHeight="626"/>
+	<SubTexture name="singUP0002" x="1142" y="1178" width="567" height="616" frameX="-41" frameY="-9" frameWidth="613" frameHeight="626"/>
+	<SubTexture name="star0000" x="1713" y="1178" width="594" height="555" frameX="-19" frameY="-71" frameWidth="613" frameHeight="626"/>
+	<SubTexture name="star0001" x="2311" y="1178" width="577" height="580" frameX="-32" frameY="-46" frameWidth="613" frameHeight="626"/>
+	<SubTexture name="star0002" x="2892" y="1178" width="571" height="578" frameX="-39" frameY="-47" frameWidth="613" frameHeight="626"/>
+	<SubTexture name="star0003" x="3467" y="1178" width="567" height="585" frameX="-41" frameY="-40" frameWidth="613" frameHeight="626"/>
+</TextureAtlas>

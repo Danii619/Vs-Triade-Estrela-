@@ -1,15 +1,6 @@
 {
 	"songs": [
 		[
-			"TutorialDanii",
-			"car-jade",
-			[
-				135,
-				206,
-				250
-			]
-		],
-		[
 			"Two Left Feet",
 			"NewKin",
 			[
@@ -66,7 +57,7 @@
 	"storyName": "funkin' with triade estrela",
 	"weekName": "Fest Day",
 	"hideStoryMode": false,
-	"weekBefore": "tutorial",
+	"weekBefore": "morning",
 	"startUnlocked": true,
 	"difficulties": "Easy, Normal, Hard"
 }

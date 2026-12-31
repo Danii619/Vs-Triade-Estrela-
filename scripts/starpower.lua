@@ -132,6 +132,9 @@ function onCreatePost()
     elseif curStage == 'LastDrinkBar' then
         zoomRecuo = 0.08               -- os quatro ja estao grandes: afasta pouco
         textoGrandeY = 170             -- e o texto entra por cima das cabecas
+    elseif curStage == 'Meriva' then
+        zoomRecuo = 0                  -- dentro do carro nao tem pra onde afastar
+        textoGrandeY = 170
     end
 
     -- Sobreposição laranja
@@ -207,7 +210,7 @@ function onCreatePost()
 
     -- Luz do sol la fora: entre o povo e a barraca, entao ninguem fica lavado
     temFaixas = string.find(curStage or '', 'JunePartyNew', 1, true) ~= nil
-    local naFrenteDaLuz = temFaixas and 'barraquinhas_tras' or 'gfGroup'
+    local naFrenteDaLuz = temFaixas and 'barraquinhas_tras' or curStage == 'Meriva' and 'carroFundo' or 'gfGroup'
     makeLuaSprite('luzTom', nil, -300, -300)
     makeGraphic('luzTom', screenWidth + 600, screenHeight + 600, 'FFB45A')
     setScrollFactor('luzTom', 0, 0)
@@ -571,6 +574,7 @@ function onUpdate(elapsed)
         end
 
         starPower = starPower - (starDrain * elapsed)
+        if getVar('cortaStarPower') == 1 then starPower = 0 end    -- a musica parou (bronca da Back Seat)
 
         if starPower <= 0 then
             starPower = 0
