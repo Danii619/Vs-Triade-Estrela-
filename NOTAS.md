@@ -159,6 +159,10 @@ Sem GF nessa musica (hide_girlfriend no stage, gfVersion vazio). Icone cansado d
 - `images/dialogo`: `caixa_<quem>`, `nome_<quem>`, `seta_<quem>` (danii, kin, joao, jade) e `lugar_<casa|carro|june|varanda>` (silhueta branca, pintada na cor de quem fala). O fundo escurece na conversa. O Danii quer minimalista: uma silhueta so por lugar.
 - Retratos novos: 1080x1920, um GIF com 6 quadros por expressao. Joao pronto (serio, indignado, zoando). Na fala: `exp = "zoando"`. Lista em EXPRESSOES, em `scripts/dialogo.lua`. Faltam Danii, Jade e Kin (o Kin nunca teve retrato).
 
-## Star Power improviso (31/12/2026, TESTE so na Last Drink, falta aprovar e testar no jogo)
+## Star Power improviso (31/12/2026, falta aprovar e testar no jogo)
 - O Danii quer que o Star Power mude a experiencia, nao que ajude o jogador. `scripts/improviso.lua`: com ele ligado, apertar seta sem nota faz o Danii cantar no tom do acorde (`sounds/improviso/danii_<midi>.ogg`). Sem ponto, vida ou erro.
 - Musica com improviso: o Star Power enche e espera; liga com Espaco ou tocando na cabeca. As outras seguem ligando sozinhas. Pra por numa musica nova: acordes dela na tabela MUSICAS.
+- Vale em todas as musicas em que o jogador e o Danii, menos a 2hot (sem acordes ainda: la liga sozinho). StarMess toca com `tom = 1.0157` porque a gravacao e 27 centesimos mais alta.
+- Ritmo: a voz encaixa na semicolcheia (IMA = 45 ms) e sai no maximo uma nota por semicolcheia.
+- `images/starpower/freestyle.png`: FREESTYLE! embaixo das setas do jogador (em cima no downscroll), enquanto dura.
+- Tutorial: enche no rebobinar, a tela escurece e explica (`tutorial_pc.png` / `tutorial_cel.png`), liga com Espaco ou toque; quem nao apertar liga sozinho em 52,8 s. Tempos nas constantes TUT_ do `scripts/starpower.lua`.
