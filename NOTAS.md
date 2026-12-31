@@ -169,6 +169,6 @@ Sem GF nessa musica (hide_girlfriend no stage, gfVersion vazio). Icone cansado d
 ## Arrumacao (31/12/2026)
 - README.md e leiame.txt refeitos (P-Slice 3.4.2, as 3 semanas). Musica nova ou trocada: atualizar os dois.
 - Creditos: Olevi01 virou DUBLA SOZINHO (LEVI); Jade e Joao agora tambem "nas musicas". Cartas de `images/creditos` geradas de novo.
-- Sons da secao 'saida' criados (sintetizados): `sounds/porta.ogg`, `motor.ogg`, `carro_saindo.ogg`.
+- Sons da secao 'saida': `sounds/porta.ogg`, `motor.ogg`, `carro_saindo.ogg`. Do pacote Car Sound Effects do GGBotNet, CC0 (https://ggbot.itch.io/psx-style-cars), so com volume e fade ajustados. CC0 nao exige credito.
 - Saiu o que nada usava: `songs/StarMess.ogg`, `songs/Voices.ogg`, `images/NewKin.png` (a certa e a de `images/characters`) e os `images/star*.png` do medidor antigo.
 - Falta pro mod ficar pronto: teste no jogo, cena e voz do Danii da Back Seat, retratos (Danii, Jade, Kin), sprites novos de Danii e Kin, banners, tela de titulo e as falas sem audio do `data/falas.lua`.
