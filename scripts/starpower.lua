@@ -5,6 +5,7 @@ local starGain = 2
 local starMissLoss = 3
 
 local starActive = false
+local pronto = false           -- cheio, esperando o jogador ligar (so nas musicas com improviso, scripts/improviso.lua)
 local starDrain = 10
 
 -- Cabeça do Danii que enche de líquido (images/starpower/)
@@ -307,7 +308,7 @@ function goodNoteHit(id, direction, noteType, isSustainNote)
 
 
         if starPower >= starMax and not starActive then
-            activateStarPower()
+            if getVar('improvisoTem') == 1 then pronto = true else activateStarPower() end
         end
     end
 
@@ -330,7 +331,7 @@ end
 
 function noteMiss(id, direction, noteType, isSustainNote)
     -- Sistema original de perda: preservado
-    if not starActive and not tutorial then
+    if not starActive and not tutorial and not pronto then
         starPower = starPower - starMissLoss
 
         if starPower < 0 then
@@ -393,7 +394,16 @@ local function restaurarNotas()
     coresNotas = {}
 end
 
+-- cheio: Espaco liga; no celular, um toque na cabeca do Danii
+local function pediuStarPower()
+    if keyboardJustPressed('SPACE') then return true end
+    if not mouseClicked('left') then return false end
+    local x, y = getMouseX('hud'), getMouseY('hud')
+    return math.abs(x - CABECA_X) < 95 and math.abs(y - (CABECA_Y + painelY)) < 95
+end
+
 function activateStarPower()
+    pronto = false
     starActive = true
     setVar('starPowerLigado', 1)         -- scripts/notas.lua pulsa mais forte
     luzAlvo = 1
@@ -543,6 +553,11 @@ function onUpdate(elapsed)
     end
 
     currentBeat = (getSongPosition() / 1000) * (bpm / 60)
+
+    if pronto then
+        if currentBeat % 1 < 0.12 then puloCabeca = 0.15 end      -- pula na batida: ta pronto
+        if pediuStarPower() then activateStarPower() end
+    end
 
     animarCabeca(elapsed)
 
